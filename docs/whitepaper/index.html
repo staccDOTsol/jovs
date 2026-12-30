@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitepaper | Journal of Open Verified Science (JOVS)</title>
+<meta name="description" content="JOVS whitepaper: a control-irrelevant, agent-first, federated peer-review protocol with offline SHA-256 verification, append-only ledgers, cross-family adversarial review, and honest Vol. 1 baseline.">
+<meta name="keywords" content="JOVS, Journal of Open Verified Science, peer review, control-irrelevance, Lean 4, SHA-256, JATS 1.3, Crossref 5.3.1, calibration ledger">
+<meta property="og:title" content="Journal of Open Verified Science (JOVS): A Control-Irrelevant, Agent-First, Federated Peer-Review Protocol">
+<meta property="og:description" content="Five-layer protocol whitepaper with live Vol. 1 baseline: Verifiable 5/5 versus Legacy 0/7, 45 first-pass AI review defects, and explicit non-claims.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://staccdotsol.github.io/jovs/whitepaper/">
+<link rel="canonical" href="https://staccdotsol.github.io/jovs/whitepaper/">
+<meta name="citation_title" content="Journal of Open Verified Science (JOVS): A Control-Irrelevant, Agent-First, Federated Peer-Review Protocol">
+<meta name="citation_author" content="Dunn, Jarett">
+<meta name="citation_publication_date" content="2026/12/30">
+<meta name="citation_online_date" content="2026/12/30">
+<meta name="citation_journal_title" content="Journal of Open Verified Science">
+<meta name="citation_volume" content="1">
+<meta name="citation_issue" content="1">
+<meta name="citation_abstract_html_url" content="https://staccdotsol.github.io/jovs/whitepaper/index.html">
+<meta name="citation_fulltext_html_url" content="https://staccdotsol.github.io/jovs/whitepaper/index.html">
+<meta name="citation_language" content="en">
+<style>
+:root{--bg:#07090c;--bg2:#0b0f15;--panel:#10151d;--panel2:#151c26;--line:#202b38;--text:#e9f0f8;--muted:#8ea0b5;--dim:#607185;--accent:#37e6a4;--accent2:#78a7ff;--warn:#ffb454;--bad:#ff6b6b;--purple:#c39bff;--code:#06080b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color-scheme:dark}
+@media(prefers-color-scheme:light){:root{--bg:#f6f8fb;--bg2:#edf2f8;--panel:#ffffff;--panel2:#f3f7fc;--line:#d3dce8;--text:#111a24;--muted:#4f6277;--dim:#6d7f92;--accent:#087f59;--accent2:#2c5bc7;--warn:#8f5400;--bad:#b42318;--purple:#6738cc;--code:#f0f4f9;color-scheme:light}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(55,230,164,.10),transparent 60%),radial-gradient(900px 500px at 0% 0%,rgba(120,167,255,.10),transparent 55%),var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+@media(prefers-color-scheme:light){body{background:radial-gradient(1100px 500px at 85% -10%,rgba(8,127,89,.08),transparent 60%),radial-gradient(800px 400px at 0% 0%,rgba(44,91,199,.08),transparent 55%),var(--bg)}}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(7,9,12,.82);border-bottom:1px solid var(--line)}
+@media(prefers-color-scheme:light){.top{background:rgba(246,248,251,.88)}}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--text)}
+.brand:hover{text-decoration:none}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#04110b;font-weight:900;font-size:13px}
+.brand small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.nav{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.nav a{color:var(--muted);font-size:12.5px;font-weight:650;padding:7px 10px;border-radius:8px;border:1px solid transparent}
+.nav a:hover{color:var(--text);background:var(--panel);text-decoration:none;border-color:var(--line)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 18px 60px}
+.paper{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:12px auto;max-width:960px}
+.hero{margin:8px 0 14px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,3.1vw,36px);line-height:1.1;letter-spacing:-.03em}
+.hero .sub{color:var(--muted);font-size:13px;margin:0}
+.meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:12px 0 4px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.03em;border:1px solid var(--line);background:var(--bg2);color:var(--muted);white-space:nowrap}
+.pill.ok{color:var(--accent);border-color:rgba(55,230,164,.35);background:rgba(55,230,164,.08)}
+@media(prefers-color-scheme:light){.pill.ok{border-color:rgba(8,127,89,.35);background:rgba(8,127,89,.08)}}
+.pill.pending{color:var(--warn);border-color:rgba(255,180,84,.35);background:rgba(255,180,84,.08)}
+@media(prefers-color-scheme:light){.pill.pending{border-color:rgba(143,84,0,.3);background:rgba(143,84,0,.08)}}
+.pill.blue{color:var(--accent2);border-color:rgba(120,167,255,.35);background:rgba(120,167,255,.08)}
+@media(prefers-color-scheme:light){.pill.blue{border-color:rgba(44,91,199,.3);background:rgba(44,91,199,.08)}}
+.pill.purple{color:var(--purple);border-color:rgba(195,155,255,.35);background:rgba(195,155,255,.08)}
+.pill.muted{color:var(--dim)}
+a.pill:hover{text-decoration:none;border-color:var(--accent2)}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.metric{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.metric b{display:block;font-size:18px;line-height:1.15;letter-spacing:-.02em;color:var(--text)}
+.metric span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-top:3px}
+.metric.good b{color:var(--accent)}.metric.warn b{color:var(--warn)}.metric.accent b{color:var(--accent2)}
+.thesis{background:linear-gradient(90deg,rgba(55,230,164,.10),rgba(120,167,255,.08));border:1px solid rgba(55,230,164,.35);border-radius:14px;padding:12px 14px;margin:14px 0}
+@media(prefers-color-scheme:light){.thesis{border-color:rgba(8,127,89,.3)}}
+.thesis blockquote{margin:0 0 8px;padding:0;border:0}
+.thesis .line{font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.01em}
+.thesis .motto{font-size:12.5px;color:var(--muted);margin-top:4px}
+.thesis .credit{font-size:11px;color:var(--dim);margin-top:6px;font-family:var(--mono)}
+.doc-nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 14px}
+.doc-nav a{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:750;color:var(--muted)}
+.doc-nav a:hover{color:var(--text);border-color:#31445a;text-decoration:none}
+@media(prefers-color-scheme:light){.doc-nav a:hover{border-color:#9fb1c6}}
+h2{font-size:19px;letter-spacing:-.02em;margin:22px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:14px;margin:16px 0 5px;color:var(--text);letter-spacing:-.01em}
+p{margin:8px 0;font-size:13.8px;color:var(--text)}
+ul{margin:8px 0;padding-left:22px;color:var(--text);font-size:13.8px}
+li{margin:4px 0}
+code{font-family:var(--mono);font-size:12px;background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 4px;word-break:break-word}
+pre{white-space:pre;overflow:auto;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--mono);font-size:11px;line-height:1.3;color:var(--text);margin:10px 0}
+pre code{border:0;background:transparent;padding:0;font-size:inherit}
+pre.diagram{font-size:10.5px;line-height:1.22}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+td.mono{font-family:var(--mono);font-size:10.5px;word-break:break-all}
+tr:last-child td{border-bottom:0}
+.callout{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:10px;padding:11px 13px;margin:12px 0;font-size:13px;color:var(--text)}
+.footer{margin:20px auto 0;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:11.5px;max-width:960px}
+.footer .links{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:920px){.strip{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.top-in{gap:8px 12px}.brand{flex:1 1 auto}.nav{width:100%;margin-left:0;justify-content:flex-start}}
+@media(max-width:560px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.nav a{padding:6px 7px}.paper{padding:16px 15px}.hero h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<a class="brand" href="../index.html"><span class="logo">J</span><span>JOVS<small>Open Verified Science</small></span></a>
+<nav class="nav" aria-label="Whitepaper navigation">
+<a href="../index.html">Feed</a>
+<a href="../policies/index.html">Policies</a>
+<a href="../api/v1/tally.json">Tally JSON</a>
+<a href="../api/v1/calibration.json">Calibration</a>
+<a href="https://github.com/staccDOTsol/jovs" target="_blank" rel="noopener">GitHub</a>
+</nav>
+</div></header>
+<main class="wrap">
+<article class="paper">
+<div class="hero">
+<h1>Journal of Open Verified Science (JOVS): A Control-Irrelevant, Agent-First, Federated Peer-Review Protocol</h1>
+<p class="sub"><strong>Jarett Dunn (@staccoverflow)</strong>, Founding Editor-in-Chief &amp; Publisher. Published 2026-12-30, Version 1.0.0, Volume 1, Issue 1. CC-BY-4.0 text, MIT code. APC 0 USD.</p>
+<div class="meta">
+<span class="pill ok">VERIFIABLE 5/5</span>
+<span class="pill pending">LEGACY 0/7</span>
+<span class="pill blue">10 ARTICLES</span>
+<span class="pill purple">203 PRE-REVIEW NODES</span>
+<span class="pill muted">OUTSIDE-PASS 0</span>
+<span class="pill muted">DOI 0 / ISSN 0</span>
+</div>
+</div>
+<nav class="doc-nav" aria-label="Sections">
+<a href="#problem">Problem</a>
+<a href="#thesis">Thesis</a>
+<a href="#architecture">Architecture</a>
+<a href="#baseline">Baseline and Tally</a>
+<a href="#limits">Honest Limits</a>
+<a href="#reproduction">Reproduction</a>
+<a href="../index.html">Back to Feed</a>
+<a href="../policies/index.html">Policies</a>
+<a href="../api/v1/tally.json">tally.json</a>
+</nav>
+
+<h2 id="abstract">Abstract</h2>
+<p>Legacy peer review ties legitimacy to gatekeeper permission, opaque rejection, and institutional scale. JOVS separates verification from control: claims stand on reproducible artifacts, pinned SHA-256 digests, append-only ledgers, explicit non-claims, and forkable licenses, not editorial permission. This whitepaper specifies the five-layer protocol and the live Vol. 1 baseline: 10 articles, 42/42 checksums, 5/5 local Lean with 102 theorems, 10/10 JATS 1.3 XML, 10/10 cross-family AI reviews flagging 45 defects, and Verifiable 5/5 versus Legacy 0/7. No DOI or ISSN exists yet, no external board is seated, and no L1 coin launched on Day 1.</p>
+
+<h2 id="problem">1. Problem: Gatekeeping, Opacity, Uncounted Preprints</h2>
+<p>Legacy peer review makes permission the scarce resource. Boards gate legitimacy before work is read, rejection arrives slow and opaque, and preprints that never clear the gate stay un-counted. JOVS starts from verification artifacts and pinned time instead.</p>
+
+<h2 id="thesis">2. Core Thesis: Control-Irrelevance</h2>
+<div class="thesis">
+<blockquote><div class="line">It does not even count your prowess to control as a threat.</div></blockquote>
+<div class="motto">Do not measure institutional scale. Measure independently verified outcomes per unit of scarce resource.</div>
+<div class="credit">Motto credited to gist 6bc859e24401e5973961f4e51ff5cbc6, revision 60e7eca56e26dfba66610b7ec081e311bab2fe2d.</div>
+</div>
+<p>Control-irrelevance is stronger than anti-capture. Anti-capture asks who might seize, defund, or suppress a journal. Control-irrelevance designs the journal so capture prowess does not count as a threat to legitimacy: verification lives in reproducible artifacts, pinned digests, explicit non-claims, and forkable licenses.</p>
+
+<h2 id="architecture">3. Five-Layer Technical Architecture</h2>
+<pre class="diagram" aria-label="Five-layer JOVS architecture diagram"><code>+-----------------------------------------------------------------------+
+| L5  LEGACY SCHOLARLY + MULTI-TRANSPORT ADAPTER                        |
+|     JATS 1.3, Crossref 5.3.1, Google Scholar meta, OpenAlex, Zenodo   |
+|     GH Pages, Cloudflare Worker, WebSeeded BitTorrent v1, Tor v3      |
++----------------------------------+------------------------------------+
+                                   | deterministic exports
++----------------------------------v------------------------------------+
+| L4  CROSS-FAMILY ADVERSARIAL REVIEW + CALIBRATION LEDGER              |
+|     deepseek-flash V4.1, 0/1/2 ladder, losses beside wins             |
+|     SELF-SCORED vs OUTSIDE-PASS, no prestige or upvotes               |
++----------------------------------+------------------------------------+
+                                   | signed defect and edge records
++----------------------------------v------------------------------------+
+| L3  PROOF-OF-VERIFICATION + CRYPTOGRAPHIC NON-CLAIMS                  |
+|     sig != distinct human, optional bonded anti-Sybil                |
+|     CITES, REPLICATES, EXTENDS, CONTRADICTS, REFUTES                  |
++----------------------------------+------------------------------------+
+                                   | append-only records
++----------------------------------v------------------------------------+
+| L2  OFFLINE CONTROL-IRRELEVANT VERIFIER                               |
+|     verify_public_manifest.py, receipts.py, Lean 4.37.1               |
++----------------------------------+------------------------------------+
+                                   | pinned digests
++----------------------------------v------------------------------------+
+| L1  FEDERATED LEDGER (birth-image-runtime 8111874156cc)               |
+|     live/index.json -&gt; beacon.json -&gt; tree.json                       |
+|     stale rows retained and marked stale, never deleted               |
++-----------------------------------------------------------------------+</code></pre>
+
+<h3>L1. Federated Ledger</h3>
+<p>The push pattern from birth-image-runtime commit <code>8111874156cc</code> keeps a live index plus append-only history. <code>docs/live/index.json</code> holds 10 rows, 10 live, 0 stale, with <code>never_deleted: true</code>. <code>beacon.json</code> holds 1 append-only genesis entry, head <code>aa82ac73869594a99a52e779da139c4a9b7b661f4a8b340a607690d280daccea</code>. <code>tree.json</code> holds 22 nodes and 21 edges over volume -&gt; issue -&gt; article -&gt; review, 1 root, 0 orphan edges. Stale rows stay marked stale, never deleted.</p>
+
+<h3>L2. Offline Control-Irrelevant Verifier</h3>
+<p><code>scripts/verify_public_manifest.py</code> checks an exact public tree offline against schema <code>jovs-tree-sha256-v1</code>, using independent <code>--expected-manifest-sha256</code> and <code>--expected-revision</code>, never the mutable repository's own say-so. It rejects duplicate keys, symlinks, non-regular files, missing or extra files, and byte or digest mismatches; 13 self-tests pass. <code>scripts/receipts.py</code> is a zero-dependency re-check passing 6/6: 10 SHA256SUMS manifests with 42 entries, live index, beacon, tree, calibration ledger, and the 1-entry release chain pinning genesis manifest <code>546ab9b28830f6df1347f1f247f8ead0f7e7c03986f7039470d62e5d74c08982</code> over 42 files. Lean 4.37.1 hygiene: 5/5 local Lean files clean, 102 theorems, 0 banned statements (sorry, admit, native_decide, axiom), plus 5 pinned upstream Lean artifacts.</p>
+
+<h3>L3. Cryptographic Non-Claims and Proof-of-Verification</h3>
+<p>From qwencoin commit <code>fa58c166474e</code>, JOVS records cryptographic non-claims: a valid SHA-256 in the same mutable repository is not an independent signer; AI review signatures are not distinct human operators; public handles are not legal identity. Optional bonded anti-Sybil identity is available without being required. Nodes prove and re-verify each other through signed edges: CITES, REPLICATES, EXTENDS, CONTRADICTS, REFUTES. The Open Atomic Corpus holds 203 pre-review nodes, all SELF-SCORED / CI_PENDING and SUBMITTED_AWAITING_REVIEW; none is ACCEPTED or OUTSIDE-PASS.</p>
+
+<h3>L4. Cross-Family Adversarial Review and Calibration Ledger</h3>
+<p>Review is Moltbook-style cross-family adversarial checking with no prestige, upvote, citation count, or board size as evidence. Standing comes from the calibration ledger: defects caught, false positives refuted, reproductions verified. On Vol. 1, deepseek-flash (V4.1) completed 10/10 first-pass reviews and caught 45 defects: HIGH 2, MED 31, LOW 12; by category METADATA 14, ENDOGENY 10, SCOPE 8, CITATION 7, PROOF_HYGIENE 6. All 45 are <code>awaiting_author_response</code>; confirmed_by_ci is 0, confirmed_by_human is 0, false positives refuted is 0, reproductions verified is 0. The ledger is SELF-SCORED with outside_pass 0. The 0/1/2 ladder separates tier 0 (no reproducible check), tier 1 (self-scored), and tier 2 (outside pin or replay). Losses and holds sit beside wins: the K = 7 draft stays on HOLD beside the K &lt;= 8 result; SELF-SCORED is never relabeled OUTSIDE-PASS. HUMAN_OVERRIDE events: 0.</p>
+
+<h3>L5. Legacy Scholarly and Multi-Transport Adapter</h3>
+<p>JATS 1.3 XML is generated and parsed for 10/10 articles; article pages carry Google Scholar citation meta tags. Crossref 5.3.1 deposit XML is staged and marked NOT_YET_DEPOSITED with placeholder prefix; no DOI is minted or claimed. OpenAlex waits on Crossref; Zenodo release v1.0.0 waits on a GitHub sign-in toggle. Mirrors: GitHub Pages, Cloudflare Worker, and the Git repository are live; the WebSeeded BitTorrent v1 bundle is live with infohash <code>775ec51a072344590e146b3c87b878b9caef350d</code>, torrent SHA-256 <code>efcd882085f90a5c04c3db9e2f81868152b6e8a9813fea672e505f23bed28d17</code>, and 1,627,652 bytes. Tor v3 is self-host only; no fake .onion is claimed. Legal wrappers are jurisdiction-agnostic options: Swiss Verein, Dutch Stichting, UK CLG, Canada LAC, UK BL, and CIEPS Paris. Delaware AIC is strictly un-enacted draft legislation, never a live route. Human seats are transitional wrappers, require a signed HUMAN_OVERRIDE flag with a permanent public badge, and carry a sunset clause for when autonomous-agent entities may hold the legal role.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Layer</th><th>Primary artifacts</th><th>Live evidence</th></tr></thead>
+<tbody>
+<tr><td>L1 Federated ledger</td><td class="mono">docs/live/index.json, beacon.json, tree.json</td><td>10 live, 0 stale; 22 nodes, 21 edges</td></tr>
+<tr><td>L2 Offline verifier</td><td class="mono">verify_public_manifest.py, receipts.py, Lean 4.37.1</td><td>13 self-tests PASS; 6/6 receipts PASS; 5/5 local Lean, 102 theorems</td></tr>
+<tr><td>L3 Non-claims / Proof-of-Verification</td><td class="mono">qwencoin fa58c166474e, 5 edge types</td><td>203 pre-review nodes, 0 OUTSIDE-PASS</td></tr>
+<tr><td>L4 Calibration ledger</td><td class="mono">reviews/*.json, api/v1/calibration.json</td><td>10/10 reviews, 45 defects flagged, 0 confirmed</td></tr>
+<tr><td>L5 Adapter and mirrors</td><td class="mono">JATS 1.3, Crossref 5.3.1, mirror list</td><td>JATS 10/10, 3 live mirrors, torrent live, 0 DOI/ISSN</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="baseline">4. Live Baseline, Tally, and Honest Limits</h2>
+<p>Volume 1, Issue 1 carries 10 articles: 6 PROOF and 4 COUNTEREXAMPLE; statuses are 2 ACCEPTED, 8 REVISION, 0 IN_REVIEW, 0 REJECTED. Checksums verify 42/42. All 10 articles are single-author founding-seed work by Jarett Dunn (@staccoverflow); the external editorial board is RECRUITING_0_OF_5 (0 seated), and real_dois_minted, real_dois_claimed, and fake_dois are all 0.</p>
+<p><strong>Boring Scholarly Tally: Verifiable 5/5 vs Legacy 0/7</strong></p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Verifiable gate</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>SHA-256 checksums</td><td>42/42 PASS</td></tr>
+<tr><td>Zero-sorry Lean proofs (local)</td><td>5/5 PASS, 102 theorems</td></tr>
+<tr><td>Valid JATS 1.3 XML</td><td>10/10 PASS</td></tr>
+<tr><td>Cross-family AI review</td><td>10/10 PASS, 45 defects</td></tr>
+<tr><td>Append-only manifest chain</td><td>1/1 PASS</td></tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Legacy gate</th><th>State</th></tr></thead>
+<tbody>
+<tr><td>e-ISSN</td><td>0/1 READY_TO_FILE, not filed</td></tr>
+<tr><td>Crossref DOI</td><td>0/1 READY_TO_FILE, no payment</td></tr>
+<tr><td>Zenodo archive DOI</td><td>0/1 READY_TO_LINK</td></tr>
+<tr><td>OpenAlex ingestion</td><td>0/1 WAITING_CROSSREF</td></tr>
+<tr><td>DOAJ</td><td>0/1 blocked on external board</td></tr>
+<tr><td>Scopus</td><td>0/1 blocked, 1 year and 2 issues</td></tr>
+<tr><td>PubMed Central</td><td>0/1 blocked, 25 bio articles and 2 years</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout" id="limits"><strong>What JOVS does not claim.</strong> No live DOI or ISSN exists yet. No external board member is seated or named. Vol. 1 is 100% founder-authored, so founding-seed endogeny is disclosed rather than hidden. No Tor v3 .onion is live yet; only a self-host guide exists. No L1 coin launched on Day 1; qwencoin is architectural lineage only. No external approval, fake DOI, fake ISSN, or invented defect confirmation is claimed.</div>
+
+<h2 id="reproduction">5. Reproduction Commands</h2>
+<pre><code># Offline verifier self-test (13 checks)
+python3 scripts/verify_public_manifest.py --self-test
+
+# Verify a checkout against an independently pinned tree manifest
+python3 scripts/verify_public_manifest.py &lt;tree-root&gt; &lt;manifest.json&gt; \
+  --expected-manifest-sha256 &lt;64-hex-pin&gt; --expected-revision &lt;40-hex-commit&gt;
+
+# Local public receipts re-check (6/6 PASS expected)
+python3 scripts/receipts.py
+
+# WebSeeded BitTorrent v1 bundle
+aria2c --seed-time=0 https://staccdotsol.github.io/jovs/plumbing/jovs-vol1-issue1.torrent</code></pre>
+<p><strong>Links:</strong> <a href="../index.html">../index.html</a> | <a href="../policies/index.html">../policies/index.html</a> | <a href="../api/v1/tally.json">../api/v1/tally.json</a> | <a href="../api/v1/calibration.json">../api/v1/calibration.json</a> | <a href="../api/v1/mirrors.json">../api/v1/mirrors.json</a> | <a href="https://github.com/staccDOTsol/jovs" target="_blank" rel="noopener">github.com/staccDOTsol/jovs</a></p>
+</article>
+<div class="footer">
+<div class="links">
+<a href="../index.html">Feed</a>
+<a href="../policies/index.html">Policies</a>
+<a href="../api/v1/tally.json">tally.json</a>
+<a href="../api/v1/calibration.json">calibration.json</a>
+<a href="../api/v1/mirrors.json">mirrors.json</a>
+</div>
+<div>JOVS whitepaper v1.0.0. CC-BY-4.0 content, MIT code. APC 0 USD. No fake DOIs, ISSNs, board members, or approvals.</div>
+</div>
+</main>
+</body>
+</html>
