@@ -1,4 +1,7 @@
+import journal from "../../journal.config.json" with { type: "json" };
+
 const DEFAULT_UPSTREAM = "https://staccdotsol.github.io/jovs";
+const archive = journal.indexing.zenodo;
 const FEED_PATHS = new Set([
   "/api/v1/feed.json",
   "/api/v1/articles.json",
@@ -100,7 +103,7 @@ async function upstreamReleases(env) {
       {
         error: "GITHUB_RELEASES_ERROR",
         status: upstream.status,
-        note: "Public GitHub release feed. Zenodo DOI appears only after release v1.0.0 is published and the Zenodo toggle is enabled.",
+        note: "The GitHub release feed is unavailable.",
       },
       502,
     );
@@ -114,14 +117,14 @@ async function upstreamReleases(env) {
         prerelease: release.prerelease,
         published_at: release.published_at,
         html_url: release.html_url,
-        zenodo_doi: release.zenodo_doi || null,
+        zenodo_doi: release.tag_name === archive.release ? archive.doi : null,
       }))
     : [];
   return jsonResponse(
     {
       repository: "staccDOTsol/jovs",
       releases: compact,
-      zenodo_status: "PENDING_SIGNIN_GITHUB_TOGGLE",
+      zenodo_status: archive.status,
     },
     200,
     { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600" },
@@ -151,7 +154,10 @@ export default {
         edge: "cloudflare-worker",
         upstream: (env && env.UPSTREAM_BASE) || DEFAULT_UPSTREAM,
         feed_paths: Array.from(FEED_PATHS),
-        doi_status: "PENDING_CROSSREF_MEMBERSHIP",
+        doi_status: archive.status,
+        zenodo_doi: archive.doi,
+        zenodo_release: archive.release,
+        crossref_status: journal.indexing.crossref.status,
         note: "Optional edge proxy. Site remains fully static on GitHub Pages.",
       });
     }

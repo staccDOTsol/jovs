@@ -41,11 +41,11 @@
       "note": "Deposit XML staged at plumbing/crossref/vol1-issue1-deposit.xml with placeholder prefix 10.XXXXX and status NOT_YET_DEPOSITED."
     },
     "zenodo": {
-      "label": "Zenodo DOI",
-      "status": "PENDING_SIGNIN_GITHUB_TOGGLE",
-      "release": "v1.0.0",
-      "doi": null,
-      "note": "One GitHub toggle after Zenodo sign-in auto-mints a permanent DOI on GitHub release v1.0.0."
+      "label": "Zenodo archive DOI",
+      "status": "MINTED",
+      "release": "v1.0.4",
+      "doi": "10.5281/zenodo.25807427",
+      "note": "DataCite DOI for Volume 1, Issue 1 (v1.0.4)."
     },
     "doaj": {
       "label": "DOAJ",

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Use this citation for the complete JOVS Volume 1, Issue 1 archive."
+title: "Journal of Open Verified Science (JOVS), Volume 1, Issue 1, v1.0.4"
+authors:
+  - family-names: Dunn
+    given-names: Jarett
+    affiliation: Independent researcher
+version: "1.0.4"
+date-released: "2026-12-30"
+doi: "10.5281/zenodo.25807427"
+url: "https://doi.org/10.5281/zenodo.25807427"
+repository-code: "https://github.com/staccDOTsol/jovs"
+preferred-citation:
+  type: article
+  title: "Journal of Open Verified Science (JOVS), Volume 1, Issue 1, v1.0.4"
+  authors:
+    - family-names: Dunn
+      given-names: Jarett
+  journal: Journal of Open Verified Science
+  volume: 1
+  issue: 1
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25807427"

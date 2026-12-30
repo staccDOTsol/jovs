@@ -1,6 +1,12 @@
 # Journal of Open Verified Science (JOVS)
 
+[![Zenodo DOI 10.5281/zenodo.25807427](https://zenodo.org/badge/DOI/10.5281/zenodo.25807427.svg)](https://doi.org/10.5281/zenodo.25807427)
+
 Zero-APC Diamond Open Access journal for machine-checked proofs and explicit counterexamples with pinned artifacts, SHA-256 checksum manifests, JATS 1.3 XML, and a public JSON API.
+
+**Cite the issue archive**
+
+Dunn, Jarett (2026). *Journal of Open Verified Science (JOVS), Volume 1, Issue 1, v1.0.4*. Zenodo. [10.5281/zenodo.25807427](https://doi.org/10.5281/zenodo.25807427) · [CITATION.cff](CITATION.cff)
 
 - Live site: https://staccdotsol.github.io/jovs
 - Repository: https://github.com/staccDOTsol/jovs
@@ -10,7 +16,7 @@ Zero-APC Diamond Open Access journal for machine-checked proofs and explicit cou
 - License: CC-BY-4.0 for content, MIT for code
 - APC: 0 USD
 - External editorial board: RECRUITING_0_OF_5 (0 of 5 appointed)
-- DOI status: PENDING_CROSSREF_MEMBERSHIP (no DOI minted; deposit XML uses placeholder prefix 10.XXXXX and is marked NOT_YET_DEPOSITED)
+- Individual article DOIs await Crossref membership. The DataCite DOI covers the complete issue archive.
 - e-ISSN status: READY_TO_FILE_US_ISSN_UPLINK (no ISSN assigned yet)
 
 ## Honest state at a glance
@@ -26,7 +32,7 @@ Zero-APC Diamond Open Access journal for machine-checked proofs and explicit cou
 | External editorial board | 0 of 5, public recruitment open |
 | US e-ISSN | READY_TO_FILE_US_ISSN_UPLINK, not filed |
 | Crossref membership | PENDING_CROSSREF_MEMBERSHIP, no prefix |
-| Zenodo | PENDING_SIGNIN_GITHUB_TOGGLE for release v1.0.0 |
+| Zenodo archive | [v1.0.4](https://doi.org/10.5281/zenodo.25807427) archived with a permanent DataCite DOI |
 | DOAJ | BLOCKED: needs external board of at least 5 and non-founder authors |
 | Scopus | BLOCKED: needs at least 1 year and 2 issues |
 | PubMed Central | BLOCKED: needs at least 25 final biomedical articles and 2 years publisher history |

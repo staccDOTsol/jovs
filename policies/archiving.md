@@ -29,14 +29,14 @@
 ## Persistent identifiers
 
 - e-ISSN: status READY_TO_FILE_US_ISSN_UPLINK. No ISSN has been assigned. No ISSN is displayed.
-- Crossref DOI: status PENDING_CROSSREF_MEMBERSHIP. No DOI prefix has been assigned. Deposit XML uses placeholder prefix 10.XXXXX and is marked NOT_YET_DEPOSITED. No article displays a DOI.
-- Zenodo DOI: status PENDING_SIGNIN_GITHUB_TOGGLE. Once the Zenodo GitHub integration toggle is enabled, release v1.0.0 mints a permanent Zenodo DOI. No Zenodo DOI is claimed before it exists.
+- Zenodo archives Volume 1, Issue 1 (v1.0.4) under the permanent DataCite DOI [10.5281/zenodo.25807427](https://doi.org/10.5281/zenodo.25807427).
+- Individual article DOIs await Crossref membership. No prefix has been assigned. Deposit XML uses placeholder prefix 10.XXXXX and is marked NOT_YET_DEPOSITED.
 
 Identifiers are added only after assignment by the authoritative body. The journal does not invent DOIs, ISSNs, PMIDs, or indexing records.
 
 ## Preservation plan
 
-- Mirror the GitHub repository to Zenodo on release v1.0.0 and on later releases.
+- Archive subsequent GitHub releases on Zenodo and record each version's DOI after publication.
 - Keep JATS XML and JSON API files in the same repository so metadata is archived with content.
 - Keep the Crossref deposit XML staged until membership is approved.
 - Record external upstream repositories by pinned commit and SHA-256 manifest so artifacts can be reconstructed even if the upstream changes.
@@ -44,4 +44,4 @@ Identifiers are added only after assignment by the authoritative body. The journ
 
 ## Integrity and limits
 
-GitHub Pages and GitHub repository hosting are the only live archive at data freeze time. Long-term preservation depends on Zenodo or another dark archive once enabled. This limitation is disclosed. The site does not claim LOCKSS, CLOCKSS, Portico, or any preservation service that is not actually configured.
+GitHub Pages and the repository serve the current journal. Zenodo preserves the v1.0.4 snapshot. The site does not claim LOCKSS, CLOCKSS, Portico, or any preservation service that is not actually configured.

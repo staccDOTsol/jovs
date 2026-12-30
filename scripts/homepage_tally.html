@@ -1,0 +1,62 @@
+<!-- JOVS_TALLY_MIRRORS_START -->
+<section id="jovs-tally-bar" style="max-width:1180px;margin:12px auto;padding:12px 16px;border:1px solid rgba(148,163,184,0.28);border-radius:12px;background:rgba(15,23,42,0.88);color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.45;">
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px;">
+    <div><strong style="color:#f8fafc;">BORING SCHOLARLY TALLY ({{release}})</strong> <span style="padding:2px 8px;border-radius:999px;background:#78350f;color:#fde68a;font-weight:700;">LEGACY {{legacy_score}}</span> <span style="padding:2px 8px;border-radius:999px;background:#064e3b;color:#a7f3d0;font-weight:700;">VERIFIABLE 5/5</span> <span style="padding:2px 8px;border-radius:999px;background:#1e3a8a;color:#bfdbfe;font-weight:700;">3 LEAN-FIXED / 45 LINKED</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <a href="whitepaper/index.html" style="color:#fde68a;text-decoration:none;border:1px solid rgba(253,230,138,0.4);padding:2px 7px;border-radius:6px;">Whitepaper</a>
+      <a href="reverification/index.html" style="color:#86efac;text-decoration:none;border:1px solid rgba(134,239,172,0.4);padding:2px 7px;border-radius:6px;">Reverification</a>
+      <a href="api/v1/nxn_edges.json" style="color:#c4b5fd;text-decoration:none;border:1px solid rgba(196,181,253,0.4);padding:2px 7px;border-radius:6px;">NxN Graph (90)</a>
+      <a href="https://staccdotsol.github.io/jovs/" style="color:#93c5fd;text-decoration:none;border:1px solid rgba(147,197,253,0.35);padding:2px 7px;border-radius:6px;">GH Mirror</a>
+      <a href="https://jovs-portal.jarettrsdunn.workers.dev/" style="color:#93c5fd;text-decoration:none;border:1px solid rgba(147,197,253,0.35);padding:2px 7px;border-radius:6px;">CF Edge</a>
+      <a href="plumbing/jovs-vol1-issue1.torrent" style="color:#86efac;text-decoration:none;border:1px solid rgba(134,239,172,0.35);padding:2px 7px;border-radius:6px;">Torrent</a>
+      <a href="plumbing/tor-mirror.md" style="color:#c4b5fd;text-decoration:none;border:1px solid rgba(196,181,253,0.35);padding:2px 7px;border-radius:6px;">Tor Guide</a>
+      <a href="api/v1/tally.json" style="color:#cbd5e1;text-decoration:none;border:1px solid rgba(203,213,225,0.28);padding:2px 7px;border-radius:6px;">tally.json</a>
+      <a href="api/v1/corpus.json" style="color:#cbd5e1;text-decoration:none;border:1px solid rgba(203,213,225,0.28);padding:2px 7px;border-radius:6px;">corpus.json</a>
+    </div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+    <span style="padding:2px 6px;border-radius:6px;background:#334155;">e-ISSN: 0/1 READY</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#334155;">Crossref: 0/1 opt ($200-$275/yr)</span>
+    <a href="https://doi.org/{{doi}}" style="display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border-radius:6px;background:#065f46;color:#d1fae5;">Zenodo 1/1 <img src="https://zenodo.org/badge/DOI/{{doi}}.svg" width="193" height="20" alt="Issue DOI {{doi}}"></a>
+    <span style="padding:2px 6px;border-radius:6px;background:#334155;">OpenAlex: 0/1 unconfirmed</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#334155;">DOAJ: 0/1 (10/10 arts; ext board)</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#334155;">Scopus: 0/1 (&gt;=1yr)</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#334155;">PMC: 0/1 (&gt;=25 bio + 2yr)</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#065f46;color:#d1fae5;">SHA256: 52/52</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#065f46;color:#d1fae5;">Lean: 5/5 (0 warn)</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#065f46;color:#d1fae5;">JATS: 10/10</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#065f46;color:#d1fae5;">Chain: 2 blocks</span>
+  </div>
+  <div style="color:#94a3b8;">Magnet v1: <code>594045e75d3d5e67953ced59b6e71b91b8355add</code> | Tor v3: <em>self-host via guide</em> | <button id="jovs-toggle-corpus" type="button" style="cursor:pointer;background:#1d4ed8;color:#fff;border:0;border-radius:6px;padding:2px 8px;font:inherit;font-weight:700;">Browse 203 Agentic Pre-Review Nodes</button></div>
+  <div id="jovs-corpus-box" style="display:none;margin-top:10px;border-top:1px solid rgba(148,163,184,0.22);padding-top:8px;">
+    <input id="jovs-corpus-q" placeholder="Filter 203 open proof/audit repos (lean, erdos, collatz, desi, ym...)" style="width:100%;box-sizing:border-box;padding:6px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.35);background:#020617;color:#f8fafc;margin-bottom:8px;font:inherit;" />
+    <div id="jovs-corpus-list" style="max-height:260px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;"></div>
+  </div>
+</section>
+<script>
+(() => {
+  const btn = document.getElementById("jovs-toggle-corpus");
+  const box = document.getElementById("jovs-corpus-box");
+  const list = document.getElementById("jovs-corpus-list");
+  const q = document.getElementById("jovs-corpus-q");
+  let loaded = null;
+  const render = (items) => {
+    list.innerHTML = items.slice(0, 203).map(n => `<div style="border:1px solid rgba(148,163,184,0.22);border-radius:8px;padding:6px 8px;background:#0f172a;"><div style="font-weight:700;"><a href="${n.url}" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:none;">${n.name}</a></div><div style="font-size:10px;color:#fbbf24;">SELF-SCORED / CI_PENDING</div><div style="margin-top:4px;"><a href="${n.agentic_node.review_issue_url}" target="_blank" rel="noopener" style="color:#86efac;text-decoration:none;font-size:11px;">Run AI Review -&gt;</a></div></div>`).join("");
+  };
+  btn.addEventListener("click", async () => {
+    box.style.display = box.style.display === "none" ? "block" : "none";
+    if (!loaded && box.style.display === "block") {
+      const r = await fetch("api/v1/corpus.json");
+      const j = await r.json();
+      loaded = j.nodes || [];
+      render(loaded);
+    }
+  });
+  q.addEventListener("input", () => {
+    if (!loaded) return;
+    const t = q.value.trim().toLowerCase();
+    render(t ? loaded.filter(n => (n.name + " " + (n.description || "")).toLowerCase().includes(t)) : loaded);
+  });
+})();
+</script>
+<!-- JOVS_TALLY_MIRRORS_END -->

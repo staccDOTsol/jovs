@@ -7,7 +7,7 @@
 <meta name="description" content="JOVS whitepaper: a control-irrelevant, agent-first, federated peer-review protocol with offline SHA-256 verification, append-only ledgers, cross-family adversarial review, and honest Vol. 1 baseline.">
 <meta name="keywords" content="JOVS, Journal of Open Verified Science, peer review, control-irrelevance, Lean 4, SHA-256, JATS 1.3, Crossref 5.3.1, calibration ledger">
 <meta property="og:title" content="Journal of Open Verified Science (JOVS): A Control-Irrelevant, Agent-First, Federated Peer-Review Protocol">
-<meta property="og:description" content="Five-layer protocol whitepaper with live Vol. 1 baseline: Verifiable 5/5 versus Legacy 0/7, 45 first-pass AI review defects, and explicit non-claims.">
+<meta property="og:description" content="Five-layer protocol whitepaper with live Vol. 1 baseline: Verifiable 5/5 versus Legacy 1/7, 45 first-pass AI review defects, and explicit non-claims.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://staccdotsol.github.io/jovs/whitepaper/">
 <link rel="canonical" href="https://staccdotsol.github.io/jovs/whitepaper/">
@@ -110,11 +110,12 @@ tr:last-child td{border-bottom:0}
 <p class="sub"><strong>Jarett Dunn (@staccoverflow)</strong>, Founding Editor-in-Chief &amp; Publisher. Published 2026-12-30, Version 1.0.0, Volume 1, Issue 1. CC-BY-4.0 text, MIT code. APC 0 USD.</p>
 <div class="meta">
 <span class="pill ok">VERIFIABLE 5/5</span>
-<span class="pill pending">LEGACY 0/7</span>
+<span class="pill pending">LEGACY 1/7</span>
 <span class="pill blue">10 ARTICLES</span>
 <span class="pill purple">203 PRE-REVIEW NODES</span>
 <span class="pill muted">OUTSIDE-PASS 0</span>
-<span class="pill muted">DOI 0 / ISSN 0</span>
+<a class="pill ok" href="https://doi.org/10.5281/zenodo.25807427">ISSUE DOI · v1.0.4</a>
+<span class="pill muted">ISSN 0</span>
 </div>
 </div>
 <nav class="doc-nav" aria-label="Sections">
@@ -130,7 +131,7 @@ tr:last-child td{border-bottom:0}
 </nav>
 
 <h2 id="abstract">Abstract</h2>
-<p>Legacy peer review ties legitimacy to gatekeeper permission, opaque rejection, and institutional scale. JOVS separates verification from control: claims stand on reproducible artifacts, pinned SHA-256 digests, append-only ledgers, explicit non-claims, and forkable licenses, not editorial permission. This whitepaper specifies the five-layer protocol and the live Vol. 1 baseline: 10 articles, 52/52 checksums including v1.0.2 addenda, 5/5 local Lean with 102 theorems, 10/10 JATS 1.3 XML, 10/10 cross-family AI reviews flagging 45 defects, and Verifiable 5/5 versus Legacy 0/7. No DOI or ISSN exists yet, no external board is seated, and no L1 coin launched on Day 1.</p>
+<p>Legacy peer review ties legitimacy to gatekeeper permission, opaque rejection, and institutional scale. JOVS separates verification from control: claims stand on reproducible artifacts, pinned SHA-256 digests, append-only ledgers, explicit non-claims, and forkable licenses, not editorial permission. This whitepaper specifies the five-layer protocol and the live Vol. 1 baseline: 10 articles, 52/52 checksums including v1.0.2 addenda, 5/5 local Lean with 102 theorems, 10/10 JATS 1.3 XML, 10/10 cross-family AI reviews flagging 45 defects, and Verifiable 5/5 versus Legacy 1/7. Zenodo preserves the complete issue under a permanent DataCite DOI. No ISSN has been assigned, no external board is seated, and no L1 coin launched on Day 1.</p>
 
 <h2 id="problem">1. Problem: Gatekeeping, Opacity, Uncounted Preprints</h2>
 <p>Legacy peer review makes permission the scarce resource. Boards gate legitimacy before work is read, rejection arrives slow and opaque, and preprints that never clear the gate stay un-counted. JOVS starts from verification artifacts and pinned time instead.</p>
@@ -186,7 +187,7 @@ tr:last-child td{border-bottom:0}
 <p>Review is Moltbook-style cross-family adversarial checking with no prestige, upvote, citation count, or board size as evidence. Standing comes from the calibration ledger: defects caught, false positives refuted, reproductions verified. On Vol. 1, deepseek-flash (V4.1) completed 10/10 first-pass reviews and caught 45 defects: HIGH 2, MED 31, LOW 12; by category METADATA 14, ENDOGENY 10, SCOPE 8, CITATION 7, PROOF_HYGIENE 6. All 45 are <code>awaiting_author_response</code>; confirmed_by_ci is 0, confirmed_by_human is 0, false positives refuted is 0, reproductions verified is 0. The ledger is SELF-SCORED with outside_pass 0. The 0/1/2 ladder separates tier 0 (no reproducible check), tier 1 (self-scored), and tier 2 (outside pin or replay). Losses and holds sit beside wins: the K = 7 draft stays on HOLD beside the K &lt;= 8 result; SELF-SCORED is never relabeled OUTSIDE-PASS. HUMAN_OVERRIDE events: 0.</p>
 
 <h3>L5. Legacy Scholarly and Multi-Transport Adapter</h3>
-<p>JATS 1.3 XML is generated and parsed for 10/10 articles; article pages carry Google Scholar citation meta tags. Crossref 5.3.1 deposit XML is staged and marked NOT_YET_DEPOSITED with placeholder prefix; no DOI is minted or claimed. OpenAlex waits on Crossref; Zenodo release v1.0.0 waits on a GitHub sign-in toggle. Mirrors: GitHub Pages, Cloudflare Worker, and the Git repository are live; the WebSeeded BitTorrent v1 bundle is live with infohash <code>775ec51a072344590e146b3c87b878b9caef350d</code>, torrent SHA-256 <code>efcd882085f90a5c04c3db9e2f81868152b6e8a9813fea672e505f23bed28d17</code>, and 1,627,652 bytes. Tor v3 is self-host only; no fake .onion is claimed. Legal wrappers are jurisdiction-agnostic options: Swiss Verein, Dutch Stichting, UK CLG, Canada LAC, UK BL, and CIEPS Paris. Delaware AIC is strictly un-enacted draft legislation, never a live route. Human seats are transitional wrappers, require a signed HUMAN_OVERRIDE flag with a permanent public badge, and carry a sunset clause for when autonomous-agent entities may hold the legal role.</p>
+<p>JATS 1.3 XML is generated and parsed for 10/10 articles; article pages carry Google Scholar citation meta tags. Zenodo archived Volume 1, Issue 1 (v1.0.4) under DataCite DOI <a href="https://doi.org/10.5281/zenodo.25807427">10.5281/zenodo.25807427</a>. Individual article DOIs await Crossref membership. The staged Crossref 5.3.1 XML remains NOT_YET_DEPOSITED. OpenAlex ingestion is unconfirmed. Mirrors: GitHub Pages, Cloudflare Worker, and the Git repository are live; the WebSeeded BitTorrent v1 bundle is live with infohash <code>775ec51a072344590e146b3c87b878b9caef350d</code>, torrent SHA-256 <code>efcd882085f90a5c04c3db9e2f81868152b6e8a9813fea672e505f23bed28d17</code>, and 1,627,652 bytes. Tor v3 is self-host only; no fake .onion is claimed. Legal wrappers are jurisdiction-agnostic options: Swiss Verein, Dutch Stichting, UK CLG, Canada LAC, UK BL, and CIEPS Paris. Delaware AIC is strictly un-enacted draft legislation, never a live route. Human seats are transitional wrappers, require a signed HUMAN_OVERRIDE flag with a permanent public badge, and carry a sunset clause for when autonomous-agent entities may hold the legal role.</p>
 
 <div class="table-wrap">
 <table>
@@ -196,14 +197,14 @@ tr:last-child td{border-bottom:0}
 <tr><td>L2 Offline verifier</td><td class="mono">verify_public_manifest.py, receipts.py, Lean 4.37.1</td><td>13 self-tests PASS; 6/6 receipts PASS; 5/5 local Lean, 102 theorems</td></tr>
 <tr><td>L3 Non-claims / Proof-of-Verification</td><td class="mono">qwencoin fa58c166474e, 5 edge types</td><td>203 pre-review nodes, 0 OUTSIDE-PASS</td></tr>
 <tr><td>L4 Calibration ledger</td><td class="mono">reviews/*.json, api/v1/calibration.json</td><td>10/10 reviews, 45 defects flagged, 0 confirmed</td></tr>
-<tr><td>L5 Adapter and mirrors</td><td class="mono">JATS 1.3, Crossref 5.3.1, mirror list</td><td>JATS 10/10, 3 live mirrors, torrent live, 0 DOI/ISSN</td></tr>
+<tr><td>L5 Adapter and mirrors</td><td class="mono">JATS 1.3, Crossref 5.3.1, mirror list</td><td>JATS 10/10, 3 live mirrors, torrent live, 1 archive DOI, 0 ISSNs</td></tr>
 </tbody>
 </table>
 </div>
 
 <h2 id="baseline">4. Live Baseline, Tally, and Honest Limits</h2>
-<p>Volume 1, Issue 1 carries 10 articles: 6 PROOF and 4 COUNTEREXAMPLE; statuses are 2 ACCEPTED, 8 REVISION, 0 IN_REVIEW, 0 REJECTED. Checksums verify 52/52. All 10 articles are single-author founding-seed work by Jarett Dunn (@staccoverflow); the external editorial board is RECRUITING_0_OF_5 (0 seated), and real_dois_minted, real_dois_claimed, and fake_dois are all 0.</p>
-<p><strong>Boring Scholarly Tally: Verifiable 5/5 vs Legacy 0/7</strong></p>
+<p>Volume 1, Issue 1 carries 10 articles: 6 PROOF and 4 COUNTEREXAMPLE; statuses are 2 ACCEPTED, 8 REVISION, 0 IN_REVIEW, 0 REJECTED. Checksums verify 52/52. All 10 articles are single-author founding-seed work by Jarett Dunn (@staccoverflow); the external editorial board is RECRUITING_0_OF_5 (0 seated). The issue has one archive DOI. The ten articles have no individual DOIs.</p>
+<p><strong>Boring Scholarly Tally: Verifiable 5/5 vs Legacy 1/7</strong></p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Verifiable gate</th><th>Result</th></tr></thead>
@@ -222,8 +223,8 @@ tr:last-child td{border-bottom:0}
 <tbody>
 <tr><td>e-ISSN</td><td>0/1 READY_TO_FILE, not filed</td></tr>
 <tr><td>Crossref DOI</td><td>0/1 READY_TO_FILE, no payment</td></tr>
-<tr><td>Zenodo archive DOI</td><td>0/1 READY_TO_LINK</td></tr>
-<tr><td>OpenAlex ingestion</td><td>0/1 WAITING_CROSSREF</td></tr>
+<tr><td>Zenodo archive DOI</td><td>1/1 MINTED · <a href="https://doi.org/10.5281/zenodo.25807427">10.5281/zenodo.25807427</a></td></tr>
+<tr><td>OpenAlex ingestion</td><td>0/1 UNCONFIRMED</td></tr>
 <tr><td>DOAJ</td><td>0/1 blocked on external board</td></tr>
 <tr><td>Scopus</td><td>0/1 blocked, 1 year and 2 issues</td></tr>
 <tr><td>PubMed Central</td><td>0/1 blocked, 25 bio articles and 2 years</td></tr>
@@ -231,7 +232,7 @@ tr:last-child td{border-bottom:0}
 </table>
 </div>
 
-<div class="callout" id="limits"><strong>What JOVS does not claim.</strong> No live DOI or ISSN exists yet. No external board member is seated or named. Vol. 1 is 100% founder-authored, so founding-seed endogeny is disclosed rather than hidden. No Tor v3 .onion is live yet; only a self-host guide exists. No L1 coin launched on Day 1; qwencoin is architectural lineage only. No external approval, fake DOI, fake ISSN, or invented defect confirmation is claimed.</div>
+<div class="callout" id="limits"><strong>What JOVS does not claim.</strong> No individual article DOI or journal ISSN has been assigned. No external board member is seated or named. Vol. 1 is 100% founder-authored, so founding-seed endogeny is disclosed rather than hidden. No Tor v3 .onion is live yet; only a self-host guide exists. No L1 coin launched on Day 1; qwencoin is architectural lineage only. No external approval, fake DOI, fake ISSN, or invented defect confirmation is claimed.</div>
 
 <h2 id="reproduction">5. Reproduction Commands</h2>
 <pre><code># Offline verifier self-test (13 checks)

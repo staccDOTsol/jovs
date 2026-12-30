@@ -44,4 +44,4 @@
 
 - Every evidence quote above is a verbatim substring of the files listed for that edge in `docs/api/v1/nxn_edges.json`.
 - No edge was inferred from title similarity, shared toolchain, or broad topic overlap. Shared zero-import Lean 4.37.1 usage alone is not treated as `SHARES_TECHNIQUE`.
-- No DOI is claimed or invented in this graph. DOI status remains pending per journal metadata.
+- The [v1.0.4 archive DOI](https://doi.org/10.5281/zenodo.25807427) covers the complete issue. Graph nodes retain their article IDs pending individual Crossref DOIs.

@@ -38,6 +38,9 @@ REVERIFICATION_PAGE = DOCS / "reverification" / "index.html"
 CROSSREF_XML = PLUMBING / "crossref" / "vol1-issue1-deposit.xml"
 
 CONFIG = json.loads((ROOT / "journal.config.json").read_text(encoding="utf-8"))
+ZENODO = CONFIG["indexing"]["zenodo"]
+ARCHIVE_DOI = ZENODO["doi"]
+ARCHIVE_URL = f"https://doi.org/{ARCHIVE_DOI}"
 FOUNDING_DATE = CONFIG["founding_date"]
 YEAR, MONTH, DAY = FOUNDING_DATE.split("-")
 YEAR_INT = int(YEAR)
@@ -1069,7 +1072,7 @@ def build_jats(article: dict[str, object]) -> ET.Element:
     xml_sub(
         notes,
         "p",
-        "DOI pending Crossref membership. No DOI has been minted or claimed. "
+        f"Article DOI pending Crossref membership. Issue archive ({ZENODO['release']}) at {ARCHIVE_URL}. "
         f"APC 0 USD. License {CONFIG['license']} for content and {CONFIG['code_license']} for code. "
         f"External editorial board status: {CONFIG['external_board_status']}.",
     )
@@ -1127,7 +1130,7 @@ def write_citation_bib(article: dict[str, object]) -> Path:
     key = article["id"].replace("-", "_")
     lines = [
         f"% Citation record generated for {article['id']} from true article metadata.",
-        "% DOI pending Crossref membership; no DOI is claimed.",
+        f"% Complete issue archive ({ZENODO['release']}): {ARCHIVE_URL}",
         f"@article{{{key},",
         f"  author  = {{{' and '.join(authors)}}},",
         f"  title   = {{{bib_escape(article['title'])}}},",
@@ -1138,7 +1141,7 @@ def write_citation_bib(article: dict[str, object]) -> Path:
         f"  month   = {{dec}},",
         f"  pages   = {{{article['id'].split('-')[-1]}}},",
         f"  url     = {{{article['url']}}},",
-        f"  note    = {{Open access {CONFIG['license']}; APC 0 USD; DOI pending Crossref membership; review status {article['status']}}}",
+        f"  note    = {{Open access {CONFIG['license']}; APC 0 USD; article DOI pending Crossref membership; review status {article['status']}}}",
         "}",
     ]
     if article.get("source_paper"):
@@ -1371,7 +1374,7 @@ def render_article_html(article: dict[str, object]) -> str:
         f'<a class="pill blue" href="{rel}/">JOVS</a>'
         f'<span class="pill {"ok" if article["status"] == "ACCEPTED" else "blue" if article["status"] == "IN_REVIEW" else "pending"}">{html_escape(article["status"])}</span>'
         f'<span class="pill {"purple" if article["kind"] == "COUNTEREXAMPLE" else "blue"}">{html_escape(article["kind"])}</span>'
-        f'<span class="pill pending">DOI PENDING</span>'
+        f'<a class="pill ok" href="{ARCHIVE_URL}">ISSUE DOI · {ARCHIVE_DOI}</a>'
         f'<span class="pill muted">{html_escape(aid)}</span>'
         f"</div>"
     )
@@ -1602,7 +1605,7 @@ def render_article_html(article: dict[str, object]) -> str:
         f'<a href="./citation.bib">Citation BibTeX</a>'
         f'<a href="{rel}/api/v1/articles.json">API</a>'
         f'<a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a>'
-        f'</div><div>DOI pending Crossref membership. No fake DOI. CC-BY-4.0 content, MIT code. APC 0 USD.</div></div>'
+        f'</div><div>Individual article DOI pending Crossref membership. CC-BY-4.0 content, MIT code. APC 0 USD.</div></div>'
     )
     out.append("</article></main></body></html>\n")
     return "\n".join(out)
@@ -2042,6 +2045,8 @@ def build_stats(articles: list[dict[str, object]]) -> dict[str, object]:
             "issn": CONFIG["issn"],
             "doi_prefix_status": CONFIG["doi_prefix_status"],
             "doi_prefix": CONFIG["doi_prefix"],
+            "zenodo_doi": ARCHIVE_DOI,
+            "zenodo_release": ZENODO["release"],
             "crossref_schema": CONFIG["crossref_schema"],
             "volume": CONFIG["volume"],
             "issue": CONFIG["issue"],
@@ -2063,12 +2068,12 @@ def build_stats(articles: list[dict[str, object]]) -> dict[str, object]:
         },
         "checksums": checksum_totals,
         "identifiers": {
-            "real_dois_minted": 0,
-            "real_dois_claimed": 0,
+            "real_dois_minted": 1,
+            "real_dois_claimed": 1,
             "fake_dois": 0,
             "issn": None,
             "doi_prefix": None,
-            "zenodo_doi": None,
+            "zenodo_doi": ARCHIVE_DOI,
         },
         "board": {
             "founding_editor": CONFIG["founding_editor"],
@@ -2080,6 +2085,21 @@ def build_stats(articles: list[dict[str, object]]) -> dict[str, object]:
         "indexing": CONFIG["indexing"],
         "founding_issue_notice": FOUNDING_NOTICE,
     }
+
+
+def render_homepage_tally() -> str:
+    tally = json.loads((API_DIR / "tally.json").read_text(encoding="utf-8"))
+    gates = tally["legacy_plumbing"]
+    archive = next(g for g in gates if g["id"] == "zenodo_archive")
+    score = f"{sum(g['count'] == '1/1' for g in gates)}/{len(gates)}"
+    if (archive.get("doi") != ARCHIVE_DOI or archive.get("url") != ARCHIVE_URL
+            or archive["status"] != ZENODO["status"] or archive["count"] != "1/1"
+            or tally["legacy_score"] != score):
+        fail("tally.json does not match the issued Zenodo DOI or completed gates")
+    template = (ROOT / "scripts" / "homepage_tally.html").read_text(encoding="utf-8")
+    return (template.rstrip().replace("{{legacy_score}}", score)
+            .replace("{{release}}", html_escape(ZENODO["release"]))
+            .replace("{{doi}}", html_escape(ARCHIVE_DOI)))
 
 
 def render_homepage(articles: list[dict[str, object]], stats: dict[str, object]) -> str:
@@ -2118,16 +2138,19 @@ def render_homepage(articles: list[dict[str, object]], stats: dict[str, object])
     idx_css = {
         "READY_TO_FILE_US_ISSN_UPLINK": "ready",
         "PENDING_CROSSREF_MEMBERSHIP": "pending",
-        "PENDING_SIGNIN_GITHUB_TOGGLE": "pending",
+        "MINTED": "ready",
         "BLOCKED": "blocked",
     }
     idx_html_parts = []
     for key in ("us_issn", "crossref", "zenodo", "doaj", "scopus", "pmc"):
         item = stats["indexing"][key]
         css = idx_css.get(str(item["status"]), "pending")
+        state = html_escape(item["status"])
+        if key == "zenodo":
+            state = f'<a href="{ARCHIVE_URL}">{ARCHIVE_DOI}</a>'
         idx_html_parts.append(
             f'<div class="idx"><div class="name">{html_escape(item["label"])} <span class="dot {css}"></span></div>'
-            f'<div class="state">{html_escape(item["status"])}</div>'
+            f'<div class="state">{state}</div>'
             f'<div class="note">{html_escape(item["note"])}</div></div>'
         )
     idx_html = "".join(idx_html_parts)
@@ -2148,9 +2171,11 @@ def render_homepage(articles: list[dict[str, object]], stats: dict[str, object])
 <meta property="og:description" content="10 verified founding articles. Live gate badges, SHA-256 checks, JATS 1.3 XML, honest DOI and indexing status.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE_URL}/">
+<link rel="cite-as" href="{ARCHIVE_URL}">
 <style>{shared_css()}</style>
 </head>
 <body>
+{render_homepage_tally()}
 {top_nav(".")}
 <main class="wrap">
 <div class="strip" id="metrics-strip">{metrics_html}</div>
@@ -2285,7 +2310,7 @@ def render_homepage(articles: list[dict[str, object]], stats: dict[str, object])
           '<span class="pill muted">' + esc(item.id) + '</span>' +
           '<span class="pill ' + (item.kind === 'COUNTEREXAMPLE' ? 'purple' : 'blue') + '">' + esc(item.kind) + '</span>' +
           '<span class="pill ' + statusPillClass(item.status) + '" title="Recorded reviewer verdict: ' + esc(item.status_raw || item.status) + '">' + esc(item.status) + '</span>' +
-          '<span class="pill pending">DOI PENDING</span>' +
+          '<a class="pill ok" href="{ARCHIVE_URL}" title="Complete issue archive ({ZENODO["release"]})">ISSUE DOI</a>' +
         '</div>' +
         '<h2><a href="' + esc(item.site_path) + '">' + esc(item.title) + '</a></h2>' +
         '<div class="author">' + esc(item.author) + ' · ' + esc(item.published_date) + '</div>' +
@@ -2506,7 +2531,7 @@ def build_live_artifacts(articles: list[dict[str, object]]) -> tuple[int, int, i
                 "stale": False,
                 "never_deleted": True,
                 "source": f"docs/articles/{article_id} and reviews/{article_id}.json",
-                "what_i_do_not_claim": "No independent outside pass is claimed unless an external pin exists; no real DOI or ISSN is claimed.",
+                "what_i_do_not_claim": "An independent outside pass requires an external pin. No individual article DOI or journal ISSN has been assigned.",
             }
             write_json(row_path, row_data)
             state = "live"
@@ -3041,7 +3066,9 @@ def validate_misc(articles: list[dict[str, object]], crossref_info: dict[str, ob
     for path in sorted(DOCS.rglob("*.html")):
         text = path.read_text(encoding="utf-8")
         ids = set(re.findall(r'id=["\']([^"\']+)["\']', text))
-        for href in href_re.findall(text):
+        # The corpus browser builds links from JSON in a JS template. Check static markup only.
+        markup = re.sub(r"(<script\b[^>]*>).*?</script>", r"\1</script>", text, flags=re.I | re.S)
+        for href in href_re.findall(markup):
             if href.startswith(("http://", "https://", "mailto:", "tel:", "data:", "javascript:")):
                 continue
             checked_links += 1
@@ -3070,7 +3097,7 @@ def validate_misc(articles: list[dict[str, object]], crossref_info: dict[str, ob
     dash_hits: list[str] = []
     handle_hits: list[str] = []
     doi_hits: list[str] = []
-    doi_pattern = re.compile(r"10\.\d{4,9}/[^\s\"'<>]+")
+    doi_pattern = re.compile(r"10\.\d{4,9}/[^\s\"'<>`\[\]()\\]+")
     retired_lower = RETIRED_HANDLE.lower()
     for path in text_files_for_scan():
         try:
@@ -3082,6 +3109,11 @@ def validate_misc(articles: list[dict[str, object]], crossref_info: dict[str, ob
         if retired_lower in text.lower():
             handle_hits.append(str(path.relative_to(ROOT)))
         for match in doi_pattern.finditer(text):
+            doi = match.group(0).rstrip(".,")
+            if doi == ARCHIVE_DOI:
+                continue
+            if doi == f"{ARCHIVE_DOI}.svg" and text.endswith("https://zenodo.org/badge/DOI/", 0, match.start()):
+                continue
             doi_hits.append(f"{path.relative_to(ROOT)}: {match.group(0)}")
     for hit in dash_hits:
         fail(f"en or em dash found in {hit}")
@@ -3089,6 +3121,17 @@ def validate_misc(articles: list[dict[str, object]], crossref_info: dict[str, ob
         fail(f"retired handle found in {hit}")
     for hit in doi_hits:
         fail(f"fake DOI pattern found: {hit}")
+
+    # Keep the issue citation and badge aligned with the release, separate from article DOIs.
+    for path in (ROOT / "README.md", DOCS / "index.html"):
+        if path.is_file():
+            page = path.read_text(encoding="utf-8")
+            if ARCHIVE_URL not in page or f"https://zenodo.org/badge/DOI/{ARCHIVE_DOI}.svg" not in page:
+                fail(f"missing Zenodo archive link or badge in {path.name}")
+    for name in ("CITATION.cff", ".zenodo.json"):
+        path = ROOT / name
+        if path.is_file() and ARCHIVE_DOI not in path.read_text(encoding="utf-8"):
+            fail(f"missing issue DOI in {name}")
 
     # Fake approval/board checks
     accepted_without_review = [
@@ -3120,7 +3163,7 @@ def validate_misc(articles: list[dict[str, object]], crossref_info: dict[str, ob
 
     # Required files
     required_files = [
-        "journal.config.json", "README.md", "LICENSE", "LICENSE-CONTENT", ".zenodo.json",
+        "journal.config.json", "README.md", "CITATION.cff", "LICENSE", "LICENSE-CONTENT", ".zenodo.json",
         "plumbing/FILINGS.md", "plumbing/crossref/vol1-issue1-deposit.xml",
         ".github/ISSUE_TEMPLATE/submit_paper.yml", ".github/ISSUE_TEMPLATE/review_report.yml",
         ".github/workflows/desk-check.yml",
@@ -3231,6 +3274,10 @@ def validate_misc(articles: list[dict[str, object]], crossref_info: dict[str, ob
 def main() -> int:
     if not CONFIG.get("name") or not CONFIG.get("abbrev"):
         fail("journal.config.json missing name or abbrev")
+    # Only the independently verified issue release may pass the DOI scan.
+    if (ZENODO["status"], ZENODO["release"], ARCHIVE_DOI) != ("MINTED", "v1.0.4", "10.5281/zenodo.25807427"):
+        print("Unverified Zenodo archive identifier or release", file=sys.stderr)
+        return 1
 
     API_DIR.mkdir(parents=True, exist_ok=True)
     CROSSREF_XML.parent.mkdir(parents=True, exist_ok=True)

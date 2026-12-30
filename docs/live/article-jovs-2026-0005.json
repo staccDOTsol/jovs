@@ -1,6 +1,6 @@
 {
   "schema": "jovs-live-article-v1",
-  "generated_at": "2026-12-30T05:41:47Z",
+  "generated_at": "2026-12-30T21:01:22Z",
   "article_id": "jovs-2026-0005",
   "status": "REVISION",
   "status_raw": "MINOR_REVISION",
@@ -24,5 +24,5 @@
   "stale": false,
   "never_deleted": true,
   "source": "docs/articles/jovs-2026-0005 and reviews/jovs-2026-0005.json",
-  "what_i_do_not_claim": "No independent outside pass is claimed unless an external pin exists; no real DOI or ISSN is claimed."
+  "what_i_do_not_claim": "An independent outside pass requires an external pin. No individual article DOI or journal ISSN has been assigned."
 }

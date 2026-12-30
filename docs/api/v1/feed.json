@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T05:41:47Z",
+  "generated_at": "2026-12-30T21:03:13Z",
   "journal": {
     "name": "Journal of Open Verified Science",
     "abbrev": "JOVS",
@@ -19,12 +19,14 @@
     "issn": null,
     "doi_prefix_status": "PENDING_CROSSREF_MEMBERSHIP",
     "doi_prefix": null,
+    "zenodo_doi": "10.5281/zenodo.25807427",
+    "zenodo_release": "v1.0.4",
     "crossref_schema": "5.3.1",
     "volume": 1,
     "issue": 1
   },
   "stats": {
-    "generated_at": "2026-12-30T05:41:47Z",
+    "generated_at": "2026-12-30T21:03:13Z",
     "journal": {
       "name": "Journal of Open Verified Science",
       "abbrev": "JOVS",
@@ -44,6 +46,8 @@
       "issn": null,
       "doi_prefix_status": "PENDING_CROSSREF_MEMBERSHIP",
       "doi_prefix": null,
+      "zenodo_doi": "10.5281/zenodo.25807427",
+      "zenodo_release": "v1.0.4",
       "crossref_schema": "5.3.1",
       "volume": 1,
       "issue": 1
@@ -96,12 +100,12 @@
       "mismatch": 0
     },
     "identifiers": {
-      "real_dois_minted": 0,
-      "real_dois_claimed": 0,
+      "real_dois_minted": 1,
+      "real_dois_claimed": 1,
       "fake_dois": 0,
       "issn": null,
       "doi_prefix": null,
-      "zenodo_doi": null
+      "zenodo_doi": "10.5281/zenodo.25807427"
     },
     "board": {
       "founding_editor": {
@@ -129,11 +133,11 @@
         "note": "Deposit XML staged at plumbing/crossref/vol1-issue1-deposit.xml with placeholder prefix 10.XXXXX and status NOT_YET_DEPOSITED."
       },
       "zenodo": {
-        "label": "Zenodo DOI",
-        "status": "PENDING_SIGNIN_GITHUB_TOGGLE",
-        "release": "v1.0.0",
-        "doi": null,
-        "note": "One GitHub toggle after Zenodo sign-in auto-mints a permanent DOI on GitHub release v1.0.0."
+        "label": "Zenodo archive DOI",
+        "status": "MINTED",
+        "release": "v1.0.4",
+        "doi": "10.5281/zenodo.25807427",
+        "note": "DataCite DOI for Volume 1, Issue 1 (v1.0.4)."
       },
       "doaj": {
         "label": "DOAJ",

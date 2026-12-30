@@ -17,7 +17,7 @@ This file is the working docket for identifier and index applications. Every fie
 | --- | --- | --- | --- |
 | e-ISSN (global, non-US-first: ISSN Canada / LAC, ISSN UK / British Library, CIEPS Paris, US ISSN Center / LoC) | READY_TO_FILE_US_ISSN_UPLINK | Not filed. No ISSN assigned. | File free application using dossier 1 below. Recommended non-US-first order: ISSN Canada / Library and Archives Canada (about 10 business days), then ISSN UK / British Library (about 2 weeks), then CIEPS Paris for international or no national centre, then US ISSN Center / LoC (ISSN Uplink) as fallback. |
 | Crossref Direct Membership and DOI prefix | PENDING_CROSSREF_MEMBERSHIP | Not a member. No prefix assigned. Deposit XML staged with placeholder prefix 10.XXXXX and marked NOT_YET_DEPOSITED. | File membership application using dossier 2; obtain real prefix; then update and upload XML. |
-| Zenodo GitHub Integration | PENDING_SIGNIN_GITHUB_TOGGLE | Not enabled. No Zenodo DOI minted. .zenodo.json is committed. | Sign in to Zenodo, toggle staccDOTsol/jovs ON, publish GitHub release v1.0.0. |
+| Zenodo GitHub Integration | MINTED | Volume 1, Issue 1 (v1.0.4) is archived under [10.5281/zenodo.25807427](https://doi.org/10.5281/zenodo.25807427). | Cite this version for the complete issue. |
 | DOAJ Diamond OA | BLOCKED | 10 research articles published. Diamond OA and policies are public. | Blockers: independent external editorial board of at least 5 (currently 0 of 5) and non-endogeny across non-founder authors (currently 0 non-founder authors). |
 | Scopus | BLOCKED | Volume 1, Issue 1 only. | Needs at least 1 year of publishing and at least 2 issues. |
 | PubMed Central (PMC) | BLOCKED | JATS 1.3 XML generated for all 10 articles. | Needs at least 25 final biomedical articles (currently 0), and 2 years of publisher history (currently 0). ISSN also needed. |
@@ -186,35 +186,15 @@ curl -sS -F 'operation=doMDUpload' \
 ```
 
 6. Inspect the submission response for success or error counts. Confirm each DOI resolves at https://doi.org/<prefix>/jovs.2026.000N.
-7. Only after successful registration, add the real DOI values to journal.config.json, article metadata, JATS XML, and the site. Until then, every article page shows DOI PENDING.
+7. Only after successful registration, add the real DOI values to journal.config.json, article metadata, JATS XML, and the site. Until then, article DOIs remain unassigned.
 
 ---
 
 ## Dossier 3: Zenodo GitHub Integration
 
-Official portal: https://zenodo.org/account/settings/github/ (after signing in)
-Status: PENDING_SIGNIN_GITHUB_TOGGLE
-Release tag: v1.0.0
-Minted DOI: none yet (null)
+Zenodo archived [staccDOTsol/jovs v1.0.4](https://github.com/staccDOTsol/jovs/releases/tag/v1.0.4) on 2026-12-30. The permanent DataCite DOI [10.5281/zenodo.25807427](https://doi.org/10.5281/zenodo.25807427) identifies the complete Volume 1, Issue 1 archive.
 
-### Copy-paste steps
-
-1. Sign in to Zenodo using the GitHub account that owns staccDOTsol. This is the one manual authentication step.
-2. Open Zenodo GitHub settings. Find staccDOTsol/jovs in the repository list. Flip the toggle ON. One toggle enables archiving for every future GitHub release.
-3. Confirm .zenodo.json on the default branch contains the v1.0.0 metadata already committed in this repository.
-4. Create and publish the GitHub release with tag v1.0.0, title "JOVS v1.0.0: Volume 1, Issue 1", and release notes describing the 10 founding articles, JATS XML, API JSON, zero APC, CC-BY-4.0 content, MIT code, and 0 of 5 external board.
-5. Wait for the Zenodo archive job. Copy the permanent Zenodo DOI that Zenodo mints.
-6. Add the Zenodo DOI badge to README.md, record the DOI in journal.config.json under indexing.zenodo.doi, change status from PENDING_SIGNIN_GITHUB_TOGGLE to MINTED, and rebuild the site.
-7. Never display a Zenodo DOI before Zenodo has actually minted it.
-
-Release checklist:
-
-- [x] .zenodo.json committed
-- [x] LICENSE (MIT) and LICENSE-CONTENT (CC-BY-4.0) present
-- [x] README.md, docs/, scripts/, worker/, plumbing/ committed
-- [ ] Zenodo GitHub toggle enabled
-- [ ] GitHub release v1.0.0 published
-- [ ] Zenodo DOI minted and recorded
+Use `CITATION.cff` for the issue citation. Keep individual article DOI fields empty until Crossref registration. For future releases, verify each new DOI against the published Zenodo record before updating `indexing.zenodo` in `journal.config.json`.
 
 ---
 
@@ -258,7 +238,7 @@ Met: 10 research articles published in Volume 1, Issue 1.
 - First published: 2026-12-30
 - Number of research articles: 10
 - Editorial board: founding editor Jarett Dunn; external board 0 of 5, recruitment open
-- Archiving: GitHub repository and GitHub Pages; Zenodo GitHub integration pending
+- Archiving: GitHub repository, GitHub Pages and the [Zenodo v1.0.4 archive](https://doi.org/10.5281/zenodo.25807427)
 - Plagiarism and ethics: see policies/ethics-coi.md and policies/retraction.md
 - Review process: see policies/peer-review.md
 - AI disclosure: see policies/ai-authorship-review.md
@@ -293,7 +273,7 @@ Current history: Volume 1, Issue 1 published 2026-12-30. One issue, zero complet
 - Editorial board: founding editor Jarett Dunn; external board 0 of 5, recruitment open
 - License: CC-BY-4.0 content, MIT code
 - APC: 0 USD
-- Archiving: GitHub plus Zenodo integration pending
+- Archiving: GitHub and the [Zenodo v1.0.4 archive](https://doi.org/10.5281/zenodo.25807427)
 - Eligibility date: not before 2 issues and at least 1 full year of publishing
 
 ---
@@ -326,7 +306,7 @@ Current history: Volume 1, Issue 1 published 2026-12-30. 0 biomedical articles. 
 - Publisher history: 0 years (requirement: 2 years)
 - Access model: open access, CC-BY-4.0, APC 0 USD
 - Peer review: AI-first cross-family adversarial review with named human Editor-of-Record accountability
-- Archiving: GitHub plus Zenodo integration pending
+- Archiving: GitHub and the [Zenodo v1.0.4 archive](https://doi.org/10.5281/zenodo.25807427)
 - Eligibility date: not before 25 final biomedical articles, JATS XML for all, assigned ISSN, and 2 years of publisher history
 
 ---
@@ -334,7 +314,7 @@ Current history: Volume 1, Issue 1 published 2026-12-30. 0 biomedical articles. 
 ## Filing order recommendation
 
 1. e-ISSN (global, non-US-first): free, start now. File ISSN Canada / Library and Archives Canada first (about 10 business days), then ISSN UK / British Library (about 2 weeks), then CIEPS Paris if no national centre applies, with US ISSN Center / LoC as fallback. Needed for Crossref, DOAJ, Scopus, and PMC.
-2. Zenodo GitHub toggle and release v1.0.0: fast, free, mints a persistent archive DOI independent of Crossref.
+2. Zenodo archiving is complete for [v1.0.4](https://doi.org/10.5281/zenodo.25807427).
 3. Crossref Direct Membership: 200 USD annual fee plus 10.00 USD for 10 article DOIs in 2026; prefix required for journal DOIs.
 4. External editorial board recruitment: seat at least 5 real independent members with public affiliations and conflicts. This unblocks DOAJ and strengthens Scopus and PMC.
 5. Publish non-founder authors through the public submission and review process. This unblocks DOAJ non-endogeny and Scopus diversity.
