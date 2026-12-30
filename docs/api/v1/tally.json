@@ -17,7 +17,7 @@
       "label": "Crossref DOIs (5.3.1 XML ready)",
       "status": "READY_TO_FILE",
       "count": "0/1",
-      "blocker": "Needs $200-$275/yr membership + payment"
+      "blocker": "Optional paid route ($200-$275/yr); Zenodo DataCite DOI gives $0 DOI + OpenAlex first"
     },
     {
       "id": "zenodo_archive",
@@ -31,7 +31,7 @@
       "label": "OpenAlex Graph Ingestion",
       "status": "WAITING_CROSSREF",
       "count": "0/1",
-      "blocker": "Ingests automatically after Crossref DOIs mint"
+      "blocker": "Ingests Zenodo/DataCite DOIs ($0) OR Crossref DOIs automatically once first DOI mints"
     },
     {
       "id": "doaj",
