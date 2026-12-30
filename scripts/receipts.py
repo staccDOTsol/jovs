@@ -251,6 +251,7 @@ def verify_tree():
         "issue": 1,
         "article": 10,
         "review": 10,
+        "defect": 45,
         "nodes": 22,
         "edges": 21,
         "roots": 1,
@@ -293,17 +294,93 @@ def verify_calibration():
         raise ReceiptError("calibration.json confirmed_by_ci must be awaiting_author_response with count 0")
     if not isinstance(human, dict) or human.get("status") != "awaiting_author_response" or human.get("count") != 0:
         raise ReceiptError("calibration.json confirmed_by_human must be awaiting_author_response with count 0")
+    tree = load_json(ROOT / "docs" / "tree.json", "tree.json")
+    review_nodes = {
+        node.get("id"): node
+        for node in tree.get("nodes", [])
+        if isinstance(node, dict) and node.get("type") == "review"
+    }
+    allowed_statuses = {"FIXED_VERIFIED", "VERIFIED_PRESENT", "RECONCILED_IN_ADDENDUM"}
     for defect in defects:
         if defect.get("confirmed_by_ci") != "awaiting_author_response":
             raise ReceiptError("calibration defect confirmed_by_ci is not awaiting_author_response")
         if defect.get("confirmed_by_human") != "awaiting_author_response":
             raise ReceiptError("calibration defect confirmed_by_human is not awaiting_author_response")
+        rid = defect.get("review_node_id")
+        node = review_nodes.get(rid)
+        if not isinstance(node, dict):
+            raise ReceiptError(f"calibration defect review_node_id is not a real review node: {rid}")
+        if node.get("article_id") != defect.get("article_id"):
+            raise ReceiptError(f"calibration defect review node article mismatch: {rid}")
+        if defect.get("reverification_status") not in allowed_statuses:
+            raise ReceiptError(f"calibration defect reverification_status invalid: {defect.get('reverification_status')}")
+        addendum = defect.get("addendum_file")
+        if not isinstance(addendum, str) or not (ROOT / addendum).is_file():
+            raise ReceiptError(f"calibration defect addendum missing: {addendum}")
     separation = calibration.get("scoring_separation")
     if not isinstance(separation, dict) or separation.get("self_scored") is not True or separation.get("outside_pass") != 0:
         raise ReceiptError("calibration.json scoring separation mismatch")
     if calibration.get("human_override", {}).get("events") != 0:
         raise ReceiptError("calibration.json human_override events must be 0 when none filed")
     return total, reviewer_model
+
+
+def verify_reverification():
+    ledger = load_json(ROOT / "docs" / "api" / "v1" / "reverification.json", "reverification.json")
+    if ledger.get("schema") != "jovs-reverification-ledger-v1":
+        raise ReceiptError("reverification.json schema mismatch")
+    if ledger.get("append_only") is not True:
+        raise ReceiptError("reverification.json must declare append_only=true")
+    if ledger.get("original_review_records_mutated") is not False:
+        raise ReceiptError("reverification.json must declare original_review_records_mutated=false")
+    tree = load_json(ROOT / "docs" / "tree.json", "tree.json")
+    review_nodes = {
+        node.get("id"): node
+        for node in tree.get("nodes", [])
+        if isinstance(node, dict) and node.get("type") == "review"
+    }
+    articles = ledger.get("articles")
+    if not isinstance(articles, list) or len(articles) != 10:
+        raise ReceiptError("reverification.json must have 10 article entries")
+    allowed_statuses = {"FIXED_VERIFIED", "VERIFIED_PRESENT", "RECONCILED_IN_ADDENDUM"}
+    total = 0
+    status_counts = {}
+    for row in articles:
+        if not isinstance(row, dict):
+            raise ReceiptError("reverification article row is not an object")
+        aid = row.get("article_id")
+        rid = row.get("review_node_id")
+        node = review_nodes.get(rid)
+        if not isinstance(node, dict) or node.get("article_id") != aid:
+            raise ReceiptError(f"reverification article {aid} review_node_id is not a real review node: {rid}")
+        addendum = row.get("addendum_file")
+        if not isinstance(addendum, str) or not (ROOT / addendum).is_file():
+            raise ReceiptError(f"reverification article {aid} addendum missing: {addendum}")
+        defects = row.get("defects")
+        if not isinstance(defects, list):
+            raise ReceiptError(f"reverification article {aid} defects missing")
+        if len(defects) != row.get("defects_flagged"):
+            raise ReceiptError(f"reverification article {aid} defect count mismatch")
+        for defect in defects:
+            if not isinstance(defect, dict):
+                raise ReceiptError(f"reverification article {aid} defect is not an object")
+            if defect.get("review_node_id") != rid:
+                raise ReceiptError(f"reverification defect review_node_id mismatch for {aid}")
+            if defect.get("original_review_record_mutated") is not False:
+                raise ReceiptError(f"reverification defect mutated flag invalid for {aid}")
+            status = defect.get("reverification_status")
+            if status not in allowed_statuses:
+                raise ReceiptError(f"reverification defect status invalid for {aid}: {status}")
+            status_counts[status] = status_counts.get(status, 0) + 1
+            total += 1
+    if total != 45:
+        raise ReceiptError(f"reverification.json expected 45 defects, found {total}")
+    summary = ledger.get("summary")
+    if not isinstance(summary, dict) or summary.get("defects_total") != total:
+        raise ReceiptError("reverification.json summary defects_total mismatch")
+    if summary.get("by_reverification_status") != dict(sorted(status_counts.items())):
+        raise ReceiptError("reverification.json status summary mismatch")
+    return len(articles), total
 
 
 def recompute_issue_manifest():
@@ -447,6 +524,15 @@ def main():
         passed += 1
     except ReceiptError as exc:
         failures.append(("calibration.json", str(exc)))
+    try:
+        reverify_articles, reverify_defects = verify_reverification()
+        print(
+            f"PASS: reverification.json articles={reverify_articles} defects={reverify_defects} "
+            "links_to_real_review_nodes=true original_review_records_mutated=false"
+        )
+        passed += 1
+    except ReceiptError as exc:
+        failures.append(("reverification.json", str(exc)))
     try:
         chain_count, digest, pinned_files = verify_release_chain()
         print(

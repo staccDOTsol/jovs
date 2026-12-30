@@ -1,9 +1,9 @@
 {
   "schema": "jovs-beacon-v1",
-  "generated_at": "2026-12-30T04:26:10Z",
+  "generated_at": "2026-12-30T05:41:47Z",
   "append_only": true,
-  "count": 1,
-  "head": "aa82ac73869594a99a52e779da139c4a9b7b661f4a8b340a607690d280daccea",
+  "count": 2,
+  "head": "9ff818d7b74569fc106cefe17e3cc9a7b2b3d23af233eab6766b7b128aa8b74f",
   "entries": [
     {
       "seq": 1,
@@ -38,6 +38,40 @@
       "fingerprint": "14cc67cbdb27019a74f5623bb97a6798b33565f98a9e61f75bf26f3d9d7dccaa",
       "prev": null,
       "entry_sha256": "aa82ac73869594a99a52e779da139c4a9b7b661f4a8b340a607690d280daccea"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-30T05:41:18Z",
+      "date": "2026-12-30",
+      "type": "snapshot",
+      "volume": 1,
+      "issue": 1,
+      "state": {
+        "articles_total": 10,
+        "statuses": {
+          "IN_REVIEW": 0,
+          "ACCEPTED": 2,
+          "REVISION": 8,
+          "REJECTED": 0
+        },
+        "kinds": {
+          "PROOF": 6,
+          "COUNTEREXAMPLE": 4
+        },
+        "reviews_present": 10,
+        "checksums": {
+          "listed": 52,
+          "verified": 52,
+          "missing": 0,
+          "mismatch": 0
+        },
+        "release_manifest_sha256": "c84f0e980537304cee98407ac2705d2d3b41c0e88cac7799380c9e7b2c3bb3a9",
+        "live": 10,
+        "stale": 0
+      },
+      "fingerprint": "e751844373ccc6e6b61b24d4eb31a0be4a8c4141df2344afa89276f04f296959",
+      "prev": "aa82ac73869594a99a52e779da139c4a9b7b661f4a8b340a607690d280daccea",
+      "entry_sha256": "9ff818d7b74569fc106cefe17e3cc9a7b2b3d23af233eab6766b7b128aa8b74f"
     }
   ]
 }

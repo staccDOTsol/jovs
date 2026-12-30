@@ -1,7 +1,7 @@
 {
   "schema": "jovs-agentic-corpus-v1",
   "generated_at": "2026-12-30T04:26:00Z",
-  "note": "Honest pre-review index of 203 live public non-Bryce proof/audit repositories. None are marked ACCEPTED or OUTSIDE-PASS until independently reviewed.",
+  "note": "Honest pre-review index of 203 live public externally sourced proof/audit repositories. None are marked ACCEPTED or OUTSIDE-PASS until independently reviewed.",
   "count": 203,
   "nodes": [
     {

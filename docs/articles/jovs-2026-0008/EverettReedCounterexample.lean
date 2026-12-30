@@ -365,7 +365,7 @@ theorem isIndP4_of_check (n : Nat) (x y : Fin n × VLabel) (hne : x ≠ y)
   obtain ⟨⟨⟨⟨⟨hbx, hby⟩, hba⟩, eab⟩, eby⟩, nxb⟩ := hb'
   exact ⟨a, b, hax.symm, hbx.symm, hne, hba.symm, hay, hby, exa, eab, eby, nxb, hno, nay⟩
 
-/-- Exact edge count of `G_3`: `2 * |E(G_3)| = 300`, i.e. `|E(G_3)| = 150`. -/
+/-- Exact edge count of `G_3`: `2 * |E(G_3)| = 240`, i.e. `|E(G_3)| = 120`. -/
 def degreeSum (n : Nat) : Nat :=
   (allVerts n).foldl (fun acc x => acc + (allVerts n).countP (fun y => gnAdj n x y)) 0
 

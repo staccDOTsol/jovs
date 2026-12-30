@@ -1,0 +1,41 @@
+{
+  "schema": "jovs-nxn-edges-v1",
+  "node_count": 10,
+  "directed_pairs_evaluated": 90,
+  "verified_edges": [
+    {
+      "from": "jovs-2026-0005",
+      "to": "jovs-2026-0004",
+      "edge_type": "CITES",
+      "evidence_quote": "The paper cites Dun26PP8, the same-author companion submitted as jovs-2026-0004 in the same single-author founding issue, creating an intra-issue self-citation dependency.",
+      "files": [
+        "docs/articles/jovs-2026-0005/ADDENDUM.md",
+        "docs/articles/jovs-2026-0005/article.xml"
+      ]
+    },
+    {
+      "from": "jovs-2026-0005",
+      "to": "jovs-2026-0004",
+      "edge_type": "SHARES_TECHNIQUE",
+      "evidence_quote": "zero-float, 60-digit directed-rounding Python Decimal full halving-tree dynamic-programming certificate",
+      "files": [
+        "docs/articles/jovs-2026-0005/main.tex",
+        "docs/articles/jovs-2026-0004/main.tex",
+        "docs/articles/jovs-2026-0005/article.xml",
+        "docs/articles/jovs-2026-0004/article.xml"
+      ]
+    },
+    {
+      "from": "jovs-2026-0004",
+      "to": "jovs-2026-0005",
+      "edge_type": "SHARES_TECHNIQUE",
+      "evidence_quote": "zero-float, 60-digit directed-rounding Python Decimal full halving-tree dynamic-programming certificate",
+      "files": [
+        "docs/articles/jovs-2026-0004/main.tex",
+        "docs/articles/jovs-2026-0005/main.tex",
+        "docs/articles/jovs-2026-0004/article.xml",
+        "docs/articles/jovs-2026-0005/article.xml"
+      ]
+    }
+  ]
+}

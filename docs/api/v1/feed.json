@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T04:26:10Z",
+  "generated_at": "2026-12-30T05:41:47Z",
   "journal": {
     "name": "Journal of Open Verified Science",
     "abbrev": "JOVS",
@@ -24,7 +24,7 @@
     "issue": 1
   },
   "stats": {
-    "generated_at": "2026-12-30T04:26:10Z",
+    "generated_at": "2026-12-30T05:41:47Z",
     "journal": {
       "name": "Journal of Open Verified Science",
       "abbrev": "JOVS",
@@ -90,8 +90,8 @@
       "remote_pinned_articles": 5
     },
     "checksums": {
-      "listed": 42,
-      "verified": 42,
+      "listed": 52,
+      "verified": 52,
       "missing": 0,
       "mismatch": 0
     },
@@ -194,7 +194,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "4/4 local SHA-256 entries match"
+          "detail": "5/5 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -222,8 +222,8 @@
       "local_lean_files": [],
       "lean_theorems": 0,
       "checksum_summary": {
-        "listed": 4,
-        "verified": 4,
+        "listed": 5,
+        "verified": 5,
         "missing": 0,
         "mismatch": 0
       },
@@ -254,7 +254,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "4/4 local SHA-256 entries match"
+          "detail": "5/5 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -282,8 +282,8 @@
       "local_lean_files": [],
       "lean_theorems": 0,
       "checksum_summary": {
-        "listed": 4,
-        "verified": 4,
+        "listed": 5,
+        "verified": 5,
         "missing": 0,
         "mismatch": 0
       },
@@ -314,7 +314,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "4/4 local SHA-256 entries match"
+          "detail": "5/5 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -342,8 +342,8 @@
       "local_lean_files": [],
       "lean_theorems": 0,
       "checksum_summary": {
-        "listed": 4,
-        "verified": 4,
+        "listed": 5,
+        "verified": 5,
         "missing": 0,
         "mismatch": 0
       },
@@ -374,7 +374,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "4/4 local SHA-256 entries match"
+          "detail": "5/5 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -402,8 +402,8 @@
       "local_lean_files": [],
       "lean_theorems": 0,
       "checksum_summary": {
-        "listed": 4,
-        "verified": 4,
+        "listed": 5,
+        "verified": 5,
         "missing": 0,
         "mismatch": 0
       },
@@ -434,7 +434,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "4/4 local SHA-256 entries match"
+          "detail": "5/5 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -462,8 +462,8 @@
       "local_lean_files": [],
       "lean_theorems": 0,
       "checksum_summary": {
-        "listed": 4,
-        "verified": 4,
+        "listed": 5,
+        "verified": 5,
         "missing": 0,
         "mismatch": 0
       },
@@ -494,7 +494,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "5/5 local SHA-256 entries match"
+          "detail": "6/6 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -524,8 +524,8 @@
       ],
       "lean_theorems": 38,
       "checksum_summary": {
-        "listed": 5,
-        "verified": 5,
+        "listed": 6,
+        "verified": 6,
         "missing": 0,
         "mismatch": 0
       },
@@ -556,7 +556,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "4/4 local SHA-256 entries match"
+          "detail": "5/5 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -586,8 +586,8 @@
       ],
       "lean_theorems": 15,
       "checksum_summary": {
-        "listed": 4,
-        "verified": 4,
+        "listed": 5,
+        "verified": 5,
         "missing": 0,
         "mismatch": 0
       },
@@ -618,7 +618,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "4/4 local SHA-256 entries match"
+          "detail": "5/5 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -648,8 +648,8 @@
       ],
       "lean_theorems": 16,
       "checksum_summary": {
-        "listed": 4,
-        "verified": 4,
+        "listed": 5,
+        "verified": 5,
         "missing": 0,
         "mismatch": 0
       },
@@ -680,7 +680,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "4/4 local SHA-256 entries match"
+          "detail": "5/5 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -710,8 +710,8 @@
       ],
       "lean_theorems": 18,
       "checksum_summary": {
-        "listed": 4,
-        "verified": 4,
+        "listed": 5,
+        "verified": 5,
         "missing": 0,
         "mismatch": 0
       },
@@ -729,7 +729,7 @@
       "kind": "COUNTEREXAMPLE",
       "status": "REVISION",
       "status_raw": "MINOR_REVISION",
-      "headline": "10^-14 interval brackets, HKO > 1, quartic sign changes, 6 facet tables, 15 theorems",
+      "headline": "10^-14 interval brackets, HKO > 1, quartic sign changes, 5 encoded facet examples, 15 theorems",
       "abstract": "Standalone zero-import Lean 4.37.1 formalization of exact algebraic, interval-enclosure, Pythagorean rotation, and combinatorial facet certificates from arXiv:2612.42572v1 (Osayande, Pan, and Riley, Explicit polytopal counterexamples to the equality case of Viterbo's conjecture). The file certifies cleared-denominator rotation orthogonality, 10^-14 integer brackets for sqrt(5) and phi, HKO sys(Pi x Pi') > 1, quartic sign changes for Examples 1 and 5, and table facet counts. The file contains 15 theorems with zero imports, zero sorry, zero native_decide, and zero custom axioms (10/15 use zero axioms). Symplectic geometry, generalized closed characteristics, Zoll characterization, Niven's theorem, and the analytic intermediate value theorem remain outside Lean.",
       "abstract_short": "Standalone zero-import Lean 4.37.1 formalization of exact algebraic, interval-enclosure, Pythagorean rotation, and combinatorial facet certificates from arXiv:2612.42572v1 (Osay...",
       "defects": 5,
@@ -742,7 +742,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "5/5 local SHA-256 entries match"
+          "detail": "6/6 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -772,8 +772,8 @@
       ],
       "lean_theorems": 15,
       "checksum_summary": {
-        "listed": 5,
-        "verified": 5,
+        "listed": 6,
+        "verified": 6,
         "missing": 0,
         "mismatch": 0
       },

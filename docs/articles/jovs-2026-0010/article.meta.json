@@ -12,7 +12,7 @@
     }
   ],
   "kind": "COUNTEREXAMPLE",
-  "headline": "10^-14 interval brackets, HKO > 1, quartic sign changes, 6 facet tables, 15 theorems",
+  "headline": "10^-14 interval brackets, HKO > 1, quartic sign changes, 5 encoded facet examples, 15 theorems",
   "license": "MIT",
   "source_paper": {
     "arxiv": "2612.42572",
@@ -20,5 +20,11 @@
     "authors": "Osayande, Pan, and Riley",
     "date": "2026-12-26"
   },
-  "keywords": ["Lean 4", "formal verification", "Viterbo conjecture", "interval enclosure", "counterexample"]
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Viterbo conjecture",
+    "interval enclosure",
+    "counterexample"
+  ]
 }

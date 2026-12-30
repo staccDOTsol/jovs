@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T04:26:10Z",
+  "generated_at": "2026-12-30T05:41:47Z",
   "journal": {
     "name": "Journal of Open Verified Science",
     "abbrev": "JOVS",
@@ -54,7 +54,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "4/4 local SHA-256 entries match"
+          "detail": "5/5 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -82,8 +82,8 @@
       "local_lean_files": [],
       "lean_theorems": 0,
       "checksum_summary": {
-        "listed": 4,
-        "verified": 4,
+        "listed": 5,
+        "verified": 5,
         "missing": 0,
         "mismatch": 0
       },
@@ -91,6 +91,13 @@
       "published_date": "2026-12-30",
       "license": "MIT",
       "checksums": [
+        {
+          "file": "ADDENDUM.md",
+          "declared": "5674f09b9b09292245a9e054f37378f0ae457672e20a441170015e0c645d0dd2",
+          "actual": "5674f09b9b09292245a9e054f37378f0ae457672e20a441170015e0c645d0dd2",
+          "status": "OK",
+          "bytes": 2822
+        },
         {
           "file": "MANIFEST.md",
           "declared": "985b476e91922052ecc9718930d924d8966e32e33d9ac922065b76bad7608fa8",
@@ -196,7 +203,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "4/4 local SHA-256 entries match"
+          "detail": "5/5 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -224,8 +231,8 @@
       "local_lean_files": [],
       "lean_theorems": 0,
       "checksum_summary": {
-        "listed": 4,
-        "verified": 4,
+        "listed": 5,
+        "verified": 5,
         "missing": 0,
         "mismatch": 0
       },
@@ -233,6 +240,13 @@
       "published_date": "2026-12-30",
       "license": "MIT",
       "checksums": [
+        {
+          "file": "ADDENDUM.md",
+          "declared": "9b497566b3a0c6d849d7f57a3bc875f7dc2c1c109d6981efaf3ff6e5e52084ef",
+          "actual": "9b497566b3a0c6d849d7f57a3bc875f7dc2c1c109d6981efaf3ff6e5e52084ef",
+          "status": "OK",
+          "bytes": 3085
+        },
         {
           "file": "MANIFEST.md",
           "declared": "cd6bb3cc9253108f060f1a0903aa159999c22b4afc2870897eb95bcf76a92308",
@@ -339,7 +353,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "4/4 local SHA-256 entries match"
+          "detail": "5/5 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -367,8 +381,8 @@
       "local_lean_files": [],
       "lean_theorems": 0,
       "checksum_summary": {
-        "listed": 4,
-        "verified": 4,
+        "listed": 5,
+        "verified": 5,
         "missing": 0,
         "mismatch": 0
       },
@@ -376,6 +390,13 @@
       "published_date": "2026-12-30",
       "license": "MIT",
       "checksums": [
+        {
+          "file": "ADDENDUM.md",
+          "declared": "fa60e57de2496914e16e888b54bf70773f49c84b04b4be1a9ba94cb30d364b77",
+          "actual": "fa60e57de2496914e16e888b54bf70773f49c84b04b4be1a9ba94cb30d364b77",
+          "status": "OK",
+          "bytes": 2495
+        },
         {
           "file": "MANIFEST.md",
           "declared": "2864f6c3ae4906ea5e73f50955816fcb1e857a0ac10c361085556ec64c02afe7",
@@ -485,7 +506,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "4/4 local SHA-256 entries match"
+          "detail": "5/5 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -513,8 +534,8 @@
       "local_lean_files": [],
       "lean_theorems": 0,
       "checksum_summary": {
-        "listed": 4,
-        "verified": 4,
+        "listed": 5,
+        "verified": 5,
         "missing": 0,
         "mismatch": 0
       },
@@ -522,6 +543,13 @@
       "published_date": "2026-12-30",
       "license": "MIT",
       "checksums": [
+        {
+          "file": "ADDENDUM.md",
+          "declared": "798dd3a4b10c329d8d51628a4714b250c07acd765a55306420112de61a66cdde",
+          "actual": "798dd3a4b10c329d8d51628a4714b250c07acd765a55306420112de61a66cdde",
+          "status": "OK",
+          "bytes": 4217
+        },
         {
           "file": "MANIFEST.md",
           "declared": "8532b352342c2c884f75596c6b741a16992845536253e1d42099fe3fe3949a2b",
@@ -634,7 +662,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "4/4 local SHA-256 entries match"
+          "detail": "5/5 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -662,8 +690,8 @@
       "local_lean_files": [],
       "lean_theorems": 0,
       "checksum_summary": {
-        "listed": 4,
-        "verified": 4,
+        "listed": 5,
+        "verified": 5,
         "missing": 0,
         "mismatch": 0
       },
@@ -671,6 +699,13 @@
       "published_date": "2026-12-30",
       "license": "MIT",
       "checksums": [
+        {
+          "file": "ADDENDUM.md",
+          "declared": "d1177559d14a628261595df6118c05a856325909b0608e9eec7e5b175fcd29db",
+          "actual": "d1177559d14a628261595df6118c05a856325909b0608e9eec7e5b175fcd29db",
+          "status": "OK",
+          "bytes": 3776
+        },
         {
           "file": "MANIFEST.md",
           "declared": "7cc75d2e5d60642c7d657eaee0eb25c66b4be8138a60bc78766968564b303b9e",
@@ -778,7 +813,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "5/5 local SHA-256 entries match"
+          "detail": "6/6 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -808,8 +843,8 @@
       ],
       "lean_theorems": 38,
       "checksum_summary": {
-        "listed": 5,
-        "verified": 5,
+        "listed": 6,
+        "verified": 6,
         "missing": 0,
         "mismatch": 0
       },
@@ -818,18 +853,18 @@
       "license": "MIT",
       "checksums": [
         {
-          "file": "ZarankiewiczK22.lean",
-          "declared": "137ca4266d7ed39ff2b5fb55515902184214a284b0c88758049708fa6b324d6e",
-          "actual": "137ca4266d7ed39ff2b5fb55515902184214a284b0c88758049708fa6b324d6e",
+          "file": ".github/FUNDING.yml",
+          "declared": "2a04eb26d27c8fbfd311fc954638119205e07b6e3bb486a55cfce38dce4bfe51",
+          "actual": "2a04eb26d27c8fbfd311fc954638119205e07b6e3bb486a55cfce38dce4bfe51",
           "status": "OK",
-          "bytes": 52162
+          "bytes": 22
         },
         {
-          "file": "README.md",
-          "declared": "427fa85f10bfd865af8308ff492cd7d07b884b82519f0363e93a15cd736b85f7",
-          "actual": "427fa85f10bfd865af8308ff492cd7d07b884b82519f0363e93a15cd736b85f7",
+          "file": "ADDENDUM.md",
+          "declared": "2b743a20a587a7e40ec6227e313050a68a05c376c4dae8b5ed299a63052bdedb",
+          "actual": "2b743a20a587a7e40ec6227e313050a68a05c376c4dae8b5ed299a63052bdedb",
           "status": "OK",
-          "bytes": 2281
+          "bytes": 2987
         },
         {
           "file": "CHANGELOG.md",
@@ -846,11 +881,18 @@
           "bytes": 1085
         },
         {
-          "file": ".github/FUNDING.yml",
-          "declared": "2a04eb26d27c8fbfd311fc954638119205e07b6e3bb486a55cfce38dce4bfe51",
-          "actual": "2a04eb26d27c8fbfd311fc954638119205e07b6e3bb486a55cfce38dce4bfe51",
+          "file": "README.md",
+          "declared": "427fa85f10bfd865af8308ff492cd7d07b884b82519f0363e93a15cd736b85f7",
+          "actual": "427fa85f10bfd865af8308ff492cd7d07b884b82519f0363e93a15cd736b85f7",
           "status": "OK",
-          "bytes": 22
+          "bytes": 2281
+        },
+        {
+          "file": "ZarankiewiczK22.lean",
+          "declared": "137ca4266d7ed39ff2b5fb55515902184214a284b0c88758049708fa6b324d6e",
+          "actual": "137ca4266d7ed39ff2b5fb55515902184214a284b0c88758049708fa6b324d6e",
+          "status": "OK",
+          "bytes": 52162
         }
       ],
       "reviews": [
@@ -944,7 +986,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "4/4 local SHA-256 entries match"
+          "detail": "5/5 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -974,8 +1016,8 @@
       ],
       "lean_theorems": 15,
       "checksum_summary": {
-        "listed": 4,
-        "verified": 4,
+        "listed": 5,
+        "verified": 5,
         "missing": 0,
         "mismatch": 0
       },
@@ -983,6 +1025,13 @@
       "published_date": "2026-12-30",
       "license": "MIT",
       "checksums": [
+        {
+          "file": "ADDENDUM.md",
+          "declared": "85165edafc2164863518fdadfd942fe3dce4c7c431299bd101515e97e54c84a3",
+          "actual": "85165edafc2164863518fdadfd942fe3dce4c7c431299bd101515e97e54c84a3",
+          "status": "OK",
+          "bytes": 3118
+        },
         {
           "file": "CHANGELOG.md",
           "declared": "9c1aaf885a70ac3b466036be5749d08aa834c9f650c5f85e8a08bce7fab1b31b",
@@ -1103,7 +1152,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "4/4 local SHA-256 entries match"
+          "detail": "5/5 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -1133,8 +1182,8 @@
       ],
       "lean_theorems": 16,
       "checksum_summary": {
-        "listed": 4,
-        "verified": 4,
+        "listed": 5,
+        "verified": 5,
         "missing": 0,
         "mismatch": 0
       },
@@ -1143,16 +1192,23 @@
       "license": "MIT",
       "checksums": [
         {
-          "file": "CHANGELOG.md",
-          "declared": "6dd6a7cd051d129bfd97b87b6a44034c396ba46de7c6e41407993aac5ee2d992",
-          "actual": "6dd6a7cd051d129bfd97b87b6a44034c396ba46de7c6e41407993aac5ee2d992",
+          "file": "ADDENDUM.md",
+          "declared": "64bad97c90ba141b43295bc888bd9efe26c2e5a6b42ab487d886a94a3018e448",
+          "actual": "64bad97c90ba141b43295bc888bd9efe26c2e5a6b42ab487d886a94a3018e448",
           "status": "OK",
-          "bytes": 1153
+          "bytes": 4008
+        },
+        {
+          "file": "CHANGELOG.md",
+          "declared": "35714ef2359a9fac90502ea2207a9a80079fa5c114c98af53acfeda8618e88da",
+          "actual": "35714ef2359a9fac90502ea2207a9a80079fa5c114c98af53acfeda8618e88da",
+          "status": "OK",
+          "bytes": 1783
         },
         {
           "file": "EverettReedCounterexample.lean",
-          "declared": "ad50862deadb8bf0237fd19cafbf0b5b034d7502960cad8c6fc54923212ef4b8",
-          "actual": "ad50862deadb8bf0237fd19cafbf0b5b034d7502960cad8c6fc54923212ef4b8",
+          "declared": "206f9922072fc9d78a533520119600d4e3b285779deac3b6e75026ac48b0baed",
+          "actual": "206f9922072fc9d78a533520119600d4e3b285779deac3b6e75026ac48b0baed",
           "status": "OK",
           "bytes": 17930
         },
@@ -1165,10 +1221,10 @@
         },
         {
           "file": "README.md",
-          "declared": "2eb4b98851eb31311efe057181c7887bf6e74dfe2f9758fd23fa3cad14de6e7b",
-          "actual": "2eb4b98851eb31311efe057181c7887bf6e74dfe2f9758fd23fa3cad14de6e7b",
+          "declared": "ed7dd28f04d0b2b7a91decfbb0c3908b603b8e8b0ebcf2a638a8030d86e79ea0",
+          "actual": "ed7dd28f04d0b2b7a91decfbb0c3908b603b8e8b0ebcf2a638a8030d86e79ea0",
           "status": "OK",
-          "bytes": 3012
+          "bytes": 2991
         }
       ],
       "reviews": [
@@ -1222,7 +1278,7 @@
           "file": "EverettReedCounterexample.lean",
           "lines": 389,
           "bytes": 17930,
-          "sha256": "ad50862deadb8bf0237fd19cafbf0b5b034d7502960cad8c6fc54923212ef4b8",
+          "sha256": "206f9922072fc9d78a533520119600d4e3b285779deac3b6e75026ac48b0baed",
           "theorems": 16,
           "banned": {
             "sorry": 0,
@@ -1264,7 +1320,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "4/4 local SHA-256 entries match"
+          "detail": "5/5 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -1294,8 +1350,8 @@
       ],
       "lean_theorems": 18,
       "checksum_summary": {
-        "listed": 4,
-        "verified": 4,
+        "listed": 5,
+        "verified": 5,
         "missing": 0,
         "mismatch": 0
       },
@@ -1304,11 +1360,18 @@
       "license": "MIT",
       "checksums": [
         {
-          "file": "CHANGELOG.md",
-          "declared": "da1afc39a70a40ac310e5a43586a4f0d6a29e600f92da587f851f5a181b1e989",
-          "actual": "da1afc39a70a40ac310e5a43586a4f0d6a29e600f92da587f851f5a181b1e989",
+          "file": "ADDENDUM.md",
+          "declared": "9d6d700a4b3efb460ee1716d0f12f9674d316cbf65759cf171b20ec9cd850714",
+          "actual": "9d6d700a4b3efb460ee1716d0f12f9674d316cbf65759cf171b20ec9cd850714",
           "status": "OK",
-          "bytes": 1111
+          "bytes": 3594
+        },
+        {
+          "file": "CHANGELOG.md",
+          "declared": "a74992d1a9786656aceb0551e2dad6fcd79b313deb1ba1a7552c7d2622ce075e",
+          "actual": "a74992d1a9786656aceb0551e2dad6fcd79b313deb1ba1a7552c7d2622ce075e",
+          "status": "OK",
+          "bytes": 1614
         },
         {
           "file": "LICENSE",
@@ -1319,17 +1382,17 @@
         },
         {
           "file": "LovaszPlummerCounterexample.lean",
-          "declared": "b482c75aee45f86f3924601eebdf00eb8d23f2ab8639e9cc99caf3af82eb2909",
-          "actual": "b482c75aee45f86f3924601eebdf00eb8d23f2ab8639e9cc99caf3af82eb2909",
+          "declared": "92230e57f9a1334bcfe2ab3435cc7b7dd374932513769333a127b35bbb520458",
+          "actual": "92230e57f9a1334bcfe2ab3435cc7b7dd374932513769333a127b35bbb520458",
           "status": "OK",
-          "bytes": 17323
+          "bytes": 17324
         },
         {
           "file": "README.md",
-          "declared": "a732ddb03263c25b73e9ab9616bbb53d2f4561a3e0c92445ce97b0cd2db8d0e2",
-          "actual": "a732ddb03263c25b73e9ab9616bbb53d2f4561a3e0c92445ce97b0cd2db8d0e2",
+          "declared": "150252623526b3d10c49ed300c0e76a0cbd6417a4aaf992cc3a4499b02f4254f",
+          "actual": "150252623526b3d10c49ed300c0e76a0cbd6417a4aaf992cc3a4499b02f4254f",
           "status": "OK",
-          "bytes": 2688
+          "bytes": 2657
         }
       ],
       "reviews": [
@@ -1381,8 +1444,8 @@
         {
           "file": "LovaszPlummerCounterexample.lean",
           "lines": 404,
-          "bytes": 17323,
-          "sha256": "b482c75aee45f86f3924601eebdf00eb8d23f2ab8639e9cc99caf3af82eb2909",
+          "bytes": 17324,
+          "sha256": "92230e57f9a1334bcfe2ab3435cc7b7dd374932513769333a127b35bbb520458",
           "theorems": 18,
           "banned": {
             "sorry": 0,
@@ -1411,7 +1474,7 @@
       "kind": "COUNTEREXAMPLE",
       "status": "REVISION",
       "status_raw": "MINOR_REVISION",
-      "headline": "10^-14 interval brackets, HKO > 1, quartic sign changes, 6 facet tables, 15 theorems",
+      "headline": "10^-14 interval brackets, HKO > 1, quartic sign changes, 5 encoded facet examples, 15 theorems",
       "abstract": "Standalone zero-import Lean 4.37.1 formalization of exact algebraic, interval-enclosure, Pythagorean rotation, and combinatorial facet certificates from arXiv:2612.42572v1 (Osayande, Pan, and Riley, Explicit polytopal counterexamples to the equality case of Viterbo's conjecture). The file certifies cleared-denominator rotation orthogonality, 10^-14 integer brackets for sqrt(5) and phi, HKO sys(Pi x Pi') > 1, quartic sign changes for Examples 1 and 5, and table facet counts. The file contains 15 theorems with zero imports, zero sorry, zero native_decide, and zero custom axioms (10/15 use zero axioms). Symplectic geometry, generalized closed characteristics, Zoll characterization, Niven's theorem, and the analytic intermediate value theorem remain outside Lean.",
       "abstract_short": "Standalone zero-import Lean 4.37.1 formalization of exact algebraic, interval-enclosure, Pythagorean rotation, and combinatorial facet certificates from arXiv:2612.42572v1 (Osay...",
       "defects": 5,
@@ -1424,7 +1487,7 @@
         },
         "sha256": {
           "status": "PASS",
-          "detail": "5/5 local SHA-256 entries match"
+          "detail": "6/6 local SHA-256 entries match"
         },
         "jats": {
           "status": "PASS",
@@ -1454,8 +1517,8 @@
       ],
       "lean_theorems": 15,
       "checksum_summary": {
-        "listed": 5,
-        "verified": 5,
+        "listed": 6,
+        "verified": 6,
         "missing": 0,
         "mismatch": 0
       },
@@ -1471,11 +1534,18 @@
           "bytes": 22
         },
         {
-          "file": "CHANGELOG.md",
-          "declared": "80346c59886bb5028a849b1630d7c20cfb9e87665c7d1ad8035f0234a25bc7d1",
-          "actual": "80346c59886bb5028a849b1630d7c20cfb9e87665c7d1ad8035f0234a25bc7d1",
+          "file": "ADDENDUM.md",
+          "declared": "9c6bcfdeec447bc6df35bccf05c0535074923a4cbb78be368b1d2c1987ebdb0e",
+          "actual": "9c6bcfdeec447bc6df35bccf05c0535074923a4cbb78be368b1d2c1987ebdb0e",
           "status": "OK",
-          "bytes": 741
+          "bytes": 3740
+        },
+        {
+          "file": "CHANGELOG.md",
+          "declared": "ebdcf8cf3df144790106c3c8be92452675656b584d5e663a01dd35fe9328bb58",
+          "actual": "ebdcf8cf3df144790106c3c8be92452675656b584d5e663a01dd35fe9328bb58",
+          "status": "OK",
+          "bytes": 1460
         },
         {
           "file": "LICENSE",
@@ -1486,17 +1556,17 @@
         },
         {
           "file": "README.md",
-          "declared": "5e59c736d3af53b740e6683510c9749fc1118183916c099a1fa75b956e3d62ec",
-          "actual": "5e59c736d3af53b740e6683510c9749fc1118183916c099a1fa75b956e3d62ec",
+          "declared": "acd76de03694afeadfd2fefd321eaf4cc05e5afd3475d38954b8c3d8652cb2f8",
+          "actual": "acd76de03694afeadfd2fefd321eaf4cc05e5afd3475d38954b8c3d8652cb2f8",
           "status": "OK",
-          "bytes": 3995
+          "bytes": 4149
         },
         {
           "file": "ViterboEqCounterexamples.lean",
-          "declared": "65c3557104d4dc8f38aa44f5d7938f334d3a26926af5de76bac4dfc6d4f61cc0",
-          "actual": "65c3557104d4dc8f38aa44f5d7938f334d3a26926af5de76bac4dfc6d4f61cc0",
+          "declared": "007b48c51088fe1c6f828848c641a40b45f379d6014d83f355fa1159c07e4c97",
+          "actual": "007b48c51088fe1c6f828848c641a40b45f379d6014d83f355fa1159c07e4c97",
           "status": "OK",
-          "bytes": 13406
+          "bytes": 13497
         }
       ],
       "reviews": [
@@ -1547,9 +1617,9 @@
       "lean_reports": [
         {
           "file": "ViterboEqCounterexamples.lean",
-          "lines": 285,
-          "bytes": 13406,
-          "sha256": "65c3557104d4dc8f38aa44f5d7938f334d3a26926af5de76bac4dfc6d4f61cc0",
+          "lines": 286,
+          "bytes": 13497,
+          "sha256": "007b48c51088fe1c6f828848c641a40b45f379d6014d83f355fa1159c07e4c97",
           "theorems": 15,
           "banned": {
             "sorry": 0,

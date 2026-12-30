@@ -49,14 +49,15 @@ Zero-APC Diamond Open Access journal for machine-checked proofs and explicit cou
 ## Layout
 
 - journal.config.json: single source of truth for journal metadata, indexing status, board status, and identifiers.
-- docs/: deployed GitHub Pages site. docs/index.html is the live feed; docs/articles/<id>/ holds article pages, JATS XML, citation BibTeX, PDFs, and artifacts; docs/api/v1/ holds JSON feeds; docs/policies/index.html renders all policies.
+- docs/: deployed GitHub Pages site. docs/index.html is the live feed; docs/articles/<id>/ holds article pages, JATS XML, citation BibTeX, PDFs, artifacts, and v1.0.2 ADDENDUM.md notices; docs/api/v1/ holds JSON feeds; docs/policies/index.html renders all policies; docs/reverification/index.html renders the append-only v1.0.2 defect reverification ledger.
 - policies/: markdown sources for the 7 policies.
-- reviews/: review transcripts owned by the sibling review process. The build script only reads this directory and never writes it. Missing files render as IN_REVIEW.
+- reviews/: review transcripts owned by the sibling review process. The build script only reads this directory and never writes it. Missing files render as IN_REVIEW. Original review records are append-only and were not mutated for v1.0.2.
+- reverification/vol1-issue1.json: append-only v1.0.2 ledger reconciling all 45 flagged defects to real review nodes in docs/tree.json and to per-article ADDENDUM.md files.
 - plumbing/FILINGS.md: copy-paste filing dossiers for US e-ISSN, Crossref, Zenodo, DOAJ, Scopus, and PMC.
 - plumbing/crossref/vol1-issue1-deposit.xml: staged Crossref 5.3.1 deposit, NOT_YET_DEPOSITED, placeholder prefix 10.XXXXX.
 - scripts/build_and_verify.py: extracts true article metadata, verifies checksums and Lean hygiene, generates JATS XML, BibTeX, article pages, Crossref deposit, API JSON, feed UI, and policy pages, then validates everything.
 - worker/: optional Cloudflare Worker edge proxy and feed cache (deploy only after Cloudflare auth is available).
-- .github/: issue templates for structured submissions and review reports plus desk-check and Pages workflows.
+- .github/: issue templates for structured submissions and review reports plus the desk-check workflow.
 
 ## Build and verify
 
@@ -70,6 +71,7 @@ The build script:
 - Verifies local SHA-256 digests against each SHA256SUMS.txt.
 - Strips Lean comments and verifies zero sorry, admit, native_decide, or axiom statements in local Lean files.
 - Reads reviews/jovs-2026-*.json if present and renders IN_REVIEW when absent.
+- Reads reverification/vol1-issue1.json, links every defect to its review node, publishes docs/api/v1/reverification.json and docs/reverification/index.html, and renders per-article ADDENDUM.md notices.
 - Generates article.xml (JATS 1.3), citation.bib, and index.html with Google Scholar citation meta tags for every article.
 - Generates plumbing/crossref/vol1-issue1-deposit.xml (Crossref 5.3.1, placeholder, NOT_YET_DEPOSITED).
 - Generates docs/api/v1/articles.json, feed.json, and stats.json.

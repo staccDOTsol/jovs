@@ -1,6 +1,6 @@
 {
   "schema": "jovs-scholarly-tally-v1",
-  "updated_at": "2026-12-30T04:26:00Z",
+  "updated_at": "2026-12-30T05:41:18Z",
   "headline": "How real is JOVS in the boring scholarly sense right now?",
   "legacy_score": "0/7",
   "verifiable_score": "5/5",
@@ -60,7 +60,7 @@
       "id": "sha256",
       "label": "SHA-256 Artifact Checksums",
       "status": "PASS",
-      "count": "42/42"
+      "count": "52/52"
     },
     {
       "id": "lean",
@@ -84,8 +84,8 @@
       "id": "release_chain",
       "label": "Append-Only Manifest Chain",
       "status": "PASS",
-      "count": "1/1"
+      "count": "2/2"
     }
   ],
-  "endogeny_warning": "Vol. 1 Issue 1 is 100% founder-authored founding seed (10/10). Open Atomic Corpus holds 203 non-Bryce pre-review nodes."
+  "endogeny_warning": "Vol. 1 Issue 1 is 100% founder-authored founding seed (10/10). Open Atomic Corpus holds 203 externally sourced pre-review nodes."
 }

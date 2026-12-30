@@ -32,6 +32,9 @@ BEACON_PATH = DOCS / "beacon.json"
 TREE_PATH = DOCS / "tree.json"
 CALIBRATION_PATH = API_DIR / "calibration.json"
 RELEASE_CHAIN_PATH = API_DIR / "release-chain.json"
+REVERIFICATION_SRC = ROOT / "reverification" / "vol1-issue1.json"
+REVERIFICATION_API = API_DIR / "reverification.json"
+REVERIFICATION_PAGE = DOCS / "reverification" / "index.html"
 CROSSREF_XML = PLUMBING / "crossref" / "vol1-issue1-deposit.xml"
 
 CONFIG = json.loads((ROOT / "journal.config.json").read_text(encoding="utf-8"))
@@ -449,6 +452,84 @@ def load_reviews(article_id: str) -> tuple[list[dict[str, object]], list[str]]:
     return review_items, parse_errors
 
 
+def load_reverification_ledger() -> dict[str, object]:
+    if not REVERIFICATION_SRC.is_file():
+        fail("reverification ledger missing: reverification/vol1-issue1.json")
+        return {}
+    try:
+        ledger = json.loads(REVERIFICATION_SRC.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError, UnicodeDecodeError) as exc:
+        fail(f"reverification ledger parse error: {exc}")
+        return {}
+    if not isinstance(ledger, dict):
+        fail("reverification ledger is not a JSON object")
+        return {}
+    if ledger.get("schema") != "jovs-reverification-ledger-v1":
+        fail("reverification ledger schema mismatch")
+    if ledger.get("append_only") is not True:
+        fail("reverification ledger must declare append_only=true")
+    if ledger.get("original_review_records_mutated") is not False:
+        fail("reverification ledger must declare original_review_records_mutated=false")
+    return ledger
+
+
+def index_reverification(ledger: dict[str, object], articles: list[dict[str, object]]) -> dict[str, object]:
+    by_key: dict[tuple[str, int], dict[str, object]] = {}
+    by_article: dict[str, dict[str, object]] = {}
+    raw_articles = ledger.get("articles") if isinstance(ledger.get("articles"), list) else []
+    for row in raw_articles:
+        if not isinstance(row, dict):
+            continue
+        aid = str(row.get("article_id"))
+        by_article[aid] = row
+        for defect in row.get("defects", []) if isinstance(row.get("defects"), list) else []:
+            if not isinstance(defect, dict):
+                continue
+            idx = defect.get("defect_index")
+            if isinstance(idx, int):
+                by_key[(aid, idx)] = defect
+    total = 0
+    for article in articles:
+        aid = str(article["id"])
+        row = by_article.get(aid)
+        if not row:
+            fail(f"{aid}: missing article entry in reverification ledger")
+            continue
+        expected_node = f"review:{aid}:1"
+        if row.get("review_node_id") != expected_node:
+            fail(f"{aid}: reverification ledger review_node_id mismatch")
+        addendum_path = ARTICLES_DIR / aid / "ADDENDUM.md"
+        if not addendum_path.is_file():
+            fail(f"{aid}: ADDENDUM.md missing")
+        review_defects: list[object] = []
+        if article.get("reviews"):
+            raw = article["reviews"][0].get("raw")
+            if isinstance(raw, dict) and isinstance(raw.get("defects_found"), list):
+                review_defects = raw["defects_found"]
+        ledger_defects = row.get("defects") if isinstance(row.get("defects"), list) else []
+        if len(review_defects) != len(ledger_defects):
+            fail(f"{aid}: reverification ledger defect count does not match review")
+        for idx, review_defect in enumerate(review_defects, start=1):
+            entry = by_key.get((aid, idx))
+            if not entry:
+                fail(f"{aid}: reverification ledger missing defect {idx}")
+                continue
+            if entry.get("review_node_id") != expected_node:
+                fail(f"{aid}: defect {idx} review_node_id mismatch")
+            if entry.get("original_review_record_mutated") is not False:
+                fail(f"{aid}: defect {idx} original_review_record_mutated must be false")
+            if isinstance(review_defect, dict):
+                if entry.get("severity") != review_defect.get("severity") or entry.get("category") != review_defect.get("category"):
+                    fail(f"{aid}: defect {idx} severity/category mismatch with review")
+            total += 1
+    summary = ledger.get("summary")
+    if not isinstance(summary, dict) or summary.get("defects_total") != total:
+        fail("reverification ledger summary defects_total mismatch")
+    if total != 45:
+        fail(f"reverification ledger expected 45 defects, found {total}")
+    return {"by_key": by_key, "by_article": by_article, "total": total}
+
+
 def parse_tex_article(article_dir: Path) -> dict[str, object]:
     tex_path = article_dir / "main.tex"
     tex = tex_path.read_text(encoding="utf-8")
@@ -524,6 +605,7 @@ def load_article(article_id: str) -> dict[str, object]:
     tex_path = article_dir / "main.tex"
     manifest_path = article_dir / "MANIFEST.md"
     readme_path = article_dir / "README.md"
+    addendum_path = article_dir / "ADDENDUM.md"
 
     meta_obj = None
     if meta_path.exists():
@@ -755,6 +837,8 @@ def load_article(article_id: str) -> dict[str, object]:
         "has_readme": readme_path.is_file(),
         "has_changelog": (article_dir / "CHANGELOG.md").is_file(),
         "has_license": (article_dir / "LICENSE").is_file(),
+        "has_addendum": addendum_path.is_file(),
+        "addendum_text": addendum_path.read_text(encoding="utf-8") if addendum_path.is_file() else None,
         "tex_text": tex_path.read_text(encoding="utf-8") if tex_path.exists() else None,
     }
     return article
@@ -947,6 +1031,17 @@ def build_jats(article: dict[str, object]) -> ET.Element:
             "p",
             "IN_REVIEW: no review transcript has been filed under reviews/ for this article. "
             "The build renders IN_REVIEW rather than inventing a review or approval.",
+        )
+
+    if article.get("has_addendum"):
+        add_sec = xml_sub(body, "sec", id="reverification-addendum")
+        xml_sub(add_sec, "title", "v1.0.2 Reverification Addendum")
+        xml_sub(
+            add_sec,
+            "p",
+            f"Per-article defect reconciliation addendum: docs/articles/{article['id']}/ADDENDUM.md. "
+            "Original review records are append-only and unchanged. Every flagged defect is reconciled "
+            "in the addendum and linked to its real review node in tree.json.",
         )
 
     back = xml_sub(root, "back")
@@ -1338,6 +1433,8 @@ def render_article_html(article: dict[str, object]) -> str:
         links.append(("CHANGELOG.md", "Changelog", "md"))
     if article.get("has_license"):
         links.append(("LICENSE", "Artifact license", "txt"))
+    if article.get("has_addendum"):
+        links.append(("ADDENDUM.md", "v1.0.2 reverification addendum", "md"))
     if (ARTICLES_DIR / aid / "SHA256SUMS.txt").exists():
         links.append(("SHA256SUMS.txt", "SHA-256 manifest", "txt"))
     for lean_file in article["local_lean_files"]:
@@ -1458,6 +1555,12 @@ def render_article_html(article: dict[str, object]) -> str:
             + "</div>"
         )
     out.append("</section>")
+
+    # Reverification addendum
+    if article.get("has_addendum"):
+        out.append('<section class="section" id="reverification-addendum"><h2>v1.0.2 Reverification Addendum</h2>')
+        out.append(md_to_html(str(article.get("addendum_text") or ""), "addendum"))
+        out.append("</section>")
 
     # References
     out.append('<section class="section"><h2>References</h2>')
@@ -1779,6 +1882,81 @@ def render_policies_page() -> str:
         f'<div class="footer"><div class="links"><a href="../">JOVS home</a><a href="../api/v1/articles.json">API</a>'
         f'<a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a></div>'
         f'<div>Policies licensed CC-BY-4.0. No fake board, DOI, ISSN, or approval.</div></div>'
+    )
+    out.append("</main></body></html>\n")
+    return "\n".join(out)
+
+
+def render_reverification_page(ledger: dict[str, object], articles: list[dict[str, object]]) -> str:
+    summary = ledger.get("summary") if isinstance(ledger.get("summary"), dict) else {}
+    status_counts = summary.get("by_reverification_status") if isinstance(summary.get("by_reverification_status"), dict) else {}
+    article_titles = {str(a["id"]): str(a["title"]) for a in articles}
+    out = [
+        index_head(
+            "Reverification | JOVS",
+            "Append-only JOVS v1.0.2 defect reverification ledger linking every flagged defect to its real review node and per-article addendum.",
+            rel_root="..",
+        )
+    ]
+    out.append(top_nav(".."))
+    out.append('<main class="wrap">')
+    out.append('<div class="hero"><div><h1>v1.0.2 Reverification Ledger</h1>')
+    out.append(
+        f'<p>Append-only reconciliation of {html_escape(str(summary.get("defects_total", 0)))} defects across '
+        f'{html_escape(str(summary.get("reviews_total", 0)))} reviews. Original review records are unchanged. '
+        f'Every defect links to a real review node in <a href="../tree.json">tree.json</a> and to a per-article addendum.</p></div></div>'
+    )
+    out.append('<div class="meta">')
+    for status, count in sorted(status_counts.items()):
+        out.append(f'<span class="pill blue">{html_escape(str(status))} {html_escape(str(count))}</span>')
+    out.append('<span class="pill muted">APPEND_ONLY</span><span class="pill muted">ORIGINAL_REVIEW_RECORDS_MUTATED=false</span></div>')
+    out.append(
+        '<div class="links-grid">'
+        '<a class="link-tile" href="../api/v1/reverification.json">Reverification JSON<small>API</small></a>'
+        '<a class="link-tile" href="../api/v1/calibration.json">Calibration ledger<small>JSON</small></a>'
+        '<a class="link-tile" href="../tree.json">Lineage tree<small>JSON</small></a>'
+        '<a class="link-tile" href="../">JOVS feed<small>HOME</small></a>'
+        '</div>'
+    )
+    raw_articles = ledger.get("articles") if isinstance(ledger.get("articles"), list) else []
+    for row in raw_articles:
+        if not isinstance(row, dict):
+            continue
+        aid = str(row.get("article_id"))
+        out.append(f'<section class="section" id="reverify-{html_escape(aid)}">')
+        out.append(f'<h2>{html_escape(aid)}: {html_escape(article_titles.get(aid, ""))}</h2>')
+        out.append(
+            f'<div class="meta"><span class="pill muted">review node {html_escape(str(row.get("review_node_id")))}</span>'
+            f'<span class="pill muted">verdict {html_escape(str(row.get("original_verdict")))}</span>'
+            f'<span class="pill muted">{html_escape(str(row.get("defects_flagged")))} defects</span></div>'
+        )
+        out.append(
+            f'<p style="font-size:12px"><a href="../articles/{html_escape(aid)}/">Article page</a> '
+            f'<a href="../articles/{html_escape(aid)}/ADDENDUM.md">ADDENDUM.md</a></p>'
+        )
+        out.append(
+            '<table><thead><tr><th>#</th><th>Severity</th><th>Category</th><th>Status</th><th>Flagged issue</th><th>Reconciliation</th></tr></thead><tbody>'
+        )
+        defects = row.get("defects") if isinstance(row.get("defects"), list) else []
+        for defect in defects:
+            if not isinstance(defect, dict):
+                continue
+            out.append(
+                "<tr>"
+                f'<td class="mono">{html_escape(str(defect.get("defect_index")))}</td>'
+                f'<td>{html_escape(str(defect.get("severity")))}</td>'
+                f'<td>{html_escape(str(defect.get("category")))}</td>'
+                f'<td><span class="pill muted">{html_escape(str(defect.get("reverification_status")))}</span></td>'
+                f'<td>{html_escape(str(defect.get("summary")))}</td>'
+                f'<td>{html_escape(str(defect.get("reconciliation")))}</td>'
+                "</tr>"
+            )
+        out.append("</tbody></table></section>")
+    out.append(
+        f'<div class="footer"><div class="links"><a href="../">JOVS home</a>'
+        f'<a href="../api/v1/reverification.json">Reverification API</a>'
+        f'<a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a></div>'
+        '<div>Append-only reverification ledger. Original review records unchanged. No fake approvals or identifiers.</div></div>'
     )
     out.append("</main></body></html>\n")
     return "\n".join(out)
@@ -2464,7 +2642,7 @@ def build_beacon(stats: dict[str, object], release_manifest_sha: str, live_count
     return len(entries), head
 
 
-def build_tree(articles: list[dict[str, object]]) -> tuple[int, int, int]:
+def build_tree(articles: list[dict[str, object]]) -> tuple[int, int, int, int]:
     volume_id = f"volume:{CONFIG['volume']}"
     issue_id = f"issue:{CONFIG['volume']}:{CONFIG['issue']}"
     nodes: list[dict[str, object]] = [
@@ -2487,10 +2665,16 @@ def build_tree(articles: list[dict[str, object]]) -> tuple[int, int, int]:
     ]
     edges: list[dict[str, str]] = [{"from": volume_id, "to": issue_id}]
     review_count = 0
+    defect_total = 0
     for article in articles:
         aid = str(article["id"])
         article_node_id = f"article:{aid}"
         reviews = article.get("reviews", [])
+        article_defect_count = 0
+        for review in reviews:
+            if review.get("defects_known") and isinstance(review.get("defect_count"), int):
+                article_defect_count += int(review["defect_count"])
+        defect_total += article_defect_count
         nodes.append(
             {
                 "id": article_node_id,
@@ -2501,6 +2685,7 @@ def build_tree(articles: list[dict[str, object]]) -> tuple[int, int, int]:
                 "status": article["status"],
                 "kind": article["kind"],
                 "review_count": len(reviews),
+                "defect_count": article_defect_count,
                 "checksum_summary": article["checksum_summary"],
             }
         )
@@ -2520,6 +2705,7 @@ def build_tree(articles: list[dict[str, object]]) -> tuple[int, int, int]:
                     "verdict": review["status_raw"],
                     "reviewed_at": review["reviewed_at"],
                     "defects": review["defect_count"],
+                    "defect_count": review["defect_count"],
                 }
             )
             edges.append({"from": article_node_id, "to": review_node_id})
@@ -2529,6 +2715,7 @@ def build_tree(articles: list[dict[str, object]]) -> tuple[int, int, int]:
         "issue": 1,
         "article": len(articles),
         "review": review_count,
+        "defect": defect_total,
         "nodes": len(nodes),
         "edges": len(edges),
         "roots": 1,
@@ -2544,19 +2731,23 @@ def build_tree(articles: list[dict[str, object]]) -> tuple[int, int, int]:
         "edges": edges,
     }
     write_json(TREE_PATH, tree)
-    return len(nodes), len(edges), review_count
+    return len(nodes), len(edges), review_count, defect_total
 
 
-def build_calibration(articles: list[dict[str, object]]) -> tuple[int, int, str]:
+def build_calibration(articles: list[dict[str, object]], reverification_index: dict[str, object]) -> tuple[int, int, str]:
     article_rows: list[dict[str, object]] = []
     defects_out: list[dict[str, object]] = []
     by_severity: dict[str, int] = {}
     by_category: dict[str, int] = {}
+    by_reverification_status: dict[str, int] = {}
     reviewer_models: set[str] = set()
     reviewer_types: set[str] = set()
     reviews_total = 0
+    reverify_by_key = reverification_index.get("by_key", {}) if isinstance(reverification_index.get("by_key"), dict) else {}
+    reverify_by_article = reverification_index.get("by_article", {}) if isinstance(reverification_index.get("by_article"), dict) else {}
     for article in articles:
         aid = str(article["id"])
+        ledger_article = reverify_by_article.get(aid, {}) if isinstance(reverify_by_article.get(aid), dict) else {}
         for review in article.get("reviews", []):
             reviews_total += 1
             reviewer_models.add(str(review["model_family"]))
@@ -2565,7 +2756,7 @@ def build_calibration(articles: list[dict[str, object]]) -> tuple[int, int, str]
             raw_defects = raw.get("defects_found") if isinstance(raw.get("defects_found"), list) else []
             sev_counts: dict[str, int] = {}
             cat_counts: dict[str, int] = {}
-            for defect in raw_defects:
+            for defect_index, defect in enumerate(raw_defects, start=1):
                 if not isinstance(defect, dict):
                     continue
                 severity = str(defect.get("severity") or "UNKNOWN")
@@ -2574,14 +2765,24 @@ def build_calibration(articles: list[dict[str, object]]) -> tuple[int, int, str]
                 cat_counts[category] = cat_counts.get(category, 0) + 1
                 by_severity[severity] = by_severity.get(severity, 0) + 1
                 by_category[category] = by_category.get(category, 0) + 1
+                ledger_defect = reverify_by_key.get((aid, defect_index), {}) if isinstance(reverify_by_key.get((aid, defect_index), {}), dict) else {}
+                reverification_status = str(ledger_defect.get("reverification_status") or "UNRECONCILED")
+                by_reverification_status[reverification_status] = by_reverification_status.get(reverification_status, 0) + 1
                 defects_out.append(
                     {
+                        "defect_id": ledger_defect.get("defect_id") or f"{aid}:review:1:defect:{defect_index}",
                         "article_id": aid,
                         "review_file": review["source_file"],
+                        "review_node_id": ledger_defect.get("review_node_id") or f"review:{aid}:1",
+                        "defect_index": defect_index,
                         "severity": severity,
                         "category": category,
                         "line_or_file": defect.get("line_or_file"),
                         "summary": defect.get("summary"),
+                        "addendum_file": ledger_defect.get("addendum_file") or ledger_article.get("addendum_file"),
+                        "reverification_status": reverification_status,
+                        "reconciliation": ledger_defect.get("reconciliation"),
+                        "original_review_record_mutated": False,
                         "confirmed_by_ci": "awaiting_author_response",
                         "confirmed_by_human": "awaiting_author_response",
                     }
@@ -2590,6 +2791,8 @@ def build_calibration(articles: list[dict[str, object]]) -> tuple[int, int, str]
                 {
                     "article_id": aid,
                     "review_file": review["source_file"],
+                    "review_node_id": ledger_article.get("review_node_id") or f"review:{aid}:1",
+                    "addendum_file": ledger_article.get("addendum_file") or f"docs/articles/{aid}/ADDENDUM.md",
                     "verdict_raw": review["status_raw"],
                     "status": review["status"],
                     "reviewer_type": review["reviewer_type"],
@@ -2646,6 +2849,14 @@ def build_calibration(articles: list[dict[str, object]]) -> tuple[int, int, str]
             "self_scored": True,
             "outside_pass": 0,
             "note": "This ledger is a self-scored compilation of local review files; it is not an independent outside pass.",
+        },
+        "reverification": {
+            "ledger_path": "reverification/vol1-issue1.json",
+            "api_path": "docs/api/v1/reverification.json",
+            "addenda_total": len(article_rows),
+            "defects_linked_to_review_nodes": len(defects_out),
+            "by_reverification_status": dict(sorted(by_reverification_status.items())),
+            "original_review_records_mutated": False,
         },
         "articles": article_rows,
         "defects": defects_out,
@@ -2743,6 +2954,52 @@ def text_files_for_scan() -> list[Path]:
             continue
         files.append(path)
     return sorted(files)
+
+
+def validate_reverification_links(ledger: dict[str, object], articles: list[dict[str, object]]) -> int:
+    try:
+        tree = json.loads(TREE_PATH.read_text(encoding="utf-8"))
+        calibration = json.loads(CALIBRATION_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        fail(f"reverification validation read error: {exc}")
+        return 0
+    nodes = {}
+    for node in tree.get("nodes", []) if isinstance(tree.get("nodes"), list) else []:
+        if isinstance(node, dict) and isinstance(node.get("id"), str):
+            nodes[node["id"]] = node
+    total = 0
+    for article in articles:
+        aid = str(article["id"])
+        if not (ARTICLES_DIR / aid / "ADDENDUM.md").is_file():
+            fail(f"{aid}: ADDENDUM.md missing for reverification")
+        app_path = ARTICLES_DIR / aid / "ADDENDUM.md"
+        app_text = app_path.read_text(encoding="utf-8") if app_path.exists() else ""
+        if f"reviews/{aid}.json" not in app_text:
+            fail(f"{aid}: ADDENDUM.md does not reference original review file")
+    defects = calibration.get("defects") if isinstance(calibration.get("defects"), list) else []
+    for defect in defects:
+        if not isinstance(defect, dict):
+            fail("calibration defect is not an object")
+            continue
+        rid = defect.get("review_node_id")
+        node = nodes.get(rid)
+        if not isinstance(node, dict) or node.get("type") != "review":
+            fail(f"calibration defect {defect.get('defect_id')} review_node_id is not a real review node: {rid}")
+        elif node.get("article_id") != defect.get("article_id"):
+            fail(f"calibration defect {defect.get('defect_id')} article mismatch with review node {rid}")
+        status = defect.get("reverification_status")
+        if not isinstance(status, str) or status == "UNRECONCILED":
+            fail(f"calibration defect {defect.get('defect_id')} has no reverification status")
+        addendum = defect.get("addendum_file")
+        if not isinstance(addendum, str) or not (ROOT / addendum).is_file():
+            fail(f"calibration defect {defect.get('defect_id')} addendum missing: {addendum}")
+        total += 1
+    summary = ledger.get("summary") if isinstance(ledger.get("summary"), dict) else {}
+    if total != 45:
+        fail(f"reverification linked defects expected 45, found {total}")
+    if summary.get("defects_total") != total:
+        fail("reverification ledger summary does not match linked defects")
+    return total
 
 
 def validate_misc(articles: list[dict[str, object]], crossref_info: dict[str, object]) -> None:
@@ -2866,7 +3123,7 @@ def validate_misc(articles: list[dict[str, object]], crossref_info: dict[str, ob
         "journal.config.json", "README.md", "LICENSE", "LICENSE-CONTENT", ".zenodo.json",
         "plumbing/FILINGS.md", "plumbing/crossref/vol1-issue1-deposit.xml",
         ".github/ISSUE_TEMPLATE/submit_paper.yml", ".github/ISSUE_TEMPLATE/review_report.yml",
-        ".github/workflows/desk-check.yml", ".github/workflows/build-site.yml",
+        ".github/workflows/desk-check.yml",
         "worker/wrangler.jsonc", "worker/src/index.js",
         "scripts/build_and_verify.py",
         "scripts/verify_public_manifest.py",
@@ -2876,9 +3133,12 @@ def validate_misc(articles: list[dict[str, object]], crossref_info: dict[str, ob
         "docs/api/v1/articles.json", "docs/api/v1/feed.json", "docs/api/v1/stats.json",
         "docs/live/index.json", "docs/beacon.json", "docs/tree.json",
         "docs/api/v1/calibration.json", "docs/api/v1/release-chain.json",
+        "REVERIFICATION.md", "reverification/vol1-issue1.json",
+        "docs/api/v1/reverification.json", "docs/reverification/index.html",
     ]
     for article_id in ARTICLE_IDS:
         required_files.append(f"docs/live/article-{article_id}.json")
+        required_files.append(f"docs/articles/{article_id}/ADDENDUM.md")
     missing_required = [f for f in required_files if not (ROOT / f).exists()]
     if missing_required:
         fail(f"required files missing: {missing_required}")
@@ -2976,11 +3236,13 @@ def main() -> int:
     CROSSREF_XML.parent.mkdir(parents=True, exist_ok=True)
 
     # 1. Load every article and verify inputs
+    reverification_ledger = load_reverification_ledger()
     articles: list[dict[str, object]] = []
     for article_id in ARTICLE_IDS:
         article = load_article(article_id)
         if article:
             articles.append(article)
+    reverification_index = index_reverification(reverification_ledger, articles)
 
     # 2. Per-article generated outputs
     for article in articles:
@@ -3056,8 +3318,20 @@ def main() -> int:
     live_rows, live_live, live_stale = build_live_artifacts(articles)
     release_entries, release_digest, release_pinned_files, release_genesis_hash = build_release_chain()
     beacon_entries, beacon_head = build_beacon(stats, release_digest, live_live, live_stale)
-    tree_nodes, tree_edges, tree_reviews = build_tree(articles)
-    calibration_reviews, calibration_defects, calibration_model = build_calibration(articles)
+    tree_nodes, tree_edges, tree_reviews, tree_defects = build_tree(articles)
+    calibration_reviews, calibration_defects, calibration_model = build_calibration(articles, reverification_index)
+    reverification_linked = validate_reverification_links(reverification_ledger, articles)
+    reverification_calibration = None
+    try:
+        calibration_written = json.loads(CALIBRATION_PATH.read_text(encoding="utf-8"))
+        reverification_calibration = calibration_written.get("reverification") if isinstance(calibration_written, dict) else None
+    except (OSError, json.JSONDecodeError):
+        reverification_calibration = None
+    reverification_published = dict(reverification_ledger)
+    reverification_published["published_at"] = GENERATED_AT
+    reverification_published["review_node_links_verified"] = reverification_linked == 45
+    write_json(REVERIFICATION_API, reverification_published)
+    write_text(REVERIFICATION_PAGE, render_reverification_page(reverification_ledger, articles))
 
     # 6. Policy page
     write_text(DOCS / "policies" / "index.html", render_policies_page())
@@ -3078,9 +3352,12 @@ def main() -> int:
             "tree_nodes": tree_nodes,
             "tree_edges": tree_edges,
             "tree_reviews": tree_reviews,
+            "tree_defects": tree_defects,
             "calibration_reviews": calibration_reviews,
             "calibration_defects": calibration_defects,
             "calibration_model": calibration_model,
+            "reverification_defects_linked": reverification_linked,
+            "addenda_rendered": sum(1 for a in articles if a.get("has_addendum")),
             "release_chain_entries": release_entries,
             "release_manifest_sha256": release_digest,
             "release_pinned_files": release_pinned_files,
@@ -3133,6 +3410,7 @@ def main() -> int:
         "live_rows={live_rows} live_live={live_live} live_stale={live_stale} beacon_entries={beacon_entries} "
         "tree_nodes={tree_nodes} tree_edges={tree_edges} tree_reviews={tree_reviews} "
         "calibration_reviews={calibration_reviews} calibration_defects={calibration_defects} "
+        "reverification_defects_linked={reverification_defects_linked} addenda_rendered={addenda_rendered} "
         "release_chain_entries={release_chain_entries} release_pinned_files={release_pinned_files} "
         "charter_rendered={charter_rendered}".format(
             **checks
@@ -3152,12 +3430,23 @@ def main() -> int:
     )
     print(
         f"Tree: nodes={checks['tree_nodes']} edges={checks['tree_edges']} reviews={checks['tree_reviews']} "
-        "lineage=volume->issue->article->review"
+        f"defects={checks['tree_defects']} lineage=volume->issue->article->review"
     )
     print(
         f"Calibration: reviews={checks['calibration_reviews']} defects_flagged={checks['calibration_defects']} "
         f"model={checks['calibration_model']} confirmed_by_ci=awaiting_author_response "
         "confirmed_by_human=awaiting_author_response"
+    )
+    reverify_status_text = ", ".join(
+        f"{k}={v}"
+        for k, v in sorted(
+            (reverification_calibration or {}).get("by_reverification_status", {}).items()
+        )
+    ) if isinstance(reverification_calibration, dict) else ""
+    print(
+        f"Reverification: defects_linked={checks['reverification_defects_linked']} "
+        f"addenda={checks['addenda_rendered']} statuses={reverify_status_text} "
+        "original_review_records_mutated=false"
     )
     print(
         f"Release chain: entries={checks['release_chain_entries']} "

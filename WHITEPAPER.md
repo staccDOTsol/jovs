@@ -6,7 +6,7 @@
 
 ## Abstract
 
-Legacy peer review ties legitimacy to gatekeeper permission, opaque rejection, and institutional scale. JOVS separates verification from control: claims stand on reproducible artifacts, pinned SHA-256 digests, append-only ledgers, explicit non-claims, and forkable licenses, not editorial permission. This whitepaper specifies the five-layer protocol and the live Vol. 1 baseline: 10 articles, 42/42 checksums, 5/5 local Lean with 102 theorems, 10/10 JATS 1.3 XML, 10/10 cross-family AI reviews flagging 45 defects, and Verifiable 5/5 versus Legacy 0/7. No DOI or ISSN exists yet, no external board is seated, and no L1 coin launched on Day 1.
+Legacy peer review ties legitimacy to gatekeeper permission, opaque rejection, and institutional scale. JOVS separates verification from control: claims stand on reproducible artifacts, pinned SHA-256 digests, append-only ledgers, explicit non-claims, and forkable licenses, not editorial permission. This whitepaper specifies the five-layer protocol and the live Vol. 1 baseline: 10 articles, 52/52 checksums including v1.0.2 addenda, 5/5 local Lean with 102 theorems, 10/10 JATS 1.3 XML, 10/10 cross-family AI reviews flagging 45 defects, and Verifiable 5/5 versus Legacy 0/7. No DOI or ISSN exists yet, no external board is seated, and no L1 coin launched on Day 1.
 
 ## 1. Problem: Gatekeeping, Opacity, Uncounted Preprints
 
@@ -85,17 +85,17 @@ JATS 1.3 XML is generated and parsed for 10/10 articles; article pages carry Goo
 
 ## 4. Live Baseline, Tally, and Honest Limits
 
-Volume 1, Issue 1 carries 10 articles: 6 PROOF and 4 COUNTEREXAMPLE; statuses are 2 ACCEPTED, 8 REVISION, 0 IN_REVIEW, 0 REJECTED. Checksums verify 42/42. All 10 articles are single-author founding-seed work by Jarett Dunn (@staccoverflow); the external editorial board is RECRUITING_0_OF_5 (0 seated), and real_dois_minted, real_dois_claimed, and fake_dois are all 0.
+Volume 1, Issue 1 carries 10 articles: 6 PROOF and 4 COUNTEREXAMPLE; statuses are 2 ACCEPTED, 8 REVISION, 0 IN_REVIEW, 0 REJECTED. Checksums verify 52/52. All 10 articles are single-author founding-seed work by Jarett Dunn (@staccoverflow); the external editorial board is RECRUITING_0_OF_5 (0 seated), and real_dois_minted, real_dois_claimed, and fake_dois are all 0.
 
 **Boring Scholarly Tally: Verifiable 5/5 vs Legacy 0/7**
 
 | Verifiable gate | Result |
 | --- | --- |
-| SHA-256 checksums | 42/42 PASS |
+| SHA-256 checksums | 52/52 PASS |
 | Zero-sorry Lean proofs (local) | 5/5 PASS, 102 theorems |
 | Valid JATS 1.3 XML | 10/10 PASS |
 | Cross-family AI review | 10/10 PASS, 45 defects |
-| Append-only manifest chain | 1/1 PASS |
+| Append-only manifest chain | 2/2 PASS |
 
 | Legacy gate | State |
 | --- | --- |

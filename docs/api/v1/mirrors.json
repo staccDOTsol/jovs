@@ -24,10 +24,10 @@
       "type": "bittorrent_v1",
       "label": "BitTorrent Bundle (WebSeeded)",
       "url": "plumbing/jovs-vol1-issue1.torrent",
-      "infohash_v1": "775ec51a072344590e146b3c87b878b9caef350d",
-      "magnet": "magnet:?xt=urn:btih:775ec51a072344590e146b3c87b878b9caef350d&dn=jovs-vol1-issue1&ws=https://staccdotsol.github.io/jovs/",
-      "torrent_sha256": "efcd882085f90a5c04c3db9e2f81868152b6e8a9813fea672e505f23bed28d17",
-      "bytes": 1627652,
+      "infohash_v1": "594045e75d3d5e67953ced59b6e71b91b8355add",
+      "magnet": "magnet:?xt=urn:btih:594045e75d3d5e67953ced59b6e71b91b8355add&dn=jovs-vol1-issue1&ws=https://staccdotsol.github.io/jovs/",
+      "torrent_sha256": "d93f6e20e19f43900a800608f3dbc56d488e526ab7c39421801ae7809ce3cb37",
+      "bytes": 1884732,
       "status": "LIVE_WEBSEEDED"
     },
     {

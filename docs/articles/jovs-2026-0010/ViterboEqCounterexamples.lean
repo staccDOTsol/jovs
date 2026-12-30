@@ -264,8 +264,9 @@ def cyclicNonAdjacent (idxs : List Nat) (n : Nat) : Bool :=
     i == j || (i + 1) % n != j && (j + 1) % n != i))
 
 /-- Conditions (i), (ii), opposite/non-adjacent disjointness (iv), and Theorem B non-Zoll
-    facet-count witness for all 6 examples (Example 5 shares tables with Example 1). -/
-theorem all6_combinatorial_certificates :
+    facet-count witness for the five encoded examples (Examples 1, 2, 3, 4 and 6; Example 5
+    shares tables with Example 1 and is not separately encoded). -/
+theorem five_example_combinatorial_certificates :
     -- (i) U_Q subset of P normals, (ii) -U_P subset of Q normals
     (subsetBool ex1UQ ex1P && subsetBool ex1NegUP ex1Q) = true ∧
     (subsetBool ex2UQ ex2P && subsetBool ex2NegUP ex2Q) = true ∧
@@ -274,7 +275,7 @@ theorem all6_combinatorial_certificates :
     (subsetBool ex6UQ ex6P && subsetBool ex6NegUP ex6Q) = true ∧
     -- (iv) Example 6 indices are pairwise non-adjacent on both 8-gons
     (cyclicNonAdjacent [2, 4, 6] 8 && cyclicNonAdjacent [2, 4, 7] 8) = true ∧
-    -- Theorem B: exact (#P edges, #U_Q, #P edges not in U_Q) > 0 for all 6 examples
+    -- Theorem B: exact (#P edges, #U_Q, #P edges not in U_Q) > 0 for the five encoded examples
     (ex1P.length = 9 ∧ ex1UQ.length = 2 ∧ ex1P.length - ex1UQ.length = 7 ∧ 0 < ex1P.length - ex1UQ.length) ∧
     (ex2P.length = 10 ∧ ex2UQ.length = 2 ∧ ex2P.length - ex2UQ.length = 8 ∧ 0 < ex2P.length - ex2UQ.length) ∧
     (ex3P.length = 12 ∧ ex3UQ.length = 2 ∧ ex3P.length - ex3UQ.length = 10 ∧ 0 < ex3P.length - ex3UQ.length) ∧

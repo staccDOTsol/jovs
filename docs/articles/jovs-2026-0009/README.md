@@ -4,7 +4,7 @@ Standalone, zero-import Lean `4.37.1` formalization of the structural core, tigh
 
 - Zero Mathlib, zero `Std`, zero imports (`0` imports total).
 - Zero `sorry`, zero `native_decide`, zero `set_option`, zero custom axioms.
-- Compiles cleanly with `lean -DautoImplicit=false LovaszPlummerCounterexample.lean` (`0` errors; 1 harmless unused-var warning `hr` at `L89`).
+- Compiles cleanly with `lean -DautoImplicit=false LovaszPlummerCounterexample.lean` (`0` errors, `0` warnings).
 - All `18/18` theorems depend strictly on `[propext, Classical.choice, Quot.sound]`.
 
 ## What Is Proved (`LovaszPlummerCounterexample.lean`)

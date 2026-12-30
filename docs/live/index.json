@@ -1,6 +1,6 @@
 {
   "schema": "jovs-live-index-v1",
-  "generated_at": "2026-12-30T04:26:10Z",
+  "generated_at": "2026-12-30T05:41:47Z",
   "count": 10,
   "live": 10,
   "stale": 0,
@@ -13,8 +13,8 @@
       "state": "live",
       "stale": false,
       "file": "article-jovs-2026-0001.json",
-      "row_sha256": "d2459d0db5e5f98b61bfe6819b0b7e0f7e688a5fc69e004601ca2ce1d9db8ac7",
-      "updated_at": "2026-12-30T04:26:10Z"
+      "row_sha256": "40de61941f6201a51670c1b3798dcdce47c1a8a65188ab7b2c44950c674080f3",
+      "updated_at": "2026-12-30T05:41:47Z"
     },
     {
       "article_id": "jovs-2026-0002",
@@ -22,8 +22,8 @@
       "state": "live",
       "stale": false,
       "file": "article-jovs-2026-0002.json",
-      "row_sha256": "8ed1dafa713a507c7e27440174c658da54ee0841115364d69001f776fdf4abdc",
-      "updated_at": "2026-12-30T04:26:10Z"
+      "row_sha256": "9e53535915f8ef3497ab4cd581038b6d1ff04b1b5c8c19419af76866ca88987d",
+      "updated_at": "2026-12-30T05:41:47Z"
     },
     {
       "article_id": "jovs-2026-0003",
@@ -31,8 +31,8 @@
       "state": "live",
       "stale": false,
       "file": "article-jovs-2026-0003.json",
-      "row_sha256": "2b597c0584cff2c5ea828297b6ec6e675aa1eef7a829e4c7c1bd1b4e506dea1c",
-      "updated_at": "2026-12-30T04:26:10Z"
+      "row_sha256": "ef8fb5780c1d556dc8c1802f52de6252dfec8fcb362da6112ab7146eacfc0575",
+      "updated_at": "2026-12-30T05:41:47Z"
     },
     {
       "article_id": "jovs-2026-0004",
@@ -40,8 +40,8 @@
       "state": "live",
       "stale": false,
       "file": "article-jovs-2026-0004.json",
-      "row_sha256": "ac72fa9e6e7c7297f2c4d9f3ea7e41ca50320b29949135e20bb7680aec0e48e5",
-      "updated_at": "2026-12-30T04:26:10Z"
+      "row_sha256": "abe1708e3bd57ce4f9e5319cd87a35668e02880439c14381694204f37152281b",
+      "updated_at": "2026-12-30T05:41:47Z"
     },
     {
       "article_id": "jovs-2026-0005",
@@ -49,8 +49,8 @@
       "state": "live",
       "stale": false,
       "file": "article-jovs-2026-0005.json",
-      "row_sha256": "f73f32dc7d0b34e551347317483a30c0c1f71d30330734ec0b6da543c3757f46",
-      "updated_at": "2026-12-30T04:26:10Z"
+      "row_sha256": "be2c867e292e33899f762800bafcb88ef325326964edb848ba04cef08bfbcaa1",
+      "updated_at": "2026-12-30T05:41:47Z"
     },
     {
       "article_id": "jovs-2026-0006",
@@ -58,8 +58,8 @@
       "state": "live",
       "stale": false,
       "file": "article-jovs-2026-0006.json",
-      "row_sha256": "1eaad46ef1eaf0b505e86c1e97f85df3c998e6c405f51db3b8d5b0017a102e90",
-      "updated_at": "2026-12-30T04:26:10Z"
+      "row_sha256": "6290238b5c6c65a639d97aa300ef3719ed9637c6bebf4e25f85990bb3871d4f7",
+      "updated_at": "2026-12-30T05:41:47Z"
     },
     {
       "article_id": "jovs-2026-0007",
@@ -67,8 +67,8 @@
       "state": "live",
       "stale": false,
       "file": "article-jovs-2026-0007.json",
-      "row_sha256": "a139d65e77d311a8a270fe72b1cc269d1483b28bc7037a680c4e41c2b61c124c",
-      "updated_at": "2026-12-30T04:26:10Z"
+      "row_sha256": "c50e596a3b1548868405385204c8c23e4d05dc7ba644b8f89c904a79769014de",
+      "updated_at": "2026-12-30T05:41:47Z"
     },
     {
       "article_id": "jovs-2026-0008",
@@ -76,8 +76,8 @@
       "state": "live",
       "stale": false,
       "file": "article-jovs-2026-0008.json",
-      "row_sha256": "ad60fb259b65d192df70f1da359a56b37976bb971710ac10efa5d78a953070c2",
-      "updated_at": "2026-12-30T04:26:10Z"
+      "row_sha256": "8911f121cab6f69c791dc483edd541c88f89e70dd1af2659d91b2e60a7b0f1d8",
+      "updated_at": "2026-12-30T05:41:47Z"
     },
     {
       "article_id": "jovs-2026-0009",
@@ -85,8 +85,8 @@
       "state": "live",
       "stale": false,
       "file": "article-jovs-2026-0009.json",
-      "row_sha256": "4a24891c286cd87f50f662b6724fb2020f8bc5b729e0de7feae4cba593ba17f2",
-      "updated_at": "2026-12-30T04:26:10Z"
+      "row_sha256": "2ab953752e7be694af20facd34613b0f92aa58ba67dde7a88bed4b3cda0163bb",
+      "updated_at": "2026-12-30T05:41:47Z"
     },
     {
       "article_id": "jovs-2026-0010",
@@ -94,8 +94,8 @@
       "state": "live",
       "stale": false,
       "file": "article-jovs-2026-0010.json",
-      "row_sha256": "3a2a2040b49ef7c14696305cbcfa9ff514f73e7f259125e3c95a632ba0dc9ac9",
-      "updated_at": "2026-12-30T04:26:10Z"
+      "row_sha256": "f97c9b1ac6e275454945d6f221fa1b1834f67fff8e416bd7ee8f3d9133347c68",
+      "updated_at": "2026-12-30T05:41:47Z"
     }
   ]
 }

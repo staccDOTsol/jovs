@@ -156,7 +156,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:#06080b;border:1px sol
 <section class="section"><h2>Abstract</h2><p style="margin:0">We determine exact closed formulas for the minimum induced poset saturation numbers of five core families in every two-dimensional hypergrid [t1] x [t2] and prove complete single-point saturation spectra (minimum equals maximum saturation number, sat* = SAT*) for all antichains Ak (k at least 2) as well as the fork V2 and dual fork Lambda2. Specifically, in [t1] x [t2] we prove sat*(N) = t1 + t2 for t1, t2 at least 2 (minimum only, not SAT*); sat*(D2) = t1 + t2 - 1 for t1, t2 at least 1 (minimum only, not SAT*); sat*(V2) = SAT*(V2) = sat*(Lambda2) = SAT*(Lambda2) = t1 + t2 - 1 for t1, t2 at least 1; and sat*(Ak) = SAT*(Ak) = (k - 1)(t1 + t2 - (k - 1)) when k - 1 is at most min(t1, t2), else t1 * t2. On square grids [t] x [t], these upgrade the general Omega(sqrt(n)) dichotomy lower bound of Ciceksiz, Falgas-Ravry, Lato, and Sharifzadeh (2026) to exact formulas, and the single-point antichain spectrum contrasts with the Boolean lattice where the spectrum splits for k at least 6. All four results are formalized end-to-end across four standalone, zero-import Lean 4.37.1 modules totaling 5,632 lines and 194 theorems with zero errors, zero warnings, zero sorry placeholders, and zero native kernel-bypass tactics.</p></section>
 <section class="section"><h2>Verification Gates</h2><dl class="kv">
 <dt>LEAN REMOTE</dt><dd>pinned upstream Lean files: HypergridN2Exact.lean, HypergridD2_2DExact.lean, HypergridAk2DExact.lean, HypergridV2_2DExact.lean; local Lean compile not run, checksums verified from MANIFEST.md</dd>
-<dt>SHA256 PASS</dt><dd>4/4 local SHA-256 entries match</dd>
+<dt>SHA256 PASS</dt><dd>5/5 local SHA-256 entries match</dd>
 <dt>JATS PASS</dt><dd>article.xml generated as JATS 1.3 and xml.etree parsed</dd>
 <dt>AI-REVIEW REVIEWED</dt><dd>1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE</dd>
 <dt>CITATIONS PASS</dt><dd>3 BibTeX reference entries in references.bib</dd>
@@ -168,11 +168,13 @@ pre{white-space:pre-wrap;word-break:break-word;background:#06080b;border:1px sol
 <a class="link-tile" href="./main.tex" target="_blank" rel="noopener">LaTeX source<small>TEX</small></a>
 <a class="link-tile" href="./references.bib" target="_blank" rel="noopener">References BibTeX<small>BIB</small></a>
 <a class="link-tile" href="./MANIFEST.md" target="_blank" rel="noopener">Artifact manifest<small>MD</small></a>
+<a class="link-tile" href="./ADDENDUM.md" target="_blank" rel="noopener">v1.0.2 reverification addendum<small>MD</small></a>
 <a class="link-tile" href="./SHA256SUMS.txt" target="_blank" rel="noopener">SHA-256 manifest<small>TXT</small></a>
 </div>
 </section>
 <section class="section"><h2>SHA-256 Local Verification</h2>
 <table><thead><tr><th>File</th><th>Declared</th><th>Local recomputed</th><th>Bytes</th><th>Status</th></tr></thead><tbody>
+<tr><td class="mono">ADDENDUM.md</td><td class="mono">fa60e57de2496914e16e888b54bf70773f49c84b04b4be1a9ba94cb30d364b77</td><td class="mono">fa60e57de2496914e16e888b54bf70773f49c84b04b4be1a9ba94cb30d364b77</td><td class="mono">2495</td><td><span class="pill ok">OK</span></td></tr>
 <tr><td class="mono">MANIFEST.md</td><td class="mono">2864f6c3ae4906ea5e73f50955816fcb1e857a0ac10c361085556ec64c02afe7</td><td class="mono">2864f6c3ae4906ea5e73f50955816fcb1e857a0ac10c361085556ec64c02afe7</td><td class="mono">3463</td><td><span class="pill ok">OK</span></td></tr>
 <tr><td class="mono">main.pdf</td><td class="mono">c96608abdcd582b9058ed3b92b428ab76caecab331c6b25a834b6d67021e3d1d</td><td class="mono">c96608abdcd582b9058ed3b92b428ab76caecab331c6b25a834b6d67021e3d1d</td><td class="mono">92988</td><td><span class="pill ok">OK</span></td></tr>
 <tr><td class="mono">main.tex</td><td class="mono">61d1605340564028f6185047f8a2734095e48dfa6cb5ac085cd53b58cb3203d9</td><td class="mono">61d1605340564028f6185047f8a2734095e48dfa6cb5ac085cd53b58cb3203d9</td><td class="mono">11931</td><td><span class="pill ok">OK</span></td></tr>
@@ -251,6 +253,18 @@ pre{white-space:pre-wrap;word-break:break-word;background:#06080b;border:1px sol
   &quot;summary&quot;: &quot;The paper presents exact 2D hypergrid formulas with a clear separation between minimum saturation and single-point spectrum claims. Revision should complete the two unfinished bibliography records, stage the four Lean sources for direct scan, and address founding-issue single-author endogeny.&quot;
 }</pre></details>
 </div>
+</section>
+<section class="section" id="reverification-addendum"><h2>v1.0.2 Reverification Addendum</h2>
+<h1 id="addendum--addendum-jovs-2026-0003-v1-0-2-reverification">Addendum: jovs-2026-0003 v1.0.2 reverification</h1>
+<ul><li><strong>Original review file:</strong> <code>reviews/jovs-2026-0003.json</code> (append-only, unchanged)</li><li><strong>Original verdict:</strong> <code>MINOR_REVISION</code></li><li><strong>Original reviewer:</strong> <code>AI reviewer (deepseek-flash (V4.1))</code></li><li><strong>Reviewed at:</strong> <code>2026-12-30T04:15:00Z</code></li><li><strong>Defects flagged in original review:</strong> 3</li><li><strong>Reverification date:</strong> 2026-12-30</li><li><strong>Mutation policy:</strong> original review JSON and Markdown records were not modified.</li></ul>
+<h2 id="addendum--defect-reconciliation">Defect reconciliation</h2>
+<table><thead><tr><th>#</th><th>Severity</th><th>Category</th><th>Flagged issue and source</th><th>Reconciliation in v1.0.2</th><th>Status</th></tr></thead><tbody>
+<tr><td>1</td><td>MED</td><td>CITATION</td><td>DI24 and IJ24D2 use placeholder titles and surname-only author lists with explicit verify-before-submission notes; complete records are still owed. (references.bib:9-21)</td><td>DI24 and IJ24D2 retain placeholder titles and surname-only author lists. This addendum does not invent complete records; live verification remains owed.</td><td>RECONCILED_IN_ADDENDUM</td></tr>
+<tr><td>2</td><td>MED</td><td>METADATA</td><td>No Lean source for the four hypergrid repositories is staged in the article directory; the 5,632-line, 194-theorem and zero-sorry claims rest solely on MANIFEST attestations and external digests. (MANIFEST.md:26-31; SHA256SUMS.txt:1-4)</td><td>Reverification confirms none of the four upstream Lean sources is staged in the article directory. The Lean gate remains REMOTE with four pinned repositories and MANIFEST digests; no local scan of those sources is claimed.</td><td>RECONCILED_IN_ADDENDUM</td></tr>
+<tr><td>3</td><td>MED</td><td>ENDOGENY</td><td>All ten articles in Founding Issue 1, including this one, have the same single author with no independent contributor or authorial check. (main.tex:14-16; MANIFEST.md:3)</td><td>The founding issue remains single-author across all ten articles. The structural endogeny is disclosed and no independent contributor is invented.</td><td>RECONCILED_IN_ADDENDUM</td></tr>
+</tbody></table>
+<h2 id="addendum--evidence-and-boundaries">Evidence and boundaries</h2>
+<ul><li>This addendum is a transparent reconciliation record. It does not mutate the original review, verdict, or reviewer gates.</li><li>Local Lean checks for jovs-2026-0008, jovs-2026-0009 and jovs-2026-0010 were run with Lean 4.37.1 and the documented <code>-DautoImplicit=false</code> flag, exiting 0 with 0 errors and 0 warnings.</li><li>Checksums for every staged file listed in <code>SHA256SUMS.txt</code>, including this addendum, are recomputed and verified by the JOVS build and receipts checker.</li><li>Unresolved bibliography, staging, scope and founding-issue endogeny items remain explicitly disclosed rather than marked fixed or invented.</li></ul>
 </section>
 <section class="section"><h2>References</h2>
 <ol style="font-size:12.5px;color:#c9d7e7">

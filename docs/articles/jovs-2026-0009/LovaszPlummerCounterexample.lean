@@ -86,7 +86,7 @@ theorem widthW_eq_sum_hDeficit (r m : Nat) (hr : 4 ≤ r) (hm : 1 ≤ m) :
 theorem d_lt_widthW (r m : Nat) (_hr : 4 ≤ r) : dOf r < widthW r m := by
   unfold dOf widthW; omega
 
-theorem widthW_le_2rm (r m : Nat) (hr : 4 ≤ r) (hm : 1 ≤ m) :
+theorem widthW_le_2rm (r m : Nat) (_hr : 4 ≤ r) (hm : 1 ≤ m) :
     widthW r m ≤ 2 * r * m := by
   have h1 : r - sOf r ≤ r := Nat.sub_le r (sOf r)
   have h2 : (r - sOf r) * m ≤ r * m := Nat.mul_le_mul_right m h1

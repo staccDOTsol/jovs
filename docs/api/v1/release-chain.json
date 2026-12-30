@@ -1,9 +1,9 @@
 {
   "schema": "jovs-release-chain-v1",
-  "generated_at": "2026-12-30T04:26:10Z",
+  "generated_at": "2026-12-30T05:41:47Z",
   "append_only": true,
-  "count": 1,
-  "head": "f5e86cea736ba9505f8f9a408eee1a547e7b59be806a4250fa232f4fa9ea5708",
+  "count": 2,
+  "head": "093a7b15ebe0960e57d810cf72612c86f9cc7986c7f1c8c03f75440d236efb48",
   "genesis_manifest_schema": "jovs-issue-sha256-v1",
   "entries": [
     {
@@ -80,6 +80,81 @@
       ],
       "prev": null,
       "entry_sha256": "f5e86cea736ba9505f8f9a408eee1a547e7b59be806a4250fa232f4fa9ea5708"
+    },
+    {
+      "seq": 2,
+      "type": "update",
+      "tag": "vol1-issue1",
+      "created_at": "2026-12-30T05:41:18Z",
+      "note": "Append-only update pinning a changed Volume 1, Issue 1 SHA-256 manifest.",
+      "manifest_schema": "jovs-issue-sha256-v1",
+      "manifest_sha256": "c84f0e980537304cee98407ac2705d2d3b41c0e88cac7799380c9e7b2c3bb3a9",
+      "manifest_article_count": 10,
+      "manifest_file_count": 52,
+      "manifest_articles": [
+        {
+          "id": "jovs-2026-0001",
+          "sha256sums_sha256": "cd757db298124e7774c8403ee7a5db2ed8b32b9e71367aa8c00e4d0dd7d5427c",
+          "sha256sums_bytes": 387,
+          "entry_count": 5
+        },
+        {
+          "id": "jovs-2026-0002",
+          "sha256sums_sha256": "723cbd172c2265c8a2d6395e9214b1799d26b7a5f71a9bffb7efad9c9d151b0a",
+          "sha256sums_bytes": 387,
+          "entry_count": 5
+        },
+        {
+          "id": "jovs-2026-0003",
+          "sha256sums_sha256": "ad5d3baada5d861c00f0a627e439dd033b5201e180b6378c81e3f14272514adf",
+          "sha256sums_bytes": 387,
+          "entry_count": 5
+        },
+        {
+          "id": "jovs-2026-0004",
+          "sha256sums_sha256": "2265674cd6dd3bb1813a1a904a50ddee53a20f896e764e72f66448d90e1539b8",
+          "sha256sums_bytes": 387,
+          "entry_count": 5
+        },
+        {
+          "id": "jovs-2026-0005",
+          "sha256sums_sha256": "de4e1e605a9b1683214371b5f59a92e775ff298fc0a5d8ea4df872eace21cc00",
+          "sha256sums_bytes": 387,
+          "entry_count": 5
+        },
+        {
+          "id": "jovs-2026-0006",
+          "sha256sums_sha256": "aca8bc9448247dc077e7454d746cf568e78e51de4a9f4ff028a2824a56718c44",
+          "sha256sums_bytes": 480,
+          "entry_count": 6
+        },
+        {
+          "id": "jovs-2026-0007",
+          "sha256sums_sha256": "0503bb43a0fe9ff5197ea63bd08a3f80673d83c0e679acd2fee626c344c6ad58",
+          "sha256sums_bytes": 408,
+          "entry_count": 5
+        },
+        {
+          "id": "jovs-2026-0008",
+          "sha256sums_sha256": "3f703e44b8e9eeee02eff45d5074f3458509e5908ed3ac7a120bc99b85c3701d",
+          "sha256sums_bytes": 404,
+          "entry_count": 5
+        },
+        {
+          "id": "jovs-2026-0009",
+          "sha256sums_sha256": "c011b29743cef66ffdef938da989f3999b0f0e019ca0c793c0a9e0438f7afa83",
+          "sha256sums_bytes": 406,
+          "entry_count": 5
+        },
+        {
+          "id": "jovs-2026-0010",
+          "sha256sums_sha256": "70f5af0ed5c14a2d3e52b1d636898c21ac777cb5d0c19faf13a6502f3bb349ff",
+          "sha256sums_bytes": 489,
+          "entry_count": 6
+        }
+      ],
+      "prev": "f5e86cea736ba9505f8f9a408eee1a547e7b59be806a4250fa232f4fa9ea5708",
+      "entry_sha256": "093a7b15ebe0960e57d810cf72612c86f9cc7986c7f1c8c03f75440d236efb48"
     }
   ]
 }

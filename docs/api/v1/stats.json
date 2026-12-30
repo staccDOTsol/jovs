@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T04:26:10Z",
+  "generated_at": "2026-12-30T05:41:47Z",
   "journal": {
     "name": "Journal of Open Verified Science",
     "abbrev": "JOVS",
@@ -65,8 +65,8 @@
     "remote_pinned_articles": 5
   },
   "checksums": {
-    "listed": 42,
-    "verified": 42,
+    "listed": 52,
+    "verified": 52,
     "missing": 0,
     "mismatch": 0
   },

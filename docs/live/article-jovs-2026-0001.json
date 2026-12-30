@@ -1,6 +1,6 @@
 {
   "schema": "jovs-live-article-v1",
-  "generated_at": "2026-12-30T04:26:10Z",
+  "generated_at": "2026-12-30T05:41:47Z",
   "article_id": "jovs-2026-0001",
   "status": "REVISION",
   "status_raw": "MINOR_REVISION",
@@ -13,12 +13,12 @@
   "defects_known": true,
   "review_count": 1,
   "checksum_summary": {
-    "listed": 4,
-    "verified": 4,
+    "listed": 5,
+    "verified": 5,
     "missing": 0,
     "mismatch": 0
   },
-  "checksum_manifest_sha256": "1602af418b7b7c4b80faaa365750f373b72811e21e7752ccdb7e87a9c45bf3e5",
+  "checksum_manifest_sha256": "cd757db298124e7774c8403ee7a5db2ed8b32b9e71367aa8c00e4d0dd7d5427c",
   "reviewer_model_family": "deepseek-flash (V4.1)",
   "state": "live",
   "stale": false,

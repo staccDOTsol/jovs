@@ -25,7 +25,7 @@ This file certifies the **finite exact integer, interval-enclosure, and combinat
   - `ex1_sign_change`: `p_1(25912000010 / 10^12) > 0` and `p_1(25912000011 / 10^12) < 0` for all `(s, p)` in the certified `10^{-14}` box.
   - `ex5_sign_change`: `p_5(22457992982 / 10^12) > 0` and `p_5(22457992983 / 10^12) < 0` for all `(s, p)` in the certified `10^{-14}` box.
 - Section 4 (Tables `tab:normals` and `tab:systolic directions`):
-  - `all6_combinatorial_certificates`: verifies `U_Q subseteq P_normals`, `-U_P subseteq Q_normals`, Example 6 pairwise non-adjacency in cyclic order, and exact Theorem B facet counts (`9-2=7`, `10-2=8`, `12-2=10`, `16-2=14`, `9-2=7`, `8-3=5`).
+  - `five_example_combinatorial_certificates`: verifies `U_Q subseteq P_normals`, `-U_P subseteq Q_normals`, Example 6 pairwise non-adjacency in cyclic order, and exact Theorem B facet counts for the five encoded examples (Examples 1, 2, 3, 4 and 6: `9-2=7`, `10-2=8`, `12-2=10`, `16-2=14`, `8-3=5`). Example 5 shares the tables of Example 1 (`9-2=7`) and is not separately encoded in Lean.
 
 It does **not** formalize the symplectic geometry, generalized closed characteristics, Zoll characterization, Niven's theorem, or the analytic intermediate value theorem over `Real`.
 
@@ -42,7 +42,7 @@ It does **not** formalize the symplectic geometry, generalized closed characteri
 | `ViterboEqCounterexamples.ex1_right_iv_neg` (private) | none (`0` axioms) |
 | `ViterboEqCounterexamples.ex5_left_iv_pos` (private) | none (`0` axioms) |
 | `ViterboEqCounterexamples.ex5_right_iv_neg` (private) | none (`0` axioms) |
-| `ViterboEqCounterexamples.all6_combinatorial_certificates` | none (`0` axioms) |
+| `ViterboEqCounterexamples.five_example_combinatorial_certificates` | none (`0` axioms) |
 | `ViterboEqCounterexamples.rot_orthogonal_det` | `[propext, Classical.choice, Quot.sound]` |
 | `ViterboEqCounterexamples.ivTerm_bounds` (private) | `[propext, Classical.choice, Quot.sound]` |
 | `ViterboEqCounterexamples.evalScaled_in_interval` | `[propext, Classical.choice, Quot.sound]` |

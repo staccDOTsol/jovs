@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverification | JOVS</title>
+<meta name="description" content="Append-only JOVS v1.0.2 defect reverification ledger linking every flagged defect to its real review node and per-article addendum.">
+<meta property="og:title" content="Reverification | JOVS">
+<meta property="og:description" content="Append-only JOVS v1.0.2 defect reverification ledger linking every flagged defect to its real review node and per-article addendum.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://staccdotsol.github.io/jovs/">
+
+<style>
+:root{--bg:#07090c;--bg2:#0b0f15;--panel:#10151d;--panel2:#151c26;--line:#202b38;--text:#e9f0f8;--muted:#8ea0b5;--dim:#607185;--accent:#37e6a4;--accent2:#78a7ff;--warn:#ffb454;--bad:#ff6b6b;--purple:#c39bff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(55,230,164,.10),transparent 60%),radial-gradient(900px 500px at 0% 0%,rgba(120,167,255,.10),transparent 55%),var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(7,9,12,.82);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--text)}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#04110b;font-weight:900;font-size:13px}
+.brand small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.nav{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.nav a{color:var(--muted);font-size:12.5px;font-weight:650;padding:7px 10px;border-radius:8px;border:1px solid transparent}
+.nav a:hover{color:var(--text);background:var(--panel);text-decoration:none;border-color:var(--line)}
+.cta{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--accent),#8ff5cb);color:#04110b!important;font-weight:800;font-size:13px;padding:9px 14px;border-radius:10px;border:0;box-shadow:0 6px 22px rgba(55,230,164,.22)}
+.cta:hover{text-decoration:none;transform:translateY(-1px)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 18px 60px}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+.metric{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.metric b{display:block;font-size:19px;line-height:1.15;letter-spacing:-.02em;color:var(--text)}
+.metric span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-top:3px}
+.metric.good b{color:var(--accent)}.metric.warn b{color:var(--warn)}.metric.accent b{color:var(--accent2)}
+.hero{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin:18px 0 10px}
+.hero h1{margin:0 0 6px;font-size:clamp(24px,3.2vw,38px);line-height:1.06;letter-spacing:-.03em}
+.hero p{margin:0;color:var(--muted);max-width:760px;font-size:13.5px}
+.notice{background:linear-gradient(90deg,rgba(255,180,84,.10),rgba(120,167,255,.06));border:1px solid rgba(255,180,84,.35);border-radius:12px;padding:10px 13px;font-size:12.5px;color:#f3d9b4;margin:10px 0 14px}
+.notice b{color:#ffd18a}
+.thesis{background:linear-gradient(90deg,rgba(55,230,164,.10),rgba(120,167,255,.08));border:1px solid rgba(55,230,164,.35);border-radius:14px;padding:11px 13px;margin:10px 0}
+.thesis .line{font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.01em}
+.thesis .motto{font-size:12px;color:#cfe1f4;margin-top:4px}
+.thesis .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.thesis a.pill{text-decoration:none}
+.idx-strip{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px;margin:10px 0 16px}
+.idx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800}
+.idx-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.idx{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 9px;min-width:0}
+.idx .name{font-size:11px;font-weight:800;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:4px}
+.idx .state{font-family:var(--mono);font-size:9.5px;line-height:1.25;margin-top:5px;word-break:break-word}
+.idx .note{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.3}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--dim);flex:none}
+.dot.ready{background:var(--accent);box-shadow:0 0 10px rgba(55,230,164,.7)}.dot.pending{background:var(--warn);box-shadow:0 0 8px rgba(255,180,84,.55)}.dot.blocked{background:var(--bad)}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;position:sticky;top:55px;z-index:40;background:rgba(7,9,12,.76);backdrop-filter:blur(8px);padding:7px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-family:var(--sans);font-weight:750;font-size:12px;padding:7px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{color:var(--text);border-color:#31445a}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#04110b}
+.chip .n{font-family:var(--mono);font-size:10px;background:rgba(255,255,255,.10);border-radius:999px;padding:1px 6px}
+.chip.active .n{background:rgba(4,17,11,.16)}
+.live{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-left:3px solid var(--dim);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:transform .12s ease,border-color .12s ease}
+.card:hover{transform:translateY(-2px);border-color:#2c3e53}
+.card.s-accepted{border-left-color:var(--accent)}.card.s-revision{border-left-color:var(--warn)}.card.s-rejected{border-left-color:var(--bad)}.card.s-in_review{border-left-color:var(--accent2)}.card.s-proof{border-left-color:var(--accent2)}.card.s-counterexample{border-left-color:var(--purple)}
+.card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.03em;border:1px solid var(--line);background:var(--bg2);color:var(--muted);white-space:nowrap}
+.pill.ok{color:var(--accent);border-color:rgba(55,230,164,.35);background:rgba(55,230,164,.08)}
+.pill.pending{color:var(--warn);border-color:rgba(255,180,84,.35);background:rgba(255,180,84,.08)}
+.pill.bad{color:var(--bad);border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.08)}
+.pill.blue{color:var(--accent2);border-color:rgba(120,167,255,.35);background:rgba(120,167,255,.08)}
+.pill.purple{color:var(--purple);border-color:rgba(195,155,255,.35);background:rgba(195,155,255,.08)}
+.pill.muted{color:var(--dim)}
+.card h2{margin:0;font-size:16.5px;line-height:1.24;letter-spacing:-.015em}
+.card h2 a{color:var(--text)}.card h2 a:hover{color:var(--accent);text-decoration:none}
+.card .author{font-size:11.5px;color:var(--muted)}
+.card .headline{font-size:12.5px;color:#cfe1f4;font-weight:650}
+.card .abs{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gates{display:flex;gap:5px;flex-wrap:wrap}
+.card-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:7px;border-top:1px solid var(--line);font-size:11px}
+.card-foot a{color:var(--muted);font-weight:700}.card-foot a:hover{color:var(--text);text-decoration:none}
+.card-foot .sep{color:var(--dim)}
+.defect{margin-left:auto}
+.empty{grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:11.5px}
+.footer .links{display:flex;gap:12px;flex-wrap:wrap}
+.article{max-width:900px;margin:0 auto}
+.article h1{font-size:clamp(24px,3vw,34px);line-height:1.12;letter-spacing:-.02em;margin:12px 0 8px}
+.article .meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.article .abstract{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;font-size:14px;color:#d7e4f2}
+.section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.section h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 10px}
+.links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px}
+.link-tile{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;color:var(--text)}
+.link-tile:hover{border-color:#31445a;text-decoration:none;color:var(--accent)}
+.link-tile small{color:var(--dim);font-family:var(--mono);font-size:9.5px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+td.mono,.mono{font-family:var(--mono);font-size:10.5px;word-break:break-all}
+tr:last-child td{border-bottom:0}
+.review{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
+.review h3{margin:0 0 7px;font-size:13px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:5px 12px;font-size:12px}
+.kv dt{color:var(--muted);font-weight:700}.kv dd{margin:0}
+details{margin-top:8px}summary{cursor:pointer;color:var(--muted);font-size:11.5px;font-weight:700}
+pre{white-space:pre-wrap;word-break:break-word;background:#06080b;border:1px solid var(--line);border-radius:10px;padding:11px;font-family:var(--mono);font-size:10.5px;color:#b8cbe0;overflow:auto}
+.banner{background:rgba(120,167,255,.08);border:1px solid rgba(120,167,255,.3);color:#bcd3ff;border-radius:12px;padding:10px 12px;font-size:12.5px;margin:10px 0}
+.banner.warn{background:rgba(255,180,84,.08);border-color:rgba(255,180,84,.35);color:#f3d9b4}
+.policy-nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.policy-nav a{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:750;color:var(--muted)}
+.policy-nav a:hover{color:var(--text);border-color:#31445a;text-decoration:none}
+.policy{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px auto;max-width:920px}
+.policy h2{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+.policy h3{margin:16px 0 6px;font-size:14px;color:#cfe1f4}
+.policy p{margin:7px 0;font-size:13.5px;color:#c9d7e7}
+.policy ul,.policy ol{margin:7px 0;padding-left:22px;color:#c9d7e7;font-size:13.5px}
+.policy li{margin:4px 0}
+.policy code{font-family:var(--mono);font-size:12px;background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 4px}
+.policy pre code{border:0;background:transparent;padding:0}
+.policy table{margin:10px 0}
+.policy hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.sub{color:var(--muted);font-size:12px;margin:0 0 12px}
+@media(max-width:920px){.strip{grid-template-columns:repeat(3,1fr)}.idx-grid{grid-template-columns:repeat(3,1fr)}.feed{grid-template-columns:1fr}}
+@media(max-width:720px){.top-in{gap:8px 12px}.brand{flex:1 1 auto}.nav{width:100%;margin-left:0;justify-content:flex-start}.nav .cta{margin-left:auto}}
+@media(max-width:560px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.idx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav a{padding:6px 7px}.nav .cta{padding:8px 11px}.kv{grid-template-columns:1fr}.toolbar{top:auto;position:static}.hero h1{font-size:28px}.card-foot{gap:6px}.idx-head{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+<a class="brand" href="../"><span class="logo">J</span><span>JOVS<small>Open Verified Science</small></span></a>
+<nav class="nav">
+<a href="../">Feed</a>
+<a href="../policies/">Policies</a>
+<a href="../api/v1/articles.json">API</a>
+<a href="https://staccdotsol.github.io/jovs/articles/jovs-2026-0001/article.xml">XML</a>
+<a href="https://github.com/staccDOTsol/jovs" target="_blank" rel="noopener">GitHub</a>
+<a class="cta" href="https://github.com/staccDOTsol/jovs/issues/new?template=submit_paper.yml" target="_blank" rel="noopener">Submit Paper</a>
+</nav>
+</div></header>
+<main class="wrap">
+<div class="hero"><div><h1>v1.0.2 Reverification Ledger</h1>
+<p>Append-only reconciliation of 45 defects across 10 reviews. Original review records are unchanged. Every defect links to a real review node in <a href="../tree.json">tree.json</a> and to a per-article addendum.</p></div></div>
+<div class="meta">
+<span class="pill blue">FIXED_VERIFIED 3</span>
+<span class="pill blue">RECONCILED_IN_ADDENDUM 40</span>
+<span class="pill blue">VERIFIED_PRESENT 2</span>
+<span class="pill muted">APPEND_ONLY</span><span class="pill muted">ORIGINAL_REVIEW_RECORDS_MUTATED=false</span></div>
+<div class="links-grid"><a class="link-tile" href="../api/v1/reverification.json">Reverification JSON<small>API</small></a><a class="link-tile" href="../api/v1/calibration.json">Calibration ledger<small>JSON</small></a><a class="link-tile" href="../tree.json">Lineage tree<small>JSON</small></a><a class="link-tile" href="../">JOVS feed<small>HOME</small></a></div>
+<section class="section" id="reverify-jovs-2026-0001">
+<h2>jovs-2026-0001: Unconditional Linear Lower Bound sat^*(n, N) &gt;= n + 3 for All n &gt;= 3: A Standalone Lean 4.37.1 Formalization</h2>
+<div class="meta"><span class="pill muted">review node review:jovs-2026-0001:1</span><span class="pill muted">verdict MINOR_REVISION</span><span class="pill muted">3 defects</span></div>
+<p style="font-size:12px"><a href="../articles/jovs-2026-0001/">Article page</a> <a href="../articles/jovs-2026-0001/ADDENDUM.md">ADDENDUM.md</a></p>
+<table><thead><tr><th>#</th><th>Severity</th><th>Category</th><th>Status</th><th>Flagged issue</th><th>Reconciliation</th></tr></thead><tbody>
+<tr><td class="mono">1</td><td>MED</td><td>CITATION</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>FKK17, FPST22 and IW25 use placeholder titles of the form Prior art on ... and surname-only author lists with explicit verify-before-submission notes; exact titles and initials need live record checks.</td><td>The three placeholder bibliography records remain flagged in the original review. This addendum does not invent author initials or exact titles. Live bibliography verification is still required before formal submission.</td></tr>
+<tr><td class="mono">2</td><td>MED</td><td>METADATA</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>The staged package contains only MANIFEST.md, main.pdf, main.tex and references.bib; NSatN3.lean is absent, so the zero-import, zero-sorry, 178-theorem and axiom-footprint claims cannot be scanned from the staged artifact and rest on upstream attestation.</td><td>Reverification confirms the staged article directory contains MANIFEST.md, main.pdf, main.tex and references.bib but not NSatN3.lean. The Lean gate remains REMOTE, pinned to the manifest commit and digests. No independent local Lean scan is claimed.</td></tr>
+<tr><td class="mono">3</td><td>MED</td><td>ENDOGENY</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>Founding Issue 1 is single-author across all ten articles and this paper cites the author own earlier NSatLower.lean package as Dun26N2, leaving no independent author, citation or editorial check.</td><td>The single-author founding issue and the Dun26N2 same-author self-citation are retained as disclosed structural facts. External board recruitment remains 0 of 5 and no independent author is invented.</td></tr>
+</tbody></table></section>
+<section class="section" id="reverify-jovs-2026-0002">
+<h2>jovs-2026-0002: Universal Linear Lower Bound n + 1 for Induced Saturation of A_k ⊕ P and P ⊕ A_k: A Standalone Lean 4.37.1 Formalization</h2>
+<div class="meta"><span class="pill muted">review node review:jovs-2026-0002:1</span><span class="pill muted">verdict MINOR_REVISION</span><span class="pill muted">4 defects</span></div>
+<p style="font-size:12px"><a href="../articles/jovs-2026-0002/">Article page</a> <a href="../articles/jovs-2026-0002/ADDENDUM.md">ADDENDUM.md</a></p>
+<table><thead><tr><th>#</th><th>Severity</th><th>Category</th><th>Status</th><th>Flagged issue</th><th>Reconciliation</th></tr></thead><tbody>
+<tr><td class="mono">1</td><td>MED</td><td>CITATION</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>BJ25, FKK17 and BGJJ24 have surname-only author lists and placeholder titles with verify notes; exact titles and initials need live checks before submission.</td><td>BJ25, FKK17 and BGJJ24 retain surname-only author lists and placeholder titles in references.bib. No initials or titles are invented in this round; live record checks remain owed before formal submission.</td></tr>
+<tr><td class="mono">2</td><td>LOW</td><td>CITATION</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>Liu25 is dated 2024 in the bib year field while its note and the main text cite the 2025 Discrete Mathematics record; the year should be reconciled.</td><td>Liu25 keeps year 2024 in the BibTeX year field while the note and main text cite the 2025 Discrete Mathematics record. This addendum records the discrepancy transparently and makes no unverified date change.</td></tr>
+<tr><td class="mono">3</td><td>MED</td><td>METADATA</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>AkPSat.lean is not staged in the article directory; SHA256SUMS.txt covers only the four paper files, so the 1,088-line, 46-theorem and zero-sorry claims cannot be independently scanned from the package.</td><td>Reverification confirms AkPSat.lean is not staged in the article directory and SHA256SUMS covers the staged paper files plus this addendum. The 1,088-line, 46-theorem and zero-sorry claims remain upstream-attested with a pinned commit and digest.</td></tr>
+<tr><td class="mono">4</td><td>MED</td><td>ENDOGENY</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>The founding issue is single-author throughout and this paper cites the author own earlier P1AkP2Sat package as Dun26P1, so no independent author or citation verification is present.</td><td>The single-author founding issue and the Dun26P1 same-author citation are retained as disclosed structural facts. No independent author is invented.</td></tr>
+</tbody></table></section>
+<section class="section" id="reverify-jovs-2026-0003">
+<h2>jovs-2026-0003: Exact Induced Saturation Numbers and Single-Point Spectra in 2D Hypergrids [t_1] x [t_2]: Standalone Lean 4.37.1 Proofs for N, D_2, V_2, Λ_2, and All Antichains A_k</h2>
+<div class="meta"><span class="pill muted">review node review:jovs-2026-0003:1</span><span class="pill muted">verdict MINOR_REVISION</span><span class="pill muted">3 defects</span></div>
+<p style="font-size:12px"><a href="../articles/jovs-2026-0003/">Article page</a> <a href="../articles/jovs-2026-0003/ADDENDUM.md">ADDENDUM.md</a></p>
+<table><thead><tr><th>#</th><th>Severity</th><th>Category</th><th>Status</th><th>Flagged issue</th><th>Reconciliation</th></tr></thead><tbody>
+<tr><td class="mono">1</td><td>MED</td><td>CITATION</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>DI24 and IJ24D2 use placeholder titles and surname-only author lists with explicit verify-before-submission notes; complete records are still owed.</td><td>DI24 and IJ24D2 retain placeholder titles and surname-only author lists. This addendum does not invent complete records; live verification remains owed.</td></tr>
+<tr><td class="mono">2</td><td>MED</td><td>METADATA</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>No Lean source for the four hypergrid repositories is staged in the article directory; the 5,632-line, 194-theorem and zero-sorry claims rest solely on MANIFEST attestations and external digests.</td><td>Reverification confirms none of the four upstream Lean sources is staged in the article directory. The Lean gate remains REMOTE with four pinned repositories and MANIFEST digests; no local scan of those sources is claimed.</td></tr>
+<tr><td class="mono">3</td><td>MED</td><td>ENDOGENY</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>All ten articles in Founding Issue 1, including this one, have the same single author with no independent contributor or authorial check.</td><td>The founding issue remains single-author across all ten articles. The structural endogeny is disclosed and no independent contributor is invented.</td></tr>
+</tbody></table></section>
+<section class="section" id="reverify-jovs-2026-0004">
+<h2>jovs-2026-0004: An Explicit Constant K &lt;= 8 for the Park-Pham / Kahn-Kalai Theorem with Optimal Convergence Rate</h2>
+<div class="meta"><span class="pill muted">review node review:jovs-2026-0004:1</span><span class="pill muted">verdict ACCEPT_WITH_NOTES</span><span class="pill muted">6 defects</span></div>
+<p style="font-size:12px"><a href="../articles/jovs-2026-0004/">Article page</a> <a href="../articles/jovs-2026-0004/ADDENDUM.md">ADDENDUM.md</a></p>
+<table><thead><tr><th>#</th><th>Severity</th><th>Category</th><th>Status</th><th>Flagged issue</th><th>Reconciliation</th></tr></thead><tbody>
+<tr><td class="mono">1</td><td>MED</td><td>SCOPE</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>K = 7 is explicitly on HOLD because its Case 1 uses a greedy-path assumption, and K = 9 and K = 10 carry the same unclosed Case 1 audit note; only K = 8 and K = 12 are claimed path-assumption-free.</td><td>K = 7 remains explicitly on HOLD because its Case 1 uses a greedy-path assumption. K = 9 and K = 10 keep the same unclosed Case 1 audit note. Only K = 8 and K = 12 are claimed path-assumption-free.</td></tr>
+<tr><td class="mono">2</td><td>MED</td><td>METADATA</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>The JSON output records elapsed_s 77.55 while the upstream repository README text cites 78.21s from an earlier run; the package prefers the JSON value but the source README remains unreconciled.</td><td>The package cites the SHA-256-verified JSON value elapsed_s 77.55. The upstream README text 78.21s is from an earlier run. The package value is used and the upstream text discrepancy is recorded here without mutating the upstream repository.</td></tr>
+<tr><td class="mono">3</td><td>MED</td><td>METADATA</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>ParkPhamK8.lean, the Python certifier and the JSON certificate are not staged in the article directory; the 139-line scan, zero-float claim and 909-box rerun cannot be verified from package contents alone.</td><td>Reverification confirms ParkPhamK8.lean, the Python certifier and the JSON certificate are not staged in the article directory. Their pinned digests are listed in MANIFEST.md, but the 139-line scan, zero-float claim and 909-box rerun are not claimed as verified from package contents alone.</td></tr>
+<tr><td class="mono">4</td><td>MED</td><td>SCOPE</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>The Lean layer covers rational arithmetic, tail thresholds and generic DP soundness only; the probabilistic halving iteration relies on Bell Proposition 4 and the 909-box certificate sits outside Lean.</td><td>The Lean layer covers rational arithmetic, tail thresholds and generic DP soundness only. The probabilistic halving iteration relies on Bell Proposition 4 and the 909-box certificate sits outside Lean. No end-to-end Lean claim is made.</td></tr>
+<tr><td class="mono">5</td><td>LOW</td><td>CITATION</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>PP24 and TV24 use surname-only author lists with explicit verify-initials notes, and TV24 pairs a 2024 year with arXiv:2303.02144, which should be confirmed against the live record.</td><td>PP24 and TV24 retain surname-only author lists with verify-initials notes. TV24 keeps its 2024 year paired with arXiv:2303.02144. This addendum records that live bibliographic verification is still owed and invents no initials or dates.</td></tr>
+<tr><td class="mono">6</td><td>MED</td><td>ENDOGENY</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>The founding issue is single-author throughout and this package is the companion target of the same-author cross-citation Dun26PP8 in jovs-2026-0005.</td><td>The founding issue remains single-author and this package is the same-author companion of Dun26PP8 in jovs-2026-0005. The cross-citation is disclosed as structural endogeny.</td></tr>
+</tbody></table></section>
+<section class="section" id="reverify-jovs-2026-0005">
+<h2>jovs-2026-0005: An Explicit Constant c &lt;= 6 for the q-Spread Threshold and Robust Sunflower Lemma</h2>
+<div class="meta"><span class="pill muted">review node review:jovs-2026-0005:1</span><span class="pill muted">verdict MINOR_REVISION</span><span class="pill muted">5 defects</span></div>
+<p style="font-size:12px"><a href="../articles/jovs-2026-0005/">Article page</a> <a href="../articles/jovs-2026-0005/ADDENDUM.md">ADDENDUM.md</a></p>
+<table><thead><tr><th>#</th><th>Severity</th><th>Category</th><th>Status</th><th>Flagged issue</th><th>Reconciliation</th></tr></thead><tbody>
+<tr><td class="mono">1</td><td>MED</td><td>METADATA</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>The JSON certificate records elapsed_s 262.23 while REPORT.md states 215.57s from an earlier run; the package cites the JSON value but the upstream report text is still inconsistent.</td><td>The package cites the SHA-256-verified JSON value elapsed_s 262.23. The upstream REPORT.md value 215.57s is from an earlier run. The discrepancy is recorded here without mutating the upstream repository.</td></tr>
+<tr><td class="mono">2</td><td>MED</td><td>PROOF_HYGIENE</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>main.tex describes q_spread_cost_ge_one as the integer-scaled proof of equation (1), but the staged Package contains no Lean definitions of q-spreadness, cover or cost, so that formalization claim is not auditable and overstates a likely arithmetic cancellation lemma.</td><td>This addendum narrows the wording: q_spread_cost_ge_one is an arithmetic core lemma, not a formalization of q-spreadness, cover or cost definitions. Those definitions are not staged in the article directory. No end-to-end theorem claim is made.</td></tr>
+<tr><td class="mono">3</td><td>MED</td><td>METADATA</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>RobustSunflowerC6.lean, certify_robust_sf_c6.py and cert_robust_sf_c6.json are not staged; the 147-line scan, float-free check and 841-box rerun cannot be independently verified from the article directory.</td><td>Reverification confirms RobustSunflowerC6.lean, certify_robust_sf_c6.py and cert_robust_sf_c6.json are not staged in the article directory. Their digests are pinned in MANIFEST.md, and no local rerun is claimed from package contents alone.</td></tr>
+<tr><td class="mono">4</td><td>MED</td><td>SCOPE</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>The Lean layer is limited to q-spread cost, rational arithmetic, tail thresholds and generic DP soundness; the probabilistic reduction relies on Bell Proposition 4 and the 841-box certificate remains outside Lean.</td><td>The Lean layer is limited to q-spread cost, rational arithmetic, tail thresholds and generic DP soundness. The probabilistic reduction relies on Bell Proposition 4 and the 841-box certificate remains outside Lean.</td></tr>
+<tr><td class="mono">5</td><td>HIGH</td><td>ENDOGENY</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>The paper cites Dun26PP8, the same-author companion submitted as jovs-2026-0004 in the same single-author founding issue, creating an intra-issue self-citation dependency.</td><td>The intra-issue self-citation to Dun26PP8, the same-author companion in jovs-2026-0004, remains a disclosed structural dependency. No independent author or citation check is invented.</td></tr>
+</tbody></table></section>
+<section class="section" id="reverify-jovs-2026-0006">
+<h2>jovs-2026-0006: Zarankiewicz Problem z(m, n; 2, 2) in Zero-Import Lean 4</h2>
+<div class="meta"><span class="pill muted">review node review:jovs-2026-0006:1</span><span class="pill muted">verdict MINOR_REVISION</span><span class="pill muted">4 defects</span></div>
+<p style="font-size:12px"><a href="../articles/jovs-2026-0006/">Article page</a> <a href="../articles/jovs-2026-0006/ADDENDUM.md">ADDENDUM.md</a></p>
+<table><thead><tr><th>#</th><th>Severity</th><th>Category</th><th>Status</th><th>Flagged issue</th><th>Reconciliation</th></tr></thead><tbody>
+<tr><td class="mono">1</td><td>MED</td><td>METADATA</td><td><span class="pill muted">VERIFIED_PRESENT</span></td><td>SHA256SUMS.txt lists .github/FUNDING.yml with digest 2a04eb26d27c, but that file is absent from the staged article directory; shasum reports 4/5 OK and one FAILED entry.</td><td>Reverification of the current staged directory finds .github/FUNDING.yml present with SHA-256 2a04eb26d27c8fbfd311fc954638119205e07b6e3bb486a55cfce38dce4bfe51, matching SHA256SUMS.txt. The full manifest verifies 6/6 after this addendum is added. No fabricated missing-file claim is made.</td></tr>
+<tr><td class="mono">2</td><td>LOW</td><td>CITATION</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>KST and Reiman bounds are named without a references.bib or any author, year or identifier record for the prior art.</td><td>The KST and Reiman bounds are still named without a references.bib entry or formal citation record for the prior art. No authors, years or identifiers are invented here.</td></tr>
+<tr><td class="mono">3</td><td>LOW</td><td>METADATA</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>No MANIFEST.md, main.tex or references.bib is staged, and the README Verification section omits the commit pin and the shasum check command.</td><td>MANIFEST.md, main.tex and references.bib remain absent from the article directory. This addendum records the pinned commit aed75fcaa0edd1a987f39b1e3a1e7a372a81d3f5 and the verification command lean -DautoImplicit=false ZarankiewiczK22.lean plus shasum -a 256 -c SHA256SUMS.txt.</td></tr>
+<tr><td class="mono">4</td><td>MED</td><td>ENDOGENY</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>Founding Issue 1 is single-author across all ten articles and this Lean package has no independent author or contributor.</td><td>The founding issue remains single-author across all ten articles. The structural endogeny is disclosed and no independent contributor is invented.</td></tr>
+</tbody></table></section>
+<section class="section" id="reverify-jovs-2026-0007">
+<h2>jovs-2026-0007: Christophersen Counterexamples: Exact Finite Combinatorial and Invariant Certificates in Zero-Import Lean 4</h2>
+<div class="meta"><span class="pill muted">review node review:jovs-2026-0007:1</span><span class="pill muted">verdict ACCEPT_WITH_NOTES</span><span class="pill muted">4 defects</span></div>
+<p style="font-size:12px"><a href="../articles/jovs-2026-0007/">Article page</a> <a href="../articles/jovs-2026-0007/ADDENDUM.md">ADDENDUM.md</a></p>
+<table><thead><tr><th>#</th><th>Severity</th><th>Category</th><th>Status</th><th>Flagged issue</th><th>Reconciliation</th></tr></thead><tbody>
+<tr><td class="mono">1</td><td>MED</td><td>SCOPE</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>The Lean file certifies finite Gaussian-binomial, rank-count and integer invariant identities only; the commutative-algebraic derivation and jet-rank proofs of arXiv:2612.44121 remain outside Lean, and christophersen_part_i_disproved is an integer inequality rather than a derived disproof.</td><td>The Lean file certifies finite Gaussian-binomial, rank-count and integer invariant identities only. The commutative-algebraic derivation and jet-rank proofs of arXiv:2612.44121 remain outside Lean, and christophersen_part_i_disproved is an integer inequality rather than a derived disproof.</td></tr>
+<tr><td class="mono">2</td><td>LOW</td><td>METADATA</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>No MANIFEST.md, main.tex or references.bib is staged; the citation to arXiv:2612.44121 appears only in the README and Lean header comment.</td><td>MANIFEST.md, main.tex and references.bib remain absent from the article directory. The arXiv:2612.44121 citation remains in README.md and the Lean header only.</td></tr>
+<tr><td class="mono">3</td><td>LOW</td><td>CITATION</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>The prior-art paper is cited inline by arXiv identifier and author name without a formal bibliography entry.</td><td>The prior-art paper is cited inline by arXiv identifier and author name without a formal bibliography entry. No bibliography record is invented in this round.</td></tr>
+<tr><td class="mono">4</td><td>MED</td><td>ENDOGENY</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>Founding Issue 1 is single-author across all ten articles, and this package formalizes an external paper without any independent co-author or authorial verification.</td><td>The founding issue remains single-author across all ten articles and this package formalizes an external paper without an independent co-author. The structural endogeny is disclosed.</td></tr>
+</tbody></table></section>
+<section class="section" id="reverify-jovs-2026-0008">
+<h2>jovs-2026-0008: Everett-Reed Counterexample: Exact 8n-Vertex Graph Family Certificates in Zero-Import Lean 4</h2>
+<div class="meta"><span class="pill muted">review node review:jovs-2026-0008:1</span><span class="pill muted">verdict MINOR_REVISION</span><span class="pill muted">6 defects</span></div>
+<p style="font-size:12px"><a href="../articles/jovs-2026-0008/">Article page</a> <a href="../articles/jovs-2026-0008/ADDENDUM.md">ADDENDUM.md</a></p>
+<table><thead><tr><th>#</th><th>Severity</th><th>Category</th><th>Status</th><th>Flagged issue</th><th>Reconciliation</th></tr></thead><tbody>
+<tr><td class="mono">1</td><td>MED</td><td>PROOF_HYGIENE</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>checkIndP6 has no soundness bridge lemma analogous to isIndP4_of_check; the README admits it is checked by inspection, so the boolean check in g3_all_nonedges_have_odd_path_b0 does not formally establish an induced length-5 path.</td><td>checkIndP6 still has no soundness bridge lemma analogous to isIndP4_of_check. The README and this addendum state that the boolean check in g3_all_nonedges_have_odd_path_b0 is inspected rather than formally bridged to an induced length-5 path. No unproved bridge is invented.</td></tr>
+<tr><td class="mono">2</td><td>LOW</td><td>PROOF_HYGIENE</td><td><span class="pill muted">FIXED_VERIFIED</span></td><td>The docstring above g3_twoEdges_exact still states 2 * |E(G_3)| = 300 and |E(G_3)| = 150 while the proved theorem is degreeSum 3 = 240, that is 120 edges.</td><td>The docstring above g3_twoEdges_exact now states 2 * edge_count(G_3) = 240, that is edge_count(G_3) = 120, matching the proved theorem degreeSum 3 = 240. Recompiled locally with Lean 4.37.1 -DautoImplicit=false: exit 0, 0 errors, 0 warnings.</td></tr>
+<tr><td class="mono">3</td><td>LOW</td><td>PROOF_HYGIENE</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>The exhaustive check covers only pairs with the first vertex in B_0 (8 x 24 = 192 pairs); extension to all vertex pairs via gnAdj_rot_aut is prose rather than a Lean theorem.</td><td>The exhaustive check still covers only pairs with the first vertex in B_0, 8 x 24 = 192 pairs. Extension to all vertex pairs via gnAdj_rot_aut remains a prose argument rather than a Lean theorem and is disclosed as such.</td></tr>
+<tr><td class="mono">4</td><td>MED</td><td>SCOPE</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>Membership of G_n in the target graph class (no odd hole, antihole or odd prism) and perfect contractility of every proper induced subgraph remain outside Lean despite the counterexample headline.</td><td>Membership of G_n in the target graph class and perfect contractility of every proper induced subgraph remain outside Lean despite the counterexample headline. This boundary is disclosed.</td></tr>
+<tr><td class="mono">5</td><td>LOW</td><td>METADATA</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>No MANIFEST.md, main.tex or references.bib is staged; the arXiv:2612.39609 citation lives only in the README and Lean header.</td><td>MANIFEST.md, main.tex and references.bib remain absent from the article directory. The arXiv:2612.39609 citation remains in README.md and the Lean header only.</td></tr>
+<tr><td class="mono">6</td><td>MED</td><td>ENDOGENY</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>Founding Issue 1 is single-author across all ten articles, with no independent contributor or authorial check.</td><td>The founding issue remains single-author across all ten articles. The structural endogeny is disclosed and no independent contributor is invented.</td></tr>
+</tbody></table></section>
+<section class="section" id="reverify-jovs-2026-0009">
+<h2>jovs-2026-0009: Lovasz-Plummer Counterexample: Exact Structural and Matching Certificates in Zero-Import Lean 4</h2>
+<div class="meta"><span class="pill muted">review node review:jovs-2026-0009:1</span><span class="pill muted">verdict MINOR_REVISION</span><span class="pill muted">5 defects</span></div>
+<p style="font-size:12px"><a href="../articles/jovs-2026-0009/">Article page</a> <a href="../articles/jovs-2026-0009/ADDENDUM.md">ADDENDUM.md</a></p>
+<table><thead><tr><th>#</th><th>Severity</th><th>Category</th><th>Status</th><th>Flagged issue</th><th>Reconciliation</th></tr></thead><tbody>
+<tr><td class="mono">1</td><td>LOW</td><td>PROOF_HYGIENE</td><td><span class="pill muted">FIXED_VERIFIED</span></td><td>The reference build emits one unused-variable warning for hr at line 89 in widthW_le_2rm, as documented in README and CHANGELOG.</td><td>The unused binder hr in widthW_le_2rm at line 89 was renamed to _hr. Recompiled locally with Lean 4.37.1 -DautoImplicit=false: exit 0, 0 errors, 0 warnings. README.md and CHANGELOG.md were updated accordingly.</td></tr>
+<tr><td class="mono">2</td><td>HIGH</td><td>SCOPE</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>The theorem named lovasz_plummer_refuted is a pure Nat arithmetic inequality over abstract parameters r, br, q and C; no graph, matching, odd-order gadget B or M(G_m) &lt;= upperM inequality is defined in Lean, so the name overclaims a graph-level refutation.</td><td>The theorem identifier lovasz_plummer_refuted is retained as an upstream name, but this addendum explicitly reframes it as a pure Nat arithmetic inequality over abstract parameters r, br, q and C. No graph, matching, odd-order gadget B or M(G_m) &lt;= upperM inequality is defined in Lean. The graph-level construction remains outside Lean per arXiv:2612.37189.</td></tr>
+<tr><td class="mono">3</td><td>MED</td><td>SCOPE</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>odd_cut_parity and dirac_matching_contradiction are arithmetic restatements that assume the graph counting identities as hypotheses rather than deriving them from graph definitions.</td><td>odd_cut_parity and dirac_matching_contradiction are arithmetic restatements that assume graph counting identities as hypotheses. They are not derived from graph definitions in Lean and are disclosed as arithmetic cores.</td></tr>
+<tr><td class="mono">4</td><td>LOW</td><td>METADATA</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>No MANIFEST.md, main.tex or references.bib is staged; the arXiv:2612.37189 citation appears only in the README and Lean header.</td><td>MANIFEST.md, main.tex and references.bib remain absent from the article directory. The arXiv:2612.37189 citation remains in README.md and the Lean header only.</td></tr>
+<tr><td class="mono">5</td><td>MED</td><td>ENDOGENY</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>Founding Issue 1 is single-author across all ten articles, with no independent author or contributor.</td><td>The founding issue remains single-author across all ten articles. The structural endogeny is disclosed and no independent contributor is invented.</td></tr>
+</tbody></table></section>
+<section class="section" id="reverify-jovs-2026-0010">
+<h2>jovs-2026-0010: Viterbo Equality Case Counterexamples: Exact Algebraic and Interval Certificates in Zero-Import Lean 4</h2>
+<div class="meta"><span class="pill muted">review node review:jovs-2026-0010:1</span><span class="pill muted">verdict MINOR_REVISION</span><span class="pill muted">5 defects</span></div>
+<p style="font-size:12px"><a href="../articles/jovs-2026-0010/">Article page</a> <a href="../articles/jovs-2026-0010/ADDENDUM.md">ADDENDUM.md</a></p>
+<table><thead><tr><th>#</th><th>Severity</th><th>Category</th><th>Status</th><th>Flagged issue</th><th>Reconciliation</th></tr></thead><tbody>
+<tr><td class="mono">1</td><td>MED</td><td>METADATA</td><td><span class="pill muted">VERIFIED_PRESENT</span></td><td>SHA256SUMS.txt lists .github/FUNDING.yml with digest 2a04eb26d27c, but the file is absent from the staged article directory; shasum reports 4/5 OK and one FAILED entry.</td><td>Reverification of the current staged directory finds .github/FUNDING.yml present with SHA-256 2a04eb26d27c8fbfd311fc954638119205e07b6e3bb486a55cfce38dce4bfe51, matching SHA256SUMS.txt. The full manifest verifies 6/6 after this addendum is added. No fabricated missing-file claim is made.</td></tr>
+<tr><td class="mono">2</td><td>MED</td><td>PROOF_HYGIENE</td><td><span class="pill muted">FIXED_VERIFIED</span></td><td>all6_combinatorial_certificates checks only Example 1, 2, 3, 4 and 6 tuples for the facet-count conjunction; Example 5 is absent despite the name all6 and the six-count README list, with sharing tables with Example 1 asserted only in prose.</td><td>The theorem all6_combinatorial_certificates was renamed to five_example_combinatorial_certificates, matching the five encoded examples (Examples 1, 2, 3, 4 and 6). The docstring, README.md and article metadata headline now state that Example 5 shares the tables of Example 1 and is not separately encoded. Recompiled locally with Lean 4.37.1 -DautoImplicit=false: exit 0, 0 errors, 0 warnings.</td></tr>
+<tr><td class="mono">3</td><td>MED</td><td>SCOPE</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>The Lean file certifies finite integer, interval-enclosure and boolean table claims only; symplectic geometry, closed characteristics, Zoll characterization, Niven theorem and real analytic IVT remain outside Lean.</td><td>The Lean file certifies finite integer, interval-enclosure and boolean table claims only. Symplectic geometry, closed characteristics, Zoll characterization, Niven theorem and real analytic IVT remain outside Lean and are disclosed as such.</td></tr>
+<tr><td class="mono">4</td><td>LOW</td><td>METADATA</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>No MANIFEST.md, main.tex or references.bib is staged; the arXiv:2612.42572v1 citation appears only in the README and Lean header.</td><td>MANIFEST.md, main.tex and references.bib remain absent from the article directory. The arXiv:2612.42572v1 citation remains in README.md and the Lean header only.</td></tr>
+<tr><td class="mono">5</td><td>MED</td><td>ENDOGENY</td><td><span class="pill muted">RECONCILED_IN_ADDENDUM</span></td><td>Founding Issue 1 is single-author across all ten articles, with no independent author or contributor.</td><td>The founding issue remains single-author across all ten articles. The structural endogeny is disclosed and no independent contributor is invented.</td></tr>
+</tbody></table></section>
+<div class="footer"><div class="links"><a href="../">JOVS home</a><a href="../api/v1/reverification.json">Reverification API</a><a href="https://github.com/staccDOTsol/jovs" target="_blank" rel="noopener">GitHub</a></div><div>Append-only reverification ledger. Original review records unchanged. No fake approvals or identifiers.</div></div>
+</main></body></html>

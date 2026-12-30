@@ -24,7 +24,7 @@ Standalone, zero-import Lean `4.37.1` formalization of the `8n`-vertex graph fam
 ## Honest Scope & Docstring Notes
 
 - Proving `G_n in A` (no odd hole, no antihole of length `>= 5`, no odd prism) and perfect contractility of every proper induced subgraph remain outside Lean.
-- Non-blocking docstring notes in the audited file (kept byte-for-byte): (1) the comment above `g3_twoEdges_exact` states `300 / 150` while the proved theorem is exact `degreeSum 3 = 240` (`120` edges); (2) the comment above `gn_has_induced_claw` retains derivation notes; (3) `checkIndP6` is checked by inspection against `isIndP6` without a separate `isIndP6_of_check` lemma.
+- Docstring fix in JOVS v1.0.2: the comment above `g3_twoEdges_exact` now states `degreeSum 3 = 240`, that is `120` edges, matching the proved theorem. Remaining non-blocking notes: (1) the comment above `gn_has_induced_claw` retains derivation notes; (2) `checkIndP6` is checked by inspection against `isIndP6` without a separate `isIndP6_of_check` lemma.
 
 ## Verification
 
