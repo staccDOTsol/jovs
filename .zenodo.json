@@ -1,0 +1,41 @@
+{
+  "title": "Journal of Open Verified Science (JOVS), Volume 1, Issue 1, v1.0.0",
+  "description": "<p><strong>Journal of Open Verified Science (JOVS)</strong> is a zero-APC, Diamond Open Access journal for machine-checked proofs and explicit counterexamples with pinned artifacts, SHA-256 checksums, and JATS 1.3 XML.</p><p>This v1.0.0 release contains the founding issue, Volume 1, Issue 1 (2026-12-30): 10 research articles by founding editor Jarett Dunn (@staccoverflow). Five articles are Lean 4.37.1 formalizations with PDF manuscripts and BibTeX references; five are zero-import Lean 4.37.1 formalization and certificate packages. All articles ship JATS 1.3 XML, citation BibTeX, SHA-256 manifests, and API JSON.</p><p>Content is licensed CC-BY-4.0. Code and build scripts are licensed MIT. Article packages retain their MIT license. No article processing charges. External editorial board recruitment is open at 0 of 5; this founding issue is a disclosed single-author issue. DOI assignment through Crossref is pending membership; e-ISSN filing is ready; Zenodo GitHub integration will mint a permanent DOI for this release once enabled.</p>",
+  "creators": [
+    {
+      "name": "Dunn, Jarett",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "machine-checked proof",
+    "counterexample",
+    "diamond open access",
+    "zero APC",
+    "open science",
+    "JATS XML",
+    "reproducible artifacts"
+  ],
+  "license": "CC-BY-4.0",
+  "access_right": "open",
+  "resource_type": {
+    "type": "publication",
+    "subtype": "article"
+  },
+  "publication_date": "2026-12-30",
+  "version": "1.0.0",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://staccdotsol.github.io/jovs",
+      "relation": "isIdenticalTo"
+    },
+    {
+      "identifier": "https://github.com/staccDOTsol/jovs",
+      "relation": "isSupplementTo"
+    }
+  ],
+  "notes": "Founding issue Volume 1 Issue 1. External editorial board recruitment: 0 of 5. Crossref membership pending; no DOI has been minted at data freeze time. Reviews under reviews/ are IN_REVIEW when absent."
+}

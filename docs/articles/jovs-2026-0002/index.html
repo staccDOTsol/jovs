@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal Linear Lower Bound n + 1 for Induced Saturation of A_k ⊕ P and P ⊕ A_k: A Standalone Lean 4.37.1 Formalization | JOVS</title>
+<meta name="description" content="We present a standalone, zero-import Lean 4.37.1 formalization proving the universal linear lower bound n + 1 for the induced poset saturation number of every one-sided linear sum of an antichain of size at least 2 with ">
+<meta property="og:title" content="Universal Linear Lower Bound n + 1 for Induced Saturation of A_k ⊕ P and P ⊕ A_k: A Standalone Lean 4.37.1 Formalization | JOVS">
+<meta property="og:description" content="We present a standalone, zero-import Lean 4.37.1 formalization proving the universal linear lower bound n + 1 for the induced poset saturation number of every one-sided linear sum of an antichain of size at least 2 with ">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://staccdotsol.github.io/jovs/">
+<meta name="citation_title" content="Universal Linear Lower Bound n + 1 for Induced Saturation of A_k ⊕ P and P ⊕ A_k: A Standalone Lean 4.37.1 Formalization">
+<meta name="citation_author" content="Jarett Dunn">
+<meta name="citation_publication_date" content="2026/12/30">
+<meta name="citation_journal_title" content="Journal of Open Verified Science">
+<meta name="citation_volume" content="1">
+<meta name="citation_issue" content="1">
+<meta name="citation_firstpage" content="0002">
+<meta name="citation_abstract_html_url" content="https://staccdotsol.github.io/jovs/articles/jovs-2026-0002/">
+<meta name="citation_fulltext_html_url" content="https://staccdotsol.github.io/jovs/articles/jovs-2026-0002/">
+<meta name="citation_xml_url" content="https://staccdotsol.github.io/jovs/articles/jovs-2026-0002/article.xml">
+<meta name="citation_pdf_url" content="https://staccdotsol.github.io/jovs/articles/jovs-2026-0002/main.pdf">
+<style>
+:root{--bg:#07090c;--bg2:#0b0f15;--panel:#10151d;--panel2:#151c26;--line:#202b38;--text:#e9f0f8;--muted:#8ea0b5;--dim:#607185;--accent:#37e6a4;--accent2:#78a7ff;--warn:#ffb454;--bad:#ff6b6b;--purple:#c39bff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(55,230,164,.10),transparent 60%),radial-gradient(900px 500px at 0% 0%,rgba(120,167,255,.10),transparent 55%),var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(7,9,12,.82);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--text)}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#04110b;font-weight:900;font-size:13px}
+.brand small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.nav{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.nav a{color:var(--muted);font-size:12.5px;font-weight:650;padding:7px 10px;border-radius:8px;border:1px solid transparent}
+.nav a:hover{color:var(--text);background:var(--panel);text-decoration:none;border-color:var(--line)}
+.cta{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--accent),#8ff5cb);color:#04110b!important;font-weight:800;font-size:13px;padding:9px 14px;border-radius:10px;border:0;box-shadow:0 6px 22px rgba(55,230,164,.22)}
+.cta:hover{text-decoration:none;transform:translateY(-1px)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 18px 60px}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+.metric{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.metric b{display:block;font-size:19px;line-height:1.15;letter-spacing:-.02em;color:var(--text)}
+.metric span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-top:3px}
+.metric.good b{color:var(--accent)}.metric.warn b{color:var(--warn)}.metric.accent b{color:var(--accent2)}
+.hero{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin:18px 0 10px}
+.hero h1{margin:0 0 6px;font-size:clamp(24px,3.2vw,38px);line-height:1.06;letter-spacing:-.03em}
+.hero p{margin:0;color:var(--muted);max-width:760px;font-size:13.5px}
+.notice{background:linear-gradient(90deg,rgba(255,180,84,.10),rgba(120,167,255,.06));border:1px solid rgba(255,180,84,.35);border-radius:12px;padding:10px 13px;font-size:12.5px;color:#f3d9b4;margin:10px 0 14px}
+.notice b{color:#ffd18a}
+.thesis{background:linear-gradient(90deg,rgba(55,230,164,.10),rgba(120,167,255,.08));border:1px solid rgba(55,230,164,.35);border-radius:14px;padding:11px 13px;margin:10px 0}
+.thesis .line{font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.01em}
+.thesis .motto{font-size:12px;color:#cfe1f4;margin-top:4px}
+.thesis .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.thesis a.pill{text-decoration:none}
+.idx-strip{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px;margin:10px 0 16px}
+.idx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800}
+.idx-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.idx{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 9px;min-width:0}
+.idx .name{font-size:11px;font-weight:800;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:4px}
+.idx .state{font-family:var(--mono);font-size:9.5px;line-height:1.25;margin-top:5px;word-break:break-word}
+.idx .note{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.3}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--dim);flex:none}
+.dot.ready{background:var(--accent);box-shadow:0 0 10px rgba(55,230,164,.7)}.dot.pending{background:var(--warn);box-shadow:0 0 8px rgba(255,180,84,.55)}.dot.blocked{background:var(--bad)}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;position:sticky;top:55px;z-index:40;background:rgba(7,9,12,.76);backdrop-filter:blur(8px);padding:7px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-family:var(--sans);font-weight:750;font-size:12px;padding:7px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{color:var(--text);border-color:#31445a}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#04110b}
+.chip .n{font-family:var(--mono);font-size:10px;background:rgba(255,255,255,.10);border-radius:999px;padding:1px 6px}
+.chip.active .n{background:rgba(4,17,11,.16)}
+.live{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-left:3px solid var(--dim);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:transform .12s ease,border-color .12s ease}
+.card:hover{transform:translateY(-2px);border-color:#2c3e53}
+.card.s-accepted{border-left-color:var(--accent)}.card.s-revision{border-left-color:var(--warn)}.card.s-rejected{border-left-color:var(--bad)}.card.s-in_review{border-left-color:var(--accent2)}.card.s-proof{border-left-color:var(--accent2)}.card.s-counterexample{border-left-color:var(--purple)}
+.card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.03em;border:1px solid var(--line);background:var(--bg2);color:var(--muted);white-space:nowrap}
+.pill.ok{color:var(--accent);border-color:rgba(55,230,164,.35);background:rgba(55,230,164,.08)}
+.pill.pending{color:var(--warn);border-color:rgba(255,180,84,.35);background:rgba(255,180,84,.08)}
+.pill.bad{color:var(--bad);border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.08)}
+.pill.blue{color:var(--accent2);border-color:rgba(120,167,255,.35);background:rgba(120,167,255,.08)}
+.pill.purple{color:var(--purple);border-color:rgba(195,155,255,.35);background:rgba(195,155,255,.08)}
+.pill.muted{color:var(--dim)}
+.card h2{margin:0;font-size:16.5px;line-height:1.24;letter-spacing:-.015em}
+.card h2 a{color:var(--text)}.card h2 a:hover{color:var(--accent);text-decoration:none}
+.card .author{font-size:11.5px;color:var(--muted)}
+.card .headline{font-size:12.5px;color:#cfe1f4;font-weight:650}
+.card .abs{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gates{display:flex;gap:5px;flex-wrap:wrap}
+.card-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:7px;border-top:1px solid var(--line);font-size:11px}
+.card-foot a{color:var(--muted);font-weight:700}.card-foot a:hover{color:var(--text);text-decoration:none}
+.card-foot .sep{color:var(--dim)}
+.defect{margin-left:auto}
+.empty{grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:11.5px}
+.footer .links{display:flex;gap:12px;flex-wrap:wrap}
+.article{max-width:900px;margin:0 auto}
+.article h1{font-size:clamp(24px,3vw,34px);line-height:1.12;letter-spacing:-.02em;margin:12px 0 8px}
+.article .meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.article .abstract{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;font-size:14px;color:#d7e4f2}
+.section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.section h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 10px}
+.links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px}
+.link-tile{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;color:var(--text)}
+.link-tile:hover{border-color:#31445a;text-decoration:none;color:var(--accent)}
+.link-tile small{color:var(--dim);font-family:var(--mono);font-size:9.5px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+td.mono,.mono{font-family:var(--mono);font-size:10.5px;word-break:break-all}
+tr:last-child td{border-bottom:0}
+.review{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
+.review h3{margin:0 0 7px;font-size:13px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:5px 12px;font-size:12px}
+.kv dt{color:var(--muted);font-weight:700}.kv dd{margin:0}
+details{margin-top:8px}summary{cursor:pointer;color:var(--muted);font-size:11.5px;font-weight:700}
+pre{white-space:pre-wrap;word-break:break-word;background:#06080b;border:1px solid var(--line);border-radius:10px;padding:11px;font-family:var(--mono);font-size:10.5px;color:#b8cbe0;overflow:auto}
+.banner{background:rgba(120,167,255,.08);border:1px solid rgba(120,167,255,.3);color:#bcd3ff;border-radius:12px;padding:10px 12px;font-size:12.5px;margin:10px 0}
+.banner.warn{background:rgba(255,180,84,.08);border-color:rgba(255,180,84,.35);color:#f3d9b4}
+.policy-nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.policy-nav a{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:750;color:var(--muted)}
+.policy-nav a:hover{color:var(--text);border-color:#31445a;text-decoration:none}
+.policy{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px auto;max-width:920px}
+.policy h2{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+.policy h3{margin:16px 0 6px;font-size:14px;color:#cfe1f4}
+.policy p{margin:7px 0;font-size:13.5px;color:#c9d7e7}
+.policy ul,.policy ol{margin:7px 0;padding-left:22px;color:#c9d7e7;font-size:13.5px}
+.policy li{margin:4px 0}
+.policy code{font-family:var(--mono);font-size:12px;background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 4px}
+.policy pre code{border:0;background:transparent;padding:0}
+.policy table{margin:10px 0}
+.policy hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.sub{color:var(--muted);font-size:12px;margin:0 0 12px}
+@media(max-width:920px){.strip{grid-template-columns:repeat(3,1fr)}.idx-grid{grid-template-columns:repeat(3,1fr)}.feed{grid-template-columns:1fr}}
+@media(max-width:720px){.top-in{gap:8px 12px}.brand{flex:1 1 auto}.nav{width:100%;margin-left:0;justify-content:flex-start}.nav .cta{margin-left:auto}}
+@media(max-width:560px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.idx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav a{padding:6px 7px}.nav .cta{padding:8px 11px}.kv{grid-template-columns:1fr}.toolbar{top:auto;position:static}.hero h1{font-size:28px}.card-foot{gap:6px}.idx-head{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+<a class="brand" href="../../"><span class="logo">J</span><span>JOVS<small>Open Verified Science</small></span></a>
+<nav class="nav">
+<a href="../../">Feed</a>
+<a href="../../policies/">Policies</a>
+<a href="../../api/v1/articles.json">API</a>
+<a href="https://staccdotsol.github.io/jovs/articles/jovs-2026-0001/article.xml">XML</a>
+<a href="https://github.com/staccDOTsol/jovs" target="_blank" rel="noopener">GitHub</a>
+<a class="cta" href="https://github.com/staccDOTsol/jovs/issues/new?template=submit_paper.yml" target="_blank" rel="noopener">Submit Paper</a>
+</nav>
+</div></header>
+<main class="wrap"><article class="article">
+<div class="meta"><a class="pill blue" href="../../">JOVS</a><span class="pill pending">REVISION</span><span class="pill blue">PROOF</span><span class="pill pending">DOI PENDING</span><span class="pill muted">jovs-2026-0002</span></div>
+<h1>Universal Linear Lower Bound n + 1 for Induced Saturation of A_k ⊕ P and P ⊕ A_k: A Standalone Lean 4.37.1 Formalization</h1>
+<div class="author sub">Jarett Dunn (@staccoverflow), Independent researcher</div>
+<div class="banner warn"><b>Founding issue 1(1) notice:</b> all 10 founding articles are authored by the founding editor Jarett Dunn (@staccoverflow). External board recruitment is 0 of 5. Review status is shown truthfully from reviews/ and is IN_REVIEW when no review file exists.</div>
+<div class="meta"><span class="pill blue">LEAN PINNED</span><span class="pill ok">SHA256 PASS</span><span class="pill ok">JATS PASS</span><span class="pill blue">AI-REVIEW REVIEWED</span><span class="pill ok">CITATIONS PASS</span><span class="pill muted">4 defects</span></div>
+<section class="section"><h2>Abstract</h2><p style="margin:0">We present a standalone, zero-import Lean 4.37.1 formalization proving the universal linear lower bound n + 1 for the induced poset saturation number of every one-sided linear sum of an antichain of size at least 2 with an arbitrary finite poset P (including the empty poset), in both orientations, inside the n-dimensional Boolean lattice for every n at least 1. This unified covering-pair argument handles all fork posets, dual forks, complete bipartite posets with at least one part of size at least 2, antichains of size at least 2, and complete multipartite posets with top or bottom layer of size at least 2 with zero case analysis on P. It improves the general (n + 1) / 9 bound of Ivan and Jaffe (2025, Theorem 13) by a factor of 9.0, our earlier ceil((n + 1) / 3) bound by a factor of 3.0, and the n / 2 bound of Brownlie and Jaffe (2025) for three-prong forks by a factor of 2.0. The Lean 4.37.1 artifact comprises 1,088 lines and 46 theorems with zero external imports, zero custom axioms, zero sorry placeholders, and zero native kernel-bypass tactics.</p></section>
+<section class="section"><h2>Verification Gates</h2><dl class="kv">
+<dt>LEAN REMOTE</dt><dd>pinned upstream Lean files: AkPSat.lean; local Lean compile not run, checksums verified from MANIFEST.md</dd>
+<dt>SHA256 PASS</dt><dd>4/4 local SHA-256 entries match</dd>
+<dt>JATS PASS</dt><dd>article.xml generated as JATS 1.3 and xml.etree parsed</dd>
+<dt>AI-REVIEW REVIEWED</dt><dd>1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE</dd>
+<dt>CITATIONS PASS</dt><dd>7 BibTeX reference entries in references.bib</dd>
+</dl></section>
+<section class="section"><h2>Artifacts and Links</h2><div class="links-grid">
+<a class="link-tile" href="./article.xml" target="_blank" rel="noopener">JATS 1.3 XML<small>XML</small></a>
+<a class="link-tile" href="./citation.bib" target="_blank" rel="noopener">Citation BibTeX<small>BIB</small></a>
+<a class="link-tile" href="./main.pdf" target="_blank" rel="noopener">PDF<small>PDF</small></a>
+<a class="link-tile" href="./main.tex" target="_blank" rel="noopener">LaTeX source<small>TEX</small></a>
+<a class="link-tile" href="./references.bib" target="_blank" rel="noopener">References BibTeX<small>BIB</small></a>
+<a class="link-tile" href="./MANIFEST.md" target="_blank" rel="noopener">Artifact manifest<small>MD</small></a>
+<a class="link-tile" href="./SHA256SUMS.txt" target="_blank" rel="noopener">SHA-256 manifest<small>TXT</small></a>
+<a class="link-tile" href="https://github.com/staccDOTsol/akp-poset-saturation-lean/tree/dd987e161a42875f3112b3c7b02ed388349221d9" target="_blank" rel="noopener">Pinned repository<small>COMMIT dd987e161a42</small></a>
+</div>
+<dl class="kv" style="margin-top:10px">
+<dt>Repository</dt><dd class="mono"><a href="https://github.com/staccDOTsol/akp-poset-saturation-lean" target="_blank" rel="noopener">https://github.com/staccDOTsol/akp-poset-saturation-lean</a></dd>
+<dt>Pinned commit</dt><dd class="mono">dd987e161a42875f3112b3c7b02ed388349221d9</dd>
+<dt>Upstream Lean files</dt><dd class="mono">AkPSat.lean</dd>
+</dl>
+</section>
+<section class="section"><h2>SHA-256 Local Verification</h2>
+<table><thead><tr><th>File</th><th>Declared</th><th>Local recomputed</th><th>Bytes</th><th>Status</th></tr></thead><tbody>
+<tr><td class="mono">MANIFEST.md</td><td class="mono">cd6bb3cc9253108f060f1a0903aa159999c22b4afc2870897eb95bcf76a92308</td><td class="mono">cd6bb3cc9253108f060f1a0903aa159999c22b4afc2870897eb95bcf76a92308</td><td class="mono">2378</td><td><span class="pill ok">OK</span></td></tr>
+<tr><td class="mono">main.pdf</td><td class="mono">762c177feed560d7f0ab2a0f97ce5e89ef22d3d63687bd3474d40b42cb3a1fa6</td><td class="mono">762c177feed560d7f0ab2a0f97ce5e89ef22d3d63687bd3474d40b42cb3a1fa6</td><td class="mono">74270</td><td><span class="pill ok">OK</span></td></tr>
+<tr><td class="mono">main.tex</td><td class="mono">2f4a357753fc260129d51492e5faf664b17c0ce0c1618daa93f1f6fd08871195</td><td class="mono">2f4a357753fc260129d51492e5faf664b17c0ce0c1618daa93f1f6fd08871195</td><td class="mono">8746</td><td><span class="pill ok">OK</span></td></tr>
+<tr><td class="mono">references.bib</td><td class="mono">d79655f85a29430a7dab934290217e9ef742629bffdb0eb81bd7b3973b4f36c7</td><td class="mono">d79655f85a29430a7dab934290217e9ef742629bffdb0eb81bd7b3973b4f36c7</td><td class="mono">1926</td><td><span class="pill ok">OK</span></td></tr>
+</tbody></table>
+</section>
+<section class="section"><h2>Review Transcript</h2>
+<div class="review">
+<h3>Review 1: REVISION</h3>
+<dl class="kv">
+<dt>Reviewer</dt><dd>AI reviewer (deepseek-flash (V4.1))</dd>
+<dt>Reviewer type</dt><dd>AI</dd>
+<dt>Claim owner</dt><dd>UNDISCLOSED</dd>
+<dt>Model family</dt><dd>deepseek-flash (V4.1)</dd>
+<dt>Author model family</dt><dd>UNDISCLOSED</dd>
+<dt>Cross-family</dt><dd>UNDISCLOSED_AUTHOR_FAMILY</dd>
+<dt>Status raw</dt><dd>MINOR_REVISION</dd>
+<dt>Normalized status</dt><dd>REVISION</dd>
+<dt>Defects</dt><dd>4</dd>
+<dt>Reviewed at</dt><dd>2026-12-30T04:15:00Z</dd>
+<dt>Editor-of-Record sign-off</dt><dd>NOT_RECORDED_IN_REVIEW_FILE</dd>
+<dt>Source file</dt><dd>reviews/jovs-2026-0002.json</dd>
+</dl>
+<div class="gates" style="margin-top:8px"><span class="pill ok">sha256_ok True</span><span class="pill bad">lean_zero_sorry_code False</span><span class="pill bad">citations_checked False</span><span class="pill ok">scope_disclosed True</span><span class="pill ok">repro_recipe_present True</span></div>
+<p style="font-size:13px">The article states a clean universal n + 1 covering-pair theorem with well-defined scope and artifact metadata. Revision should fix live bibliography entries, stage AkPSat.lean for direct scanning, and mitigate single-author founding-issue endogeny.</p>
+<div style="font-size:11px;color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:8px 0 3px">Strengths</div><ul style="font-size:12.5px;color:#c9d7e7;margin:0">
+<li>The covering-pair theorem is described with a concrete zero-case-analysis mechanism and a clear order-duality step.</li>
+<li>Specializations to V_k, Lambda_k, K_{r,s}, A_k and multipartite posets are itemized in a compact theorem table.</li>
+<li>The prior-art table separates fixed-family bounds from the claimed universal A_k * P and P * A_k scope.</li>
+<li>Pinned commit, checksums and a complete reproduction block are supplied in MANIFEST.md.</li>
+</ul>
+<div style="font-size:11px;color:var(--warn);font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:8px 0 3px">Defects found</div><ul style="font-size:12.5px;color:#c9d7e7;margin:0">
+<li>[MED/CITATION] BJ25, FKK17 and BGJJ24 have surname-only author lists and placeholder titles with verify notes; exact titles and initials need live checks before submission. (source: references.bib:11-47)</li>
+<li>[LOW/CITATION] Liu25 is dated 2024 in the bib year field while its note and the main text cite the 2025 Discrete Mathematics record; the year should be reconciled. (source: references.bib:50-55; main.tex:27)</li>
+<li>[MED/METADATA] AkPSat.lean is not staged in the article directory; SHA256SUMS.txt covers only the four paper files, so the 1,088-line, 46-theorem and zero-sorry claims cannot be independently scanned from the package. (source: MANIFEST.md:23-24; SHA256SUMS.txt:1-4)</li>
+<li>[MED/ENDOGENY] The founding issue is single-author throughout and this paper cites the author own earlier P1AkP2Sat package as Dun26P1, so no independent author or citation verification is present. (source: main.tex:21; references.bib:59-63)</li>
+</ul>
+<details><summary>Raw review JSON transcript</summary><pre>{
+  &quot;id&quot;: &quot;jovs-2026-0002&quot;,
+  &quot;verdict&quot;: &quot;MINOR_REVISION&quot;,
+  &quot;reviewer_type&quot;: &quot;AI&quot;,
+  &quot;reviewer_model&quot;: &quot;deepseek-flash (V4.1)&quot;,
+  &quot;reviewed_at&quot;: &quot;2026-12-30T04:15:00Z&quot;,
+  &quot;gates&quot;: {
+    &quot;sha256_ok&quot;: true,
+    &quot;lean_zero_sorry_code&quot;: false,
+    &quot;citations_checked&quot;: false,
+    &quot;scope_disclosed&quot;: true,
+    &quot;repro_recipe_present&quot;: true
+  },
+  &quot;defects_found&quot;: [
+    {
+      &quot;severity&quot;: &quot;MED&quot;,
+      &quot;category&quot;: &quot;CITATION&quot;,
+      &quot;summary&quot;: &quot;BJ25, FKK17 and BGJJ24 have surname-only author lists and placeholder titles with verify notes; exact titles and initials need live checks before submission.&quot;,
+      &quot;line_or_file&quot;: &quot;references.bib:11-47&quot;
+    },
+    {
+      &quot;severity&quot;: &quot;LOW&quot;,
+      &quot;category&quot;: &quot;CITATION&quot;,
+      &quot;summary&quot;: &quot;Liu25 is dated 2024 in the bib year field while its note and the main text cite the 2025 Discrete Mathematics record; the year should be reconciled.&quot;,
+      &quot;line_or_file&quot;: &quot;references.bib:50-55; main.tex:27&quot;
+    },
+    {
+      &quot;severity&quot;: &quot;MED&quot;,
+      &quot;category&quot;: &quot;METADATA&quot;,
+      &quot;summary&quot;: &quot;AkPSat.lean is not staged in the article directory; SHA256SUMS.txt covers only the four paper files, so the 1,088-line, 46-theorem and zero-sorry claims cannot be independently scanned from the package.&quot;,
+      &quot;line_or_file&quot;: &quot;MANIFEST.md:23-24; SHA256SUMS.txt:1-4&quot;
+    },
+    {
+      &quot;severity&quot;: &quot;MED&quot;,
+      &quot;category&quot;: &quot;ENDOGENY&quot;,
+      &quot;summary&quot;: &quot;The founding issue is single-author throughout and this paper cites the author own earlier P1AkP2Sat package as Dun26P1, so no independent author or citation verification is present.&quot;,
+      &quot;line_or_file&quot;: &quot;main.tex:21; references.bib:59-63&quot;
+    }
+  ],
+  &quot;strengths&quot;: [
+    &quot;The covering-pair theorem is described with a concrete zero-case-analysis mechanism and a clear order-duality step.&quot;,
+    &quot;Specializations to V_k, Lambda_k, K_{r,s}, A_k and multipartite posets are itemized in a compact theorem table.&quot;,
+    &quot;The prior-art table separates fixed-family bounds from the claimed universal A_k * P and P * A_k scope.&quot;,
+    &quot;Pinned commit, checksums and a complete reproduction block are supplied in MANIFEST.md.&quot;
+  ],
+  &quot;summary&quot;: &quot;The article states a clean universal n + 1 covering-pair theorem with well-defined scope and artifact metadata. Revision should fix live bibliography entries, stage AkPSat.lean for direct scanning, and mitigate single-author founding-issue endogeny.&quot;
+}</pre></details>
+</div>
+</section>
+<section class="section"><h2>References</h2>
+<ol style="font-size:12.5px;color:#c9d7e7">
+<li>Ivan, Maria-Romina and Jaffe, Sean. <i>Saturation for Sums of Posets and Antichains</i>. European Journal of Combinatorics. 138. 2025. arXiv:2509.10294v1.</li>
+<li>Brownlie and Jaffe. <i>The Induced Saturation Number for $V_3$ is Linear</i>. 2025. arXiv:2507.08353; verify full author initials before submission.</li>
+<li>Ferrara and Kay and Kramer and Martin and Reiniger and Smith and Sullivan. <i>Prior art on induced poset saturation in the Boolean lattice</i>. Discrete Mathematics. 340. 2017. Verify full author initials and exact title before submission.</li>
+<li>Ivan, Maria-Romina. <i>Saturation for the Butterfly Poset</i>. Mathematika. 66. 2020. arXiv:2003.01621.</li>
+<li>Bastide and Groenland and Jacob and Johnston. <i>Prior art on asymptotic antichain saturation (k - 1)n - Theta(k log k)</i>. Combinatorial Theory. 2024. Verify full author initials and exact title before submission.</li>
+<li>Liu, Dingyuan. <i>Induced saturation for complete bipartite posets</i>. 2024. Discrete Mathematics (2025); arXiv:2402.08651.</li>
+<li>Dunn, Jarett. <i>Standalone Lean 4.37.1 proof of sat*(n, P1 * Ak * P2) &gt;= ceil((n + 1) / 3)</i>. 2026.</li>
+</ol>
+</section>
+<div class="footer"><div class="links"><a href="../../">JOVS home</a><a href="../../policies/">Policies</a><a href="./article.xml">JATS XML</a><a href="./citation.bib">Citation BibTeX</a><a href="../../api/v1/articles.json">API</a><a href="https://github.com/staccDOTsol/jovs" target="_blank" rel="noopener">GitHub</a></div><div>DOI pending Crossref membership. No fake DOI. CC-BY-4.0 content, MIT code. APC 0 USD.</div></div>
+</article></main></body></html>

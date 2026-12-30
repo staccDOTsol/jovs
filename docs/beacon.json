@@ -1,0 +1,43 @@
+{
+  "schema": "jovs-beacon-v1",
+  "generated_at": "2026-12-30T04:26:10Z",
+  "append_only": true,
+  "count": 1,
+  "head": "aa82ac73869594a99a52e779da139c4a9b7b661f4a8b340a607690d280daccea",
+  "entries": [
+    {
+      "seq": 1,
+      "at": "2026-12-30T04:25:59Z",
+      "date": "2026-12-30",
+      "type": "genesis",
+      "volume": 1,
+      "issue": 1,
+      "state": {
+        "articles_total": 10,
+        "statuses": {
+          "IN_REVIEW": 0,
+          "ACCEPTED": 2,
+          "REVISION": 8,
+          "REJECTED": 0
+        },
+        "kinds": {
+          "PROOF": 6,
+          "COUNTEREXAMPLE": 4
+        },
+        "reviews_present": 10,
+        "checksums": {
+          "listed": 42,
+          "verified": 42,
+          "missing": 0,
+          "mismatch": 0
+        },
+        "release_manifest_sha256": "546ab9b28830f6df1347f1f247f8ead0f7e7c03986f7039470d62e5d74c08982",
+        "live": 10,
+        "stale": 0
+      },
+      "fingerprint": "14cc67cbdb27019a74f5623bb97a6798b33565f98a9e61f75bf26f3d9d7dccaa",
+      "prev": null,
+      "entry_sha256": "aa82ac73869594a99a52e779da139c4a9b7b661f4a8b340a607690d280daccea"
+    }
+  ]
+}

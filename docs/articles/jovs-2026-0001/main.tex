@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newcommand{\code}[1]{\texttt{#1}}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{Unconditional Linear Lower Bound $\mathrm{sat}^*(n, N) \ge n + 3$ for All $n \ge 3$:\\
+A Standalone Lean 4.37.1 Formalization}
+\author{Jarett Dunn\\
+Independent researcher (\code{@staccoverflow})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a complete, standalone, zero-import Lean 4.37.1 formalization proving that the induced poset saturation number of the four-element N-poset in the Boolean lattice satisfies the unconditional linear lower bound n + 3 for every dimension n at least 3. This removes the factor-of-two outside-witness loss from our earlier component-aware bound ceil((n + 6) / 2), unconditionally improves the (n + 6) / 4 lower bound of Ivan and Wang (2025) by a factor of 4.0, achieves exactness at n = 3 where the minimum size is 6, and exceeds the threshold n + 1 by 2 for all n at least 3. The entire formalization spans 4,543 lines and 178 theorems with zero external imports, zero Mathlib or Std dependencies, zero custom axioms, zero sorry placeholders, and zero native kernel-bypass tactics. We provide complete artifact checksums, theorem-to-axiom mappings, and prior-art credits; the upper bound 2n of Ferrara et al. (2017) is cited as prior art and not formalized here, and the exact value for n at least 4 remains open.
+\end{abstract}
+
+\section{Introduction and prior art}
+
+Let $\mathcal{B}_n = (\mathcal{P}([n]), \subseteq)$ be the $n$-dimensional Boolean lattice on $[n] = \{1, \dots, n\}$. The four-element $N$-poset consists of $\{a, b, c, d\}$ with strict comparability relations $a < c$, $b < c$, and $b < d$, and all other pairs incomparable. A family $\mathcal{F} \subseteq \mathcal{B}_n$ is \emph{induced-$N$-saturated} if $\mathcal{F}$ contains no induced copy of $N$, and adding any $X \in \mathcal{B}_n \setminus \mathcal{F}$ creates an induced copy of $N$. Denote by $\mathrm{sat}^*(n, N)$ the minimum cardinality of an induced-$N$-saturated family in $\mathcal{B}_n$.
+
+Table~\ref{tab:prior-n} records the progression of unconditional lower bounds alongside the known upper bound $\mathrm{sat}^*(n, N) \le 2n$ established by Ferrara et al.\ (2017)~\cite{FKK17}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Progression of bounds on $\mathrm{sat}^*(n, N)$ for the Boolean lattice $\mathcal{B}_n$.}\label{tab:prior-n}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Year & Authors & Lower bound & Upper bound / source \\
+\midrule
+2017 & Ferrara et al.~\cite{FKK17} & $\log_2 n$ & $2n$ (\code{arXiv:1701.03010}) \\
+2020 & Ivan~\cite{Iva20} & $\sqrt{n}$ & $2n$ (\code{arXiv:2003.01621}) \\
+2022/2023 & Freschi, Piga, Sharifzadeh, Treglown~\cite{FPST22} & $2\sqrt{n}$ & $2n$ (\code{arXiv:2207.03974}) \\
+2025 & Ivan and Wang~\cite{IW25} & $(n + 6) / 4$ & $2n$ (\code{arXiv:2511.08965v2}) \\
+2026 & Dunn (\code{NSatLower.lean})~\cite{Dun26N2} & $\lceil (n + 6) / 2 \rceil$ (conn.: $n + 3$) & $2n$ (prior art) \\
+2026 & This work (\code{NSatN3.lean}) & $n + 3$ (all $n \ge 3$) & $2n$ (prior art) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Main theorem and proof architecture}
+
+\begin{theorem}[Formalized as \code{NPosetSat.sat\_N\_ge\_n\_add\_3}]\label{thm:main-n3}
+For every integer $n \ge 3$ and every duplicate-free induced-$N$-saturated family $\mathcal{F}$ of subsets of $[n]$,
+\[
+|\mathcal{F}| \ge n + 3.
+\]
+\end{theorem}
+
+Sections~0 to~9 of \code{NSatN3.lean} retain the framework of \code{NSatLower.lean}~\cite{Dun26N2}. Given an induced-$N$-saturated family $\mathcal{F}$ on $[n]$ ($n \ge 3$), pick a connected component $G$ of the comparability graph on $\mathcal{F} \setminus \{\emptyset, [n]\}$, and let $U = \mathcal{F} \setminus (G \cup \{\emptyset, [n]\})$. Choose a minimal universal midpoint $M \in G$ and a dual minimal universal midpoint $M' \in G'$ satisfying $M \subseteq M_d := [n] \setminus M'$. Partition $[n] \setminus M = \mathrm{good}_1 \sqcup \mathrm{bad}_1$ and $M_d = \mathrm{good}_{2M_d} \sqcup \mathrm{bad}_2$. A disjoint-color forest argument inside $G$ yields
+\begin{equation}\label{eq:forest-n}
+|\mathrm{good}_1| + |\mathrm{good}_{2M}| + 1 \le |G|.
+\end{equation}
+
+Section~10 eliminates the factor-of-two loss incurred when bounding $|\mathrm{bad}_1| + |\mathrm{bad}_2|$ by $2|U|$. Instead, we prove $|\mathrm{bad}_1| + |\mathrm{bad}_2| \le |U|$ (and $|\mathrm{bad}| + 1 \le |U|$ when $|M| = 1$ or $|M'| = 1$), yielding $n \le (|G| - 1) + |U| = |\mathcal{F}| - 3$:
+\begin{enumerate}
+\item \emph{Strengthened witness dichotomy (\code{bad\_plus\_witness\_ext}).} Every $i \in \mathrm{bad}_1$ admits a witness $X_i \in U$ satisfying $X_i \subsetneq M \cup \{i\}$, $X_i \parallel M$, and $i \in X_i$, together with either (a) a strict superset $D \in U$ with $X_i \subsetneq D$ and $D \parallel (M \cup \{i\})$, or (b) an element $a \in G$ with $M \subsetneq a$, $i \notin a$, and $X_i \parallel a$.
+\item \emph{Collision replacement (\code{collision\_extra\_witness}).} Whenever a forward witness collides with a dual witness, $X_i = Y_j$, one obtains either $M = M_d$ and $X_i = (M \setminus \{j\}) \cup \{i\}$, or $|M| = 1$ with $M = \{j\}$ and $X_i = \{i\}$. In case (a), $D \in U$ satisfies $X_i \subsetneq D$, $j \notin D$, and $|M| < |D|$. In case (b), testing $W := X_i \cup (a \setminus M)$ (which avoids $j$, satisfies $X_i \subsetneq W \subseteq a \cup \{i\}$, and is incomparable to every element of $G$) yields $Z \in U$ that is either Type~D ($X_i \subsetneq Z$, $j \notin Z$, $|M| < |Z|$) or Type~Q ($i \in Z$, $j \notin Z$, $Z \neq X_i$, $Z \subseteq a \cup \{i\}$).
+\item \emph{Disjoint injection (\code{sat\_N\_ge\_n\_add\_3}).} If $|M| = 1$ (or dually $|M'| = 1$), either $\mathrm{bad} = \emptyset$ (with $|U| \ge 1$ witnessed via $[n] \setminus \{m\}$) or applying \code{collision\_extra\_witness} to any $i_0 \in \mathrm{bad}$ supplies $Z \in U$ with $|Z| \ge 2$, disjoint from all singleton witnesses $X_i = \{i\}$, giving $|\mathrm{bad}| + 1 \le |U|$. If $|M| < |M_d|$, then $|X_i| \le |M| < |M_d| \le |Y_j|$, so the forward and dual witness sets are automatically disjoint. If $|M| = |M_d|$, keeping every $X_i$ ($i \in \mathrm{bad}_1$), every non-colliding $Y_j$, and replacing each colliding $Y_j$ ($X_{i(j)} = Y_j$) with $Z_j$ satisfies all six injectivity and disjointness checks (using $i_1 \ne i_2$, $j_1 \ne j_2$, the fact that $X_i \in U$ cannot lie below $a \in G$, and $M \setminus \{j\} \subseteq Y_j$).
+\end{enumerate}
+
+\section{Formal verification summary}
+
+The standalone module \code{NSatN3.lean} (4,543 lines, 228,192 bytes, SHA-256 prefix \code{00dc6650a6de}) compiles under Lean~4.37.1 with \code{-DautoImplicit=false}, zero imports, zero \code{set\_option} directives, zero errors, zero warnings, zero \code{sorry}, zero \code{native\_decide}, and zero custom axioms. All 8 headline and Section~10 theorems listed in Table~\ref{tab:thms-n3} use solely the standard Lean axioms \code{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Selected verified theorems in \code{NSatN3.lean} (178 theorems total).}\label{tab:thms-n3}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration (\code{NPosetSat.*}) & Formalized statement / role \\
+\midrule
+\code{isN\_gives\_embedding} & Injective order-embedding of the 4-element poset $N$ \\
+\code{sat\_N\_ge\_half\_n\_G\_add\_5} & Component-aware bound $n + |G| + 5 \le 2|\mathcal{F}|$ \\
+\code{sat\_N\_ge\_half\_n\_add\_3} & Unconditional bound $n + 6 \le 2|\mathcal{F}|$ \\
+\code{connected\_sat\_N\_ge\_n\_add\_3} & Connected case $n + 3 \le |\mathcal{F}|$ \\
+\code{bad\_plus\_witness\_ext} & Strengthened $(D \in U)$ or $(a \in G)$ dichotomy \\
+\code{collision\_extra\_witness} & Type D or Type Q extra witness in $U$ \\
+\code{one\_side\_split\_ext} & Single-direction split exposing witnesses and dichotomy \\
+\code{sat\_N\_ge\_n\_add\_3} & Headline theorem: $n + 3 \le |\mathcal{F}|$ for all $n \ge 3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations, open problems, and artifact availability}
+
+The bound is exact at $n = 3$ ($\mathrm{sat}^*(3, N) = 6$). The known upper bound $\mathrm{sat}^*(n, N) \le 2n$~\cite{FKK17} is cited as prior art and is not formalized inside \code{NSatN3.lean}. Determining the exact value of $\mathrm{sat}^*(n, N)$ for $n \ge 4$ (conjectured to be $2n$ by Ivan and Wang~\cite{IW25}) remains open. All source files, checksums, and commit hashes appear in the companion repository \url{https://github.com/staccDOTsol/n-poset-saturation-n3-lean} (commit \code{37b72028d7a4}) and in \code{MANIFEST.md}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

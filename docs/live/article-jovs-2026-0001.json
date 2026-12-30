@@ -1,0 +1,28 @@
+{
+  "schema": "jovs-live-article-v1",
+  "generated_at": "2026-12-30T04:26:10Z",
+  "article_id": "jovs-2026-0001",
+  "status": "REVISION",
+  "status_raw": "MINOR_REVISION",
+  "kind": "PROOF",
+  "title": "Unconditional Linear Lower Bound sat^*(n, N) >= n + 3 for All n >= 3: A Standalone Lean 4.37.1 Formalization",
+  "headline": "4,543 lines, 178 theorems, zero imports, n + 3 lower bound for all n >= 3",
+  "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0001/",
+  "site_path": "articles/jovs-2026-0001/",
+  "defects": 3,
+  "defects_known": true,
+  "review_count": 1,
+  "checksum_summary": {
+    "listed": 4,
+    "verified": 4,
+    "missing": 0,
+    "mismatch": 0
+  },
+  "checksum_manifest_sha256": "1602af418b7b7c4b80faaa365750f373b72811e21e7752ccdb7e87a9c45bf3e5",
+  "reviewer_model_family": "deepseek-flash (V4.1)",
+  "state": "live",
+  "stale": false,
+  "never_deleted": true,
+  "source": "docs/articles/jovs-2026-0001 and reviews/jovs-2026-0001.json",
+  "what_i_do_not_claim": "No independent outside pass is claimed unless an external pin exists; no real DOI or ISSN is claimed."
+}

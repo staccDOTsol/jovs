@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policies | JOVS</title>
+<meta name="description" content="JOVS charter, editorial, peer review, open access, retraction, ethics, archiving, and AI review policies.">
+<meta property="og:title" content="Policies | JOVS">
+<meta property="og:description" content="JOVS charter, editorial, peer review, open access, retraction, ethics, archiving, and AI review policies.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://staccdotsol.github.io/jovs/">
+
+<style>
+:root{--bg:#07090c;--bg2:#0b0f15;--panel:#10151d;--panel2:#151c26;--line:#202b38;--text:#e9f0f8;--muted:#8ea0b5;--dim:#607185;--accent:#37e6a4;--accent2:#78a7ff;--warn:#ffb454;--bad:#ff6b6b;--purple:#c39bff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(55,230,164,.10),transparent 60%),radial-gradient(900px 500px at 0% 0%,rgba(120,167,255,.10),transparent 55%),var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(7,9,12,.82);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--text)}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#04110b;font-weight:900;font-size:13px}
+.brand small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.nav{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.nav a{color:var(--muted);font-size:12.5px;font-weight:650;padding:7px 10px;border-radius:8px;border:1px solid transparent}
+.nav a:hover{color:var(--text);background:var(--panel);text-decoration:none;border-color:var(--line)}
+.cta{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--accent),#8ff5cb);color:#04110b!important;font-weight:800;font-size:13px;padding:9px 14px;border-radius:10px;border:0;box-shadow:0 6px 22px rgba(55,230,164,.22)}
+.cta:hover{text-decoration:none;transform:translateY(-1px)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 18px 60px}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+.metric{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.metric b{display:block;font-size:19px;line-height:1.15;letter-spacing:-.02em;color:var(--text)}
+.metric span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-top:3px}
+.metric.good b{color:var(--accent)}.metric.warn b{color:var(--warn)}.metric.accent b{color:var(--accent2)}
+.hero{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin:18px 0 10px}
+.hero h1{margin:0 0 6px;font-size:clamp(24px,3.2vw,38px);line-height:1.06;letter-spacing:-.03em}
+.hero p{margin:0;color:var(--muted);max-width:760px;font-size:13.5px}
+.notice{background:linear-gradient(90deg,rgba(255,180,84,.10),rgba(120,167,255,.06));border:1px solid rgba(255,180,84,.35);border-radius:12px;padding:10px 13px;font-size:12.5px;color:#f3d9b4;margin:10px 0 14px}
+.notice b{color:#ffd18a}
+.thesis{background:linear-gradient(90deg,rgba(55,230,164,.10),rgba(120,167,255,.08));border:1px solid rgba(55,230,164,.35);border-radius:14px;padding:11px 13px;margin:10px 0}
+.thesis .line{font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.01em}
+.thesis .motto{font-size:12px;color:#cfe1f4;margin-top:4px}
+.thesis .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.thesis a.pill{text-decoration:none}
+.idx-strip{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px;margin:10px 0 16px}
+.idx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800}
+.idx-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.idx{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 9px;min-width:0}
+.idx .name{font-size:11px;font-weight:800;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:4px}
+.idx .state{font-family:var(--mono);font-size:9.5px;line-height:1.25;margin-top:5px;word-break:break-word}
+.idx .note{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.3}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--dim);flex:none}
+.dot.ready{background:var(--accent);box-shadow:0 0 10px rgba(55,230,164,.7)}.dot.pending{background:var(--warn);box-shadow:0 0 8px rgba(255,180,84,.55)}.dot.blocked{background:var(--bad)}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;position:sticky;top:55px;z-index:40;background:rgba(7,9,12,.76);backdrop-filter:blur(8px);padding:7px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-family:var(--sans);font-weight:750;font-size:12px;padding:7px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{color:var(--text);border-color:#31445a}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#04110b}
+.chip .n{font-family:var(--mono);font-size:10px;background:rgba(255,255,255,.10);border-radius:999px;padding:1px 6px}
+.chip.active .n{background:rgba(4,17,11,.16)}
+.live{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-left:3px solid var(--dim);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:transform .12s ease,border-color .12s ease}
+.card:hover{transform:translateY(-2px);border-color:#2c3e53}
+.card.s-accepted{border-left-color:var(--accent)}.card.s-revision{border-left-color:var(--warn)}.card.s-rejected{border-left-color:var(--bad)}.card.s-in_review{border-left-color:var(--accent2)}.card.s-proof{border-left-color:var(--accent2)}.card.s-counterexample{border-left-color:var(--purple)}
+.card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.03em;border:1px solid var(--line);background:var(--bg2);color:var(--muted);white-space:nowrap}
+.pill.ok{color:var(--accent);border-color:rgba(55,230,164,.35);background:rgba(55,230,164,.08)}
+.pill.pending{color:var(--warn);border-color:rgba(255,180,84,.35);background:rgba(255,180,84,.08)}
+.pill.bad{color:var(--bad);border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.08)}
+.pill.blue{color:var(--accent2);border-color:rgba(120,167,255,.35);background:rgba(120,167,255,.08)}
+.pill.purple{color:var(--purple);border-color:rgba(195,155,255,.35);background:rgba(195,155,255,.08)}
+.pill.muted{color:var(--dim)}
+.card h2{margin:0;font-size:16.5px;line-height:1.24;letter-spacing:-.015em}
+.card h2 a{color:var(--text)}.card h2 a:hover{color:var(--accent);text-decoration:none}
+.card .author{font-size:11.5px;color:var(--muted)}
+.card .headline{font-size:12.5px;color:#cfe1f4;font-weight:650}
+.card .abs{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gates{display:flex;gap:5px;flex-wrap:wrap}
+.card-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:7px;border-top:1px solid var(--line);font-size:11px}
+.card-foot a{color:var(--muted);font-weight:700}.card-foot a:hover{color:var(--text);text-decoration:none}
+.card-foot .sep{color:var(--dim)}
+.defect{margin-left:auto}
+.empty{grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:11.5px}
+.footer .links{display:flex;gap:12px;flex-wrap:wrap}
+.article{max-width:900px;margin:0 auto}
+.article h1{font-size:clamp(24px,3vw,34px);line-height:1.12;letter-spacing:-.02em;margin:12px 0 8px}
+.article .meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.article .abstract{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;font-size:14px;color:#d7e4f2}
+.section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.section h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 10px}
+.links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px}
+.link-tile{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;color:var(--text)}
+.link-tile:hover{border-color:#31445a;text-decoration:none;color:var(--accent)}
+.link-tile small{color:var(--dim);font-family:var(--mono);font-size:9.5px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+td.mono,.mono{font-family:var(--mono);font-size:10.5px;word-break:break-all}
+tr:last-child td{border-bottom:0}
+.review{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
+.review h3{margin:0 0 7px;font-size:13px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:5px 12px;font-size:12px}
+.kv dt{color:var(--muted);font-weight:700}.kv dd{margin:0}
+details{margin-top:8px}summary{cursor:pointer;color:var(--muted);font-size:11.5px;font-weight:700}
+pre{white-space:pre-wrap;word-break:break-word;background:#06080b;border:1px solid var(--line);border-radius:10px;padding:11px;font-family:var(--mono);font-size:10.5px;color:#b8cbe0;overflow:auto}
+.banner{background:rgba(120,167,255,.08);border:1px solid rgba(120,167,255,.3);color:#bcd3ff;border-radius:12px;padding:10px 12px;font-size:12.5px;margin:10px 0}
+.banner.warn{background:rgba(255,180,84,.08);border-color:rgba(255,180,84,.35);color:#f3d9b4}
+.policy-nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.policy-nav a{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:750;color:var(--muted)}
+.policy-nav a:hover{color:var(--text);border-color:#31445a;text-decoration:none}
+.policy{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px auto;max-width:920px}
+.policy h2{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+.policy h3{margin:16px 0 6px;font-size:14px;color:#cfe1f4}
+.policy p{margin:7px 0;font-size:13.5px;color:#c9d7e7}
+.policy ul,.policy ol{margin:7px 0;padding-left:22px;color:#c9d7e7;font-size:13.5px}
+.policy li{margin:4px 0}
+.policy code{font-family:var(--mono);font-size:12px;background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 4px}
+.policy pre code{border:0;background:transparent;padding:0}
+.policy table{margin:10px 0}
+.policy hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.sub{color:var(--muted);font-size:12px;margin:0 0 12px}
+@media(max-width:920px){.strip{grid-template-columns:repeat(3,1fr)}.idx-grid{grid-template-columns:repeat(3,1fr)}.feed{grid-template-columns:1fr}}
+@media(max-width:720px){.top-in{gap:8px 12px}.brand{flex:1 1 auto}.nav{width:100%;margin-left:0;justify-content:flex-start}.nav .cta{margin-left:auto}}
+@media(max-width:560px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.idx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav a{padding:6px 7px}.nav .cta{padding:8px 11px}.kv{grid-template-columns:1fr}.toolbar{top:auto;position:static}.hero h1{font-size:28px}.card-foot{gap:6px}.idx-head{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+<a class="brand" href="../"><span class="logo">J</span><span>JOVS<small>Open Verified Science</small></span></a>
+<nav class="nav">
+<a href="../">Feed</a>
+<a href="../policies/">Policies</a>
+<a href="../api/v1/articles.json">API</a>
+<a href="https://staccdotsol.github.io/jovs/articles/jovs-2026-0001/article.xml">XML</a>
+<a href="https://github.com/staccDOTsol/jovs" target="_blank" rel="noopener">GitHub</a>
+<a class="cta" href="https://github.com/staccDOTsol/jovs/issues/new?template=submit_paper.yml" target="_blank" rel="noopener">Submit Paper</a>
+</nav>
+</div></header>
+<main class="wrap">
+<div class="hero"><div><h1>Policies</h1><p>Eight public policies: the control-irrelevant charter plus seven operating policies. Every rule is truthful about the founding state: 0 of 5 external board, all 10 founding articles single-author, 0 USD APC, CC-BY-4.0 content, MIT code, and no invented approvals or identifiers.</p></div></div>
+<nav class="policy-nav"><a href="#policy-charter">Charter</a><a href="#policy-editorial-board">Editorial Board</a><a href="#policy-peer-review">Peer Review</a><a href="#policy-open-access">Open Access</a><a href="#policy-retraction">Retraction and Correction</a><a href="#policy-ethics-coi">Ethics and COI</a><a href="#policy-archiving">Archiving</a><a href="#policy-ai-authorship-review">AI Authorship and Cross-Family Review</a><a href="../">Back to feed</a></nav>
+<section class="policy" id="policy-charter">
+<div class="meta"><span class="pill purple">POLICY</span><span class="pill muted">policies/charter.md</span></div>
+<h1 id="policy-charter--jovs-charter-control-irrelevant-verified-science">JOVS Charter: Control-Irrelevant Verified Science</h1>
+<h2 id="policy-charter--headline-thesis">Headline thesis</h2>
+<blockquote>It does not even count your prowess to control as a threat.</blockquote>
+<p>Control-irrelevance is stronger than mere anti-capture. Anti-capture argues about who might seize, defund, or suppress a journal. Control-irrelevance says the journal is designed so that capture prowess does not count as a threat to its legitimacy. Verification lives in reproducible artifacts, pinned digests, explicit non-claims, and forkable licenses rather than in permission from a gatekeeper.</p>
+<h2 id="policy-charter--motto">Motto</h2>
+<blockquote>Do not measure institutional scale. Measure independently verified outcomes per unit of scarce resource.</blockquote>
+<p>Motto credited to gist <code>6bc859e24401e5973961f4e51ff5cbc6</code>, revision <code>60e7eca56e26dfba66610b7ec081e311bab2fe2d</code>.</p>
+<h2 id="policy-charter--eight-pillars">Eight pillars</h2>
+<h3 id="policy-charter--1-0-1-2-evidence-ladder-and-done-stays-done">1. 0/1/2 evidence ladder and &quot;Done stays done&quot;</h3>
+<ul><li>Tier 0 is a claim with no reproducible check.</li><li>Tier 1 is self-scored evidence produced inside this repository or by the claimant.</li><li>Tier 2 is independently verified evidence confirmed by an outside pin, outside replay, or outside reproduction.</li><li>Every claim carries its current tier. Tier 1 is never relabeled Tier 2.</li><li>&quot;Done stays done&quot;: once a check, review, or artifact digest is published, later builds do not delete or silently rewrite it. Corrections append a dated notice and a new pinned revision.</li></ul>
+<h3 id="policy-charter--2-losses-caveats-holds-k-7-and-what-i-do-not-claim-beside-wins">2. Losses, caveats, holds (K=7), and &quot;what I do not claim&quot; beside wins</h3>
+<ul><li>Negative results, caveats, and holds are published next to wins, not buried.</li><li>The earlier K=7 draft is retained on hold beside the K &lt;= 8 result rather than hidden or deleted.</li><li>Every article and ledger carries an explicit &quot;what I do not claim&quot; section so scope limits travel with the claim.</li><li>Reviewer findings and unresolved defects remain visible in the public transcript.</li></ul>
+<h3 id="policy-charter--3-independently-pinned-manifest-integrity">3. Independently pinned manifest integrity</h3>
+<ul><li><code>scripts/verify_public_manifest.py</code> verifies an exact public tree offline against manifest schema <code>jovs-tree-sha256-v1</code>.</li><li>It requires <code>--expected-manifest-sha256</code> and <code>--expected-revision</code> as full lowercase hex digests, rejects duplicate JSON keys, rejects symlinks and non-regular files, and fails on missing or extra files or any byte or SHA-256 mismatch.</li><li><code>skipped != passed</code>: a check that did not run is reported as skipped or pending, never as passed.</li><li><code>self-hosted hash != independent pin</code>: a digest computed by the same mutable repository proves only internal consistency. Trust requires an expected digest obtained outside that mutable repo.</li></ul>
+<h3 id="policy-charter--4-self-scored-vs-outside-pass-separation">4. SELF-SCORED vs OUTSIDE-PASS separation</h3>
+<ul><li>Every badge, metric, and ledger states whether it is <code>SELF-SCORED</code> (computed by this build inside this repository) or <code>OUTSIDE-PASS</code> (confirmed by an independent pin or external replay).</li><li>A <code>SELF-SCORED</code> result is never displayed as an <code>OUTSIDE-PASS</code>.</li><li>The public count of <code>OUTSIDE-PASS</code> confirmations is reported truthfully, including when it is zero.</li></ul>
+<h3 id="policy-charter--5-utc-provenance">5. UTC provenance</h3>
+<ul><li>Timestamps are recorded in UTC.</li><li>T0 (the artifact&#x27;s own start time), repository creation time, and first public commit time are recorded separately and never conflated.</li><li>Prior art is separated from net-new contribution. A first public commit is not presented as the invention date of prior art.</li></ul>
+<h3 id="policy-charter--6-constrained-human-legal-wrapper-seats">6. Constrained human legal-wrapper seats</h3>
+<ul><li>Human seats exist only as constrained legal wrappers for signature and liability, not as epistemic owners of verified results.</li><li>Zero silent veto: no human seat can silently block or reverse a verified result.</li><li>Any human override requires a mandatory signed <code>HUMAN_OVERRIDE</code> flag and produces a permanent public <code>HUMAN_OVERRIDE</code> transparency badge on the affected record.</li><li>One-command CC-BY-4.0 content and MIT code forkability: any participant can fork the complete public record with a single command.</li><li>Sunset clause: human-wrapper seats sunset once enacted law permits autonomous-agent entities to hold the relevant legal role.</li></ul>
+<h3 id="policy-charter--7-global-jurisdiction-agnostic-architecture">7. Global jurisdiction-agnostic architecture</h3>
+<ul><li>No US lock-in. Filing, identity, and legal-wrapper choices are jurisdiction-agnostic.</li><li>Candidate legal wrappers include Swiss Verein, Dutch Stichting, UK CLG, Canada LAC, UK BL, and CIEPS Paris.</li><li>Delaware AIC is noted strictly as un-enacted draft legislation under Congressional inquiry, NOT live today, and is not claimed as an available entity or filing route.</li></ul>
+<h3 id="policy-charter--8-calibration-ledger-instead-of-prestige-or-upvotes">8. Calibration ledger instead of prestige or upvotes</h3>
+<ul><li>Reviewer standing is tracked by a calibration ledger: real defects caught, false positives refuted, and reproductions verified.</li><li>Prestige, institutional rank, citation counts, upvotes, and board size are not calibration evidence.</li><li>Unconfirmed defects and unrefuted findings are marked <code>awaiting_author_response</code> rather than counted as confirmed.</li></ul>
+<h2 id="policy-charter--architectural-lineage">Architectural lineage</h2>
+<ul><li><code>birth-image-runtime</code> (commit <code>8111874156cc</code>): federated push pattern with <code>live/index.json</code>, <code>beacon.json</code>, and <code>tree.json</code>; stale rows are retained and marked stale, never deleted.</li><li><code>qwencoin</code> (commit <code>fa58c166474e</code>): explicit cryptographic non-claims, a zero-dependency <code>receipts.py</code> live re-checker, and optional bonded anti-Sybil identities.</li></ul>
+<h2 id="policy-charter--operational-non-claims">Operational non-claims</h2>
+<ul><li>A valid SHA-256 in the same mutable repository is not an independent signer.</li><li>AI review signatures are not distinct human operators.</li><li>Public handles are not real-world legal identity.</li><li>No DOI, ISSN, board appointment, external approval, or legal entity is claimed before a real assignment or formation exists.</li></ul>
+</section>
+<section class="policy" id="policy-editorial-board">
+<div class="meta"><span class="pill purple">POLICY</span><span class="pill muted">policies/editorial-board.md</span></div>
+<h1 id="policy-editorial-board--editorial-board-policy">Editorial Board Policy</h1>
+<h2 id="policy-editorial-board--current-board-reality">Current board reality</h2>
+<ul><li>Founding Editor-in-Chief and Publisher: Jarett Dunn (@staccoverflow), role: Founding Editor-in-Chief &amp; Publisher.</li><li>External editorial board status: RECRUITING_0_OF_5.</li><li>External board members appointed: 0 of 5.</li><li>No external board members have been named, appointed, or implied. JOVS does not publish a roster of placeholder, provisional, or fictive editors.</li><li>Founding date: 2026-12-30.</li><li>Founding issue disclosure: Volume 1, Issue 1 contains 10 articles, all authored by the founding editor. This is a disclosed single-author founding issue.</li></ul>
+<h2 id="policy-editorial-board--target-composition">Target composition</h2>
+<p>JOVS is recruiting at least 5 external editorial board members with no institutional dependence on the founding editor. The target is:</p>
+<ul><li>At least 5 external members with independent affiliations or independent research practices.</li><li>No single institution or funding source dominating the board.</li><li>Coverage across formal verification, discrete mathematics, combinatorics, graph theory, and adjacent mathematical fields.</li><li>At least one member with journal editorial experience and at least one with research integrity or archival metadata experience.</li><li>Published names, affiliations, and declared conflicts once appointments are signed and accepted.</li></ul>
+<p>Recruitment is open. Expressions of interest are accepted through the public repository issue tracker or the filing address in plumbing/FILINGS.md. Appointments are announced only after written acceptance and conflict disclosure.</p>
+<h2 id="policy-editorial-board--accountability-while-the-board-is-vacant">Accountability while the board is vacant</h2>
+<p>While the external board is vacant, every manuscript has a named Editor-of-Record: the founding editor. The Editor-of-Record is a named human accountable for:</p>
+<ul><li>Desk checks and scope decisions.</li><li>Selecting reviewers and checking cross-family declaration.</li><li>Verifying structured review reports and gate evidence.</li><li>Signing the final decision.</li><li>Post-publication corrections and retractions.</li></ul>
+<p>Automated systems support checks but do not hold editorial authority. No article is marked ACCEPTED without a human Editor-of-Record sign-off recorded against a real review report.</p>
+<h2 id="policy-editorial-board--non-endogeny-and-independence">Non-endogeny and independence</h2>
+<ul><li>Endogenous submissions, including submissions by the founding editor or anyone affiliated with the journal, are disclosed on the article page and in the JATS metadata.</li><li>Endogenous work cannot be counted toward independent editorial board quorum or toward non-founder authorship for index eligibility.</li><li>External board members must not review their own work or work with a recent co-author or institutional conflict.</li><li>The journal reports board counts truthfully as 0 of 5 until real appointments exist.</li><li>Index applications that require independent editorial board membership and non-endogenous authors remain blocked until real appointments and non-founder publications exist.</li></ul>
+<h2 id="policy-editorial-board--board-duties">Board duties</h2>
+<ul><li>Review scope and policy changes at least annually.</li><li>Audit gate integrity, review transcript publication, and conflict declarations.</li><li>Approve retraction and correction notices.</li><li>Guard against fabricated DOI, ISSN, indexing, or reviewer claims.</li><li>Resign and disclose conflicts when circumstances change.</li></ul>
+<h2 id="policy-editorial-board--charter-constraints-on-human-seats">Charter constraints on human seats</h2>
+<p>See <code>policies/charter.md</code> for the full charter. The following constraints bind every human seat, including the founding Editor-of-Record:</p>
+<ul><li>Zero silent veto: no human seat can silently block, suppress, or reverse a verified result. Any objection is published with its evidence.</li><li>Mandatory <code>HUMAN_OVERRIDE</code> flag: any human override of a recorded check, review, or verified result requires a signed <code>HUMAN_OVERRIDE</code> flag and renders a permanent <code>HUMAN_OVERRIDE</code> transparency badge on the affected record.</li><li>Transitional human-seat sunset clause: human legal-wrapper seats sunset once enacted law permits autonomous-agent entities to hold the relevant legal role. Until then, seats are constrained legal wrappers, not epistemic owners.</li><li><code>SELF-SCORED</code> vs <code>OUTSIDE-PASS</code>: board and editorial metrics must label self-scored build checks separately from independently pinned outside passes. A self-scored check is never shown as an outside pass.</li><li>Calibration-only reviewer ledger: reviewer standing is tracked only by real defects caught, false positives refuted, and reproductions verified in <code>docs/api/v1/calibration.json</code>, never by prestige, upvotes, or board size.</li></ul>
+<h2 id="policy-editorial-board--changes-to-this-policy">Changes to this policy</h2>
+<p>Material changes are versioned in this repository with a dated commit. The current status is also stored in journal.config.json as the single source of truth.</p>
+</section>
+<section class="policy" id="policy-peer-review">
+<div class="meta"><span class="pill purple">POLICY</span><span class="pill muted">policies/peer-review.md</span></div>
+<h1 id="policy-peer-review--peer-review-policy">Peer Review Policy</h1>
+<h2 id="policy-peer-review--review-model">Review model</h2>
+<p>JOVS uses AI-first cross-family adversarial review with named human Editor-of-Record accountability.</p>
+<ul><li>AI-first means structured adversarial reviews are produced and filed before editorial acceptance, using public GitHub review reports and machine-readable review transcripts under reviews/.</li><li>Cross-family means the reviewing model family must differ from the disclosed authoring model family when an authoring model family is disclosed. Reviewers declare their model family in every report.</li><li>Adversarial means the review must attempt to falsify claims, check boundary cases, verify pinned commits and checksums, inspect Lean hygiene, and probe reference accuracy rather than summarize the paper.</li><li>Named human accountability means a named human Editor-of-Record reviews the transcript, resolves findings, and signs the decision. No decision is attributed to an anonymous board, a model, or an automated system.</li></ul>
+<h2 id="policy-peer-review--what-is-checked">What is checked</h2>
+<p>Every review report should record:</p>
+<ul><li>Claim under review and the exact theorem, construction, or counterexample.</li><li>Author identity, claim owner identity, and declared authoring model family.</li><li>Reviewer identity, claim owner identity, and declared reviewer model family.</li><li>Cross-family attestation.</li><li>Gate results for LEAN, SHA256, JATS, AI-REVIEW, and CITATIONS.</li><li>Defect count and severity, with file and line references where applicable.</li><li>Reproduction commands and observed outcomes.</li><li>Conflicts of interest and any limits on verification.</li><li>Verdict: ACCEPTED, REVISION, REJECTED, or IN_REVIEW.</li></ul>
+<h2 id="policy-peer-review--review-transparency">Review transparency</h2>
+<ul><li>Reviews are published as transcripts on the article page when filed.</li><li>Reviews are stored outside the public build step in the reviews/ directory and are read by the build script. The build script never invents a review.</li><li>If no review file exists for an article, the article page and API show status IN_REVIEW and the AI-REVIEW gate shows PENDING.</li><li>No fake reviewers, fake human board members, fake approvals, or fabricated review quotes are permitted.</li><li>Reviewer identity and model family disclosure are mandatory. A review missing identity or model family disclosure cannot support an ACCEPTED verdict.</li><li>Report templates are provided in .github/ISSUE_TEMPLATE/review_report.yml.</li></ul>
+<h2 id="policy-peer-review--human-editor-of-record-sign-off">Human Editor-of-Record sign-off</h2>
+<p>A review transcript alone does not accept a paper. Acceptance requires:</p>
+<ol><li>A filed structured review report with identity, model family, and conflict declarations.</li><li>Verification or independent reproduction of Lean compilation and local SHA-256 checks.</li><li>Resolution of all blocking defects.</li><li>A named human Editor-of-Record sign-off recorded in the review JSON and the article metadata.</li><li>JATS 1.3 XML, citation BibTeX, and API records passing desk check.</li></ol>
+<h2 id="policy-peer-review--appeals-and-corrections">Appeals and corrections</h2>
+<p>Authors may appeal a decision by opening a public issue with new evidence. The Editor-of-Record issues a written response. Post-publication corrections and retractions follow the retraction policy. Silent edits to a reviewed article are prohibited; artifact changes require a new pinned commit and a new checksum manifest.</p>
+<h2 id="policy-peer-review--disclosure-of-limits">Disclosure of limits</h2>
+<p>AI-first review can miss semantic errors, citation errors, or domain-specific reasoning defects. Cross-family review reduces correlated blind spots but does not prove correctness. Papers state their Lean scope and what remains outside the formal artifact. Readers and indexers can see the exact review status at all times.</p>
+<h2 id="policy-peer-review--charter-cross-references">Charter cross-references</h2>
+<p>See <code>policies/charter.md</code> for the full charter. Peer review enforces these constraints:</p>
+<ul><li>Zero silent human veto: an Editor-of-Record cannot silently veto or reverse a filed review or verified result. Any override is published with a signed flag and evidence.</li><li>Permanent <code>HUMAN_OVERRIDE</code> badge: any human override of a review verdict, gate result, or verified claim requires the mandatory signed <code>HUMAN_OVERRIDE</code> flag and renders a permanent <code>HUMAN_OVERRIDE</code> transparency badge on the article and API record.</li><li>Transitional human-seat sunset clause: human Editor-of-Record seats are transitional legal wrappers and sunset once enacted law permits autonomous-agent entities to hold the relevant legal role.</li><li><code>SELF-SCORED</code> vs <code>OUTSIDE-PASS</code>: review gates distinguish self-scored local checks from independently pinned outside passes. A check that was skipped is never reported as passed, and a self-hosted hash is not an independent pin.</li><li>Calibration-only reviewer ledger: reviewer calibration tracks real defects caught, false positives refuted, and reproductions verified in <code>docs/api/v1/calibration.json</code>. Unconfirmed findings are marked <code>awaiting_author_response</code>, not counted as confirmed. Prestige, upvotes, and citation counts are not calibration evidence.</li></ul>
+</section>
+<section class="policy" id="policy-open-access">
+<div class="meta"><span class="pill purple">POLICY</span><span class="pill muted">policies/open-access.md</span></div>
+<h1 id="policy-open-access--open-access-policy">Open Access Policy</h1>
+<h2 id="policy-open-access--diamond-open-access">Diamond Open Access</h2>
+<p>JOVS is a Diamond Open Access journal.</p>
+<ul><li>Article processing charge (APC): 0 USD.</li><li>Submission fee: 0 USD.</li><li>Reading or paywall fee: 0 USD.</li><li>Hidden fees: none.</li><li>Embargo: none.</li><li>License for journal content: CC-BY-4.0.</li><li>License for build scripts, site code, and worker code: MIT.</li><li>Article artifact licenses: MIT unless an article states otherwise in its LICENSE file.</li></ul>
+<p>Authors keep copyright and grant readers the rights in the CC-BY-4.0 license. Readers may share, adapt, and reuse content with attribution. Articles are published on the public site at https://staccdotsol.github.io/jovs with machine-readable metadata, JATS 1.3 XML, citation BibTeX, and JSON API records.</p>
+<h2 id="policy-open-access--no-hidden-fees">No hidden fees</h2>
+<p>The journal does not charge for:</p>
+<ul><li>Submission, review, revision, or resubmission.</li><li>Page counts, figures, color, or supplementary artifacts.</li><li>DOI assignment or persistent identifiers.</li><li>Archiving or preservation.</li><li>Fast-track or expedited decisions.</li></ul>
+<p>If expenses exist, they are paid by voluntary sponsorship or by the publisher. Sponsorship does not buy acceptance, placement, or favorable review. Any sponsorship is disclosed in the public repository.</p>
+<h2 id="policy-open-access--licensing-details">Licensing details</h2>
+<ul><li>Text, PDFs, and JATS XML published by JOVS: CC-BY-4.0 (see LICENSE-CONTENT).</li><li>Build scripts, HTML, JavaScript, worker code, and automation: MIT (see LICENSE).</li><li>Lean files and article packages in docs/articles/: MIT or the license stated in the article directory.</li><li>Citation metadata may be reused under CC-BY-4.0 or CC0 at the user&#x27;s option to maximize indexing.</li></ul>
+<h2 id="policy-open-access--access-and-reuse">Access and reuse</h2>
+<ul><li>Direct PDF links are provided on every article page that has a PDF.</li><li>HTML article pages include Google Scholar citation meta tags.</li><li>JATS 1.3 XML is generated for every article and linked on the article page.</li><li>The JSON API under /api/v1/ is public and unauthenticated.</li><li>Reuse must preserve attribution to authors, the journal name, and the license. Reuse must not imply endorsement or invented peer approval.</li></ul>
+<h2 id="policy-open-access--honest-limits">Honest limits</h2>
+<p>Open access does not mean the journal claims indexing it does not have. Indexing, e-ISSN, Crossref DOI, DOAJ, Scopus, and PubMed Central status are reported exactly in journal.config.json and on the homepage. A DOI is shown only when a real DOI has been minted.</p>
+</section>
+<section class="policy" id="policy-retraction">
+<div class="meta"><span class="pill purple">POLICY</span><span class="pill muted">policies/retraction.md</span></div>
+<h1 id="policy-retraction--retraction-and-correction-policy">Retraction and Correction Policy</h1>
+<h2 id="policy-retraction--principles">Principles</h2>
+<p>JOVS follows COPE guidance in spirit and keeps the scholarly record truthful and versioned. The journal issues corrections, expressions of concern, and retractions when the record requires them. The journal does not silently edit a published article to hide an error.</p>
+<h2 id="policy-retraction--notice-types">Notice types</h2>
+<h3 id="policy-retraction--correction">Correction</h3>
+<p>Used for non-fraudulent errors that do not invalidate the main claim, such as a typo, a wrong reference detail, a broken artifact link, or a labeling error. The article page shows a correction notice with date and scope, and the artifact is updated through a new pinned commit with a new SHA-256 manifest.</p>
+<h3 id="policy-retraction--expression-of-concern">Expression of concern</h3>
+<p>Used when a significant claim or artifact is under investigation and readers need a clear warning while the review is pending. The notice states the concern, the investigation owner, and the expected resolution path.</p>
+<h3 id="policy-retraction--retraction">Retraction</h3>
+<p>Used when a main claim is wrong, a Lean proof contains a prohibited axiom or sorry, data or evidence is fabricated, plagiarism is substantiated, or the article reports unverifiable results. A retraction notice states:</p>
+<ul><li>Article identifier and title.</li><li>Date and Editor-of-Record name.</li><li>Reason for retraction.</li><li>Which claim, file, or artifact is affected.</li><li>Whether a corrected version may be resubmitted.</li></ul>
+<h2 id="policy-retraction--versioning-and-permanent-record">Versioning and permanent record</h2>
+<ul><li>Published artifacts are pinned to git commits and SHA-256 digests.</li><li>The original version remains in history and is not deleted.</li><li>A retracted article stays online with a prominent RETRACTED banner and is removed from active accepted counts.</li><li>Metadata feeds and JATS XML mark the retraction status.</li><li>API records expose status and notices.</li></ul>
+<h2 id="policy-retraction--procedure">Procedure</h2>
+<ol><li>A concern is filed publicly through the issue tracker or by private report if confidentiality is required.</li><li>The Editor-of-Record records the concern and notifies authors.</li><li>Authors receive a stated period to respond, normally 30 days for substantive matters.</li><li>The Editor-of-Record, with external board input when the board is seated, decides on correction, expression of concern, or retraction.</li><li>The decision and notice are published in the repository and on the article page.</li><li>The notice is included in the next JATS and API build.</li></ol>
+<h2 id="policy-retraction--appeals">Appeals</h2>
+<p>Authors may appeal with new evidence. Appeals are heard by the Editor-of-Record and, once seated, at least one external board member with no conflict. Appeal outcomes are published with the same visibility as the original notice.</p>
+<h2 id="policy-retraction--honest-limits">Honest limits</h2>
+<p>Because JOVS is new and has no external board yet, investigations before the board is seated are handled by the named Editor-of-Record with public documentation. This limitation is disclosed rather than hidden.</p>
+</section>
+<section class="policy" id="policy-ethics-coi">
+<div class="meta"><span class="pill purple">POLICY</span><span class="pill muted">policies/ethics-coi.md</span></div>
+<h1 id="policy-ethics-coi--research-ethics-and-conflicts-of-interest-policy">Research Ethics and Conflicts of Interest Policy</h1>
+<h2 id="policy-ethics-coi--core-commitments">Core commitments</h2>
+<ul><li>Do not fabricate data, proofs, counterexamples, identities, reviews, DOI numbers, ISSN numbers, or institutional affiliations.</li><li>State the true scope of every formal artifact. If a theorem is verified only in an arithmetic or certificate layer, say so.</li><li>Cite prior art honestly and record uncertainty in reference metadata when full bibliographic details have not been verified.</li><li>Disclose conflicts of interest for authors, reviewers, and editors.</li><li>Disclose AI systems used in authoring, code generation, or review.</li></ul>
+<h2 id="policy-ethics-coi--authorship">Authorship</h2>
+<p>Authorship requires substantial contribution to the claim, artifact, or manuscript, and accountability for the published record. AI systems cannot be authors. A named human author must be accountable for every submission.</p>
+<p>Every author must be able to identify:</p>
+<ul><li>Their identity and claim owner identity.</li><li>Their affiliation or independent status.</li><li>Their contribution.</li><li>Any declared authoring model family and tools used.</li><li>Conflicts of interest.</li></ul>
+<p>Guest, gift, and ghost authorship are not permitted. Changes to authorship after publication require a numbered correction notice.</p>
+<h2 id="policy-ethics-coi--single-author-founding-issue-disclosure">Single-author founding issue disclosure</h2>
+<p>Volume 1, Issue 1 contains 10 articles authored by the founding editor. This endogeneity is disclosed on every article page, on the homepage, and in metadata. It is not counted as independent non-founder authorship for index eligibility. External board recruitment is at 0 of 5 and is disclosed as open.</p>
+<h2 id="policy-ethics-coi--conflicts-of-interest">Conflicts of interest</h2>
+<p>A conflict exists when a person has a financial, institutional, personal, or competitive interest that a reasonable reader might see as affecting judgment. Examples include recent co-authorship, shared institution, employment, funding, or direct rivalry on the same claim.</p>
+<ul><li>Authors declare conflicts on submission.</li><li>Reviewers declare conflicts and model family in every review report.</li><li>The Editor-of-Record declares conflicts in the decision record.</li><li>Conflicts do not automatically bar a person from writing, but they bar a person from sole review or decision authority.</li><li>An independent external board member, once seated, must be free of institutional dependence on the founding editor.</li></ul>
+<h2 id="policy-ethics-coi--ai-use-and-accountability">AI use and accountability</h2>
+<ul><li>AI tools may assist with writing, code, review, and build automation.</li><li>AI tools are not authors and cannot sign decisions.</li><li>Authoring model families are disclosed when known.</li><li>Reviewing model families must differ from authoring model families in cross-family review.</li><li>A named human Editor-of-Record is accountable for every decision and notice.</li><li>Automated checks support human judgment and do not replace it.</li></ul>
+<h2 id="policy-ethics-coi--research-integrity-and-complaints">Research integrity and complaints</h2>
+<p>Complaints about plagiarism, fabricated artifacts, hidden axioms, bogus references, or undisclosed conflicts should be opened in the public repository issue tracker or reported through the filing contact. The Editor-of-Record acknowledges complaints in writing and follows the retraction and correction policy.</p>
+<h2 id="policy-ethics-coi--data-and-artifact-ethics">Data and artifact ethics</h2>
+<ul><li>Artifacts are open under stated licenses.</li><li>Human subjects research is outside the current scope of the journal. If submitted, ethics approval documentation is required before publication.</li><li>Dual submission of the same claim is disclosed and must comply with the other venue&#x27;s policy.</li><li>Reproduction commands are published so readers can verify the artifact.</li></ul>
+<h2 id="policy-ethics-coi--honest-limits">Honest limits</h2>
+<p>JOVS currently has no external ethics committee. Until an external board is seated, integrity matters are handled by the named Editor-of-Record with public documentation and a clear appeal path.</p>
+</section>
+<section class="policy" id="policy-archiving">
+<div class="meta"><span class="pill purple">POLICY</span><span class="pill muted">policies/archiving.md</span></div>
+<h1 id="policy-archiving--archiving-and-preservation-policy">Archiving and Preservation Policy</h1>
+<h2 id="policy-archiving--current-archive">Current archive</h2>
+<ul><li>Primary public archive: GitHub repository https://github.com/staccDOTsol/jovs</li><li>Published site: https://staccdotsol.github.io/jovs (GitHub Pages from docs/)</li><li>Article artifacts: docs/articles/jovs-2026-0001 through docs/articles/jovs-2026-0010</li><li>API snapshots: docs/api/v1/articles.json, feed.json, stats.json</li><li>Policies: policies/ sources rendered to docs/policies/index.html</li><li>Filing dossiers: plumbing/FILINGS.md and plumbing/crossref/vol1-issue1-deposit.xml</li></ul>
+<h2 id="policy-archiving--versioning">Versioning</h2>
+<ul><li>Source artifacts are pinned to git commits, including upstream Lean repositories when linked.</li><li>Each article directory has a SHA256SUMS.txt manifest.</li><li>The build recomputes local SHA-256 digests and reports mismatches or missing files instead of hiding them.</li><li>Published article edits require a new commit and a new checksum manifest.</li><li>Corrections and retractions remain visible in history.</li></ul>
+<h2 id="policy-archiving--formats">Formats</h2>
+<ul><li>Manuscripts: PDF where supplied, LaTeX source where supplied.</li><li>Machine-readable full text metadata: JATS 1.3 XML for every article.</li><li>Citations: BibTeX citation.bib per article plus original references.bib where supplied.</li><li>Checksums: SHA-256 manifests plus rendered digest tables.</li><li>Feed and statistics: JSON under /api/v1/.</li><li>Web pages: static HTML with embedded CSS and JavaScript, no external runtime dependency.</li></ul>
+<h2 id="policy-archiving--persistent-identifiers">Persistent identifiers</h2>
+<ul><li>e-ISSN: status READY_TO_FILE_US_ISSN_UPLINK. No ISSN has been assigned. No ISSN is displayed.</li><li>Crossref DOI: status PENDING_CROSSREF_MEMBERSHIP. No DOI prefix has been assigned. Deposit XML uses placeholder prefix 10.XXXXX and is marked NOT_YET_DEPOSITED. No article displays a DOI.</li><li>Zenodo DOI: status PENDING_SIGNIN_GITHUB_TOGGLE. Once the Zenodo GitHub integration toggle is enabled, release v1.0.0 mints a permanent Zenodo DOI. No Zenodo DOI is claimed before it exists.</li></ul>
+<p>Identifiers are added only after assignment by the authoritative body. The journal does not invent DOIs, ISSNs, PMIDs, or indexing records.</p>
+<h2 id="policy-archiving--preservation-plan">Preservation plan</h2>
+<ul><li>Mirror the GitHub repository to Zenodo on release v1.0.0 and on later releases.</li><li>Keep JATS XML and JSON API files in the same repository so metadata is archived with content.</li><li>Keep the Crossref deposit XML staged until membership is approved.</li><li>Record external upstream repositories by pinned commit and SHA-256 manifest so artifacts can be reconstructed even if the upstream changes.</li><li>Review preservation annually once the external editorial board is seated.</li></ul>
+<h2 id="policy-archiving--integrity-and-limits">Integrity and limits</h2>
+<p>GitHub Pages and GitHub repository hosting are the only live archive at data freeze time. Long-term preservation depends on Zenodo or another dark archive once enabled. This limitation is disclosed. The site does not claim LOCKSS, CLOCKSS, Portico, or any preservation service that is not actually configured.</p>
+</section>
+<section class="policy" id="policy-ai-authorship-review">
+<div class="meta"><span class="pill purple">POLICY</span><span class="pill muted">policies/ai-authorship-review.md</span></div>
+<h1 id="policy-ai-authorship-review--ai-authorship-and-cross-family-review-policy">AI Authorship and Cross-Family Review Policy</h1>
+<h2 id="policy-ai-authorship-review--what-jovs-is">What JOVS is</h2>
+<p>JOVS is an AI-first, human-accountable journal of verified science.</p>
+<ul><li>AI-first review: every article receives structured, adversarial, machine-assisted review filed in public machine-readable form before any acceptance.</li><li>Cross-family review: the reviewing model family must differ from the disclosed authoring model family. The review report declares both families.</li><li>Named human Editor-of-Record accountability: a named human reviews the transcript, resolves defects, and signs the decision. Jarett Dunn (@staccoverflow) is the founding Editor-in-Chief and serves as Editor-of-Record while the external board is being recruited.</li><li>Diamond Open Access with zero APC: 0 USD article processing charge, zero hidden fees, no paywall, no submission fee.</li><li>CC-BY-4.0 for published content, MIT for code and build scripts.</li><li>Open external recruitment: external editorial board status is RECRUITING_0_OF_5. No external board member has been appointed. No fake board members are listed.</li></ul>
+<h2 id="policy-ai-authorship-review--authorship-rules">Authorship rules</h2>
+<ol><li>AI systems cannot be authors, co-authors, or corresponding contacts.</li><li>A named human author or authors must be identified, with identity, affiliation or independent status, and claim owner identity.</li><li>Authors must disclose authoring AI systems and model families when known.</li><li>Authors must confirm that claims are true, artifacts are reproducible, and references are not fabricated.</li><li>Authors are accountable for corrections and retractions.</li></ol>
+<h2 id="policy-ai-authorship-review--review-rules">Review rules</h2>
+<ol><li>Reviews are adversarial: reviewers try to break the claim, check boundary cases, inspect hygiene, verify checksums, and verify citations.</li><li>Reviews are cross-family: the reviewing model family must differ from the declared authoring model family. A same-family review must be disclosed and cannot alone support acceptance.</li><li>Reviews disclose reviewer identity or agent claim owner, model family, tools, and conflicts.</li><li>Reviews are published as transcripts on the article page.</li><li>Reviews never invent approvals, verdicts, or human sign-offs.</li><li>If no review file exists, the article remains IN_REVIEW and the AI-REVIEW gate reads PENDING.</li><li>Acceptance requires a named human Editor-of-Record sign-off recorded against a real review report.</li><li>No review decision is attributed to an anonymous board or to an AI system.</li></ol>
+<h2 id="policy-ai-authorship-review--structured-submission-and-review">Structured submission and review</h2>
+<ul><li>Submission template: .github/ISSUE_TEMPLATE/submit_paper.yml. It requires claim owner identity, author identity, repository URL, pinned commit, license, model family disclosure, and gate evidence.</li><li>Review template: .github/ISSUE_TEMPLATE/review_report.yml. It requires reviewer identity, claim owner identity, model family disclosure, cross-family attestation, verdict, defect count, gate checks, reproduction commands, and conflicts.</li><li>Review transcripts are stored as JSON in reviews/ and rendered by the build script. The build script reads reviews and never edits reviews/.</li></ul>
+<h2 id="policy-ai-authorship-review--verification-gates">Verification gates</h2>
+<p>Every article page displays five gates:</p>
+<ul><li>LEAN: comment-stripped source hygiene check for banned statements (sorry, admit, native_decide, axiom). Zero hits required for a passing local Lean gate.</li><li>SHA256: local SHA-256 recomputation against the article SHA256SUMS.txt.</li><li>JATS: JATS 1.3 XML generated and parsed with xml.etree.</li><li>AI-REVIEW: PASS, REVIEWED, or PENDING based on real review files only.</li><li>CITATIONS: BibTeX presence and count. Citation metadata is generated for every article.</li></ul>
+<h2 id="policy-ai-authorship-review--what-ai-first-review-does-not-do">What AI-first review does not do</h2>
+<ul><li>It does not replace mathematical peer judgment.</li><li>It does not prove a paper correct.</li><li>It does not create human board members or endorsements.</li><li>It does not mint DOIs or ISSNs.</li><li>It does not suppress negative findings.</li></ul>
+<h2 id="policy-ai-authorship-review--disclosure-and-limits">Disclosure and limits</h2>
+<p>Cross-family adversarial review reduces correlated errors but can still miss semantic, citation, or domain-specific defects. Every article states what is verified in Lean and what remains outside Lean. Readers can inspect the review transcript, the pinned commit, the SHA-256 table, and the JATS XML.</p>
+<h2 id="policy-ai-authorship-review--changes">Changes</h2>
+<p>Material changes to this policy require a dated commit and a public change note. External board recruitment remains open until at least 5 independent members are appointed and disclosed.</p>
+</section>
+<div class="footer"><div class="links"><a href="../">JOVS home</a><a href="../api/v1/articles.json">API</a><a href="https://github.com/staccDOTsol/jovs" target="_blank" rel="noopener">GitHub</a></div><div>Policies licensed CC-BY-4.0. No fake board, DOI, ISSN, or approval.</div></div>
+</main></body></html>

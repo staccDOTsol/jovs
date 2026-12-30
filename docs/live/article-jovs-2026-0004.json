@@ -1,0 +1,28 @@
+{
+  "schema": "jovs-live-article-v1",
+  "generated_at": "2026-12-30T04:26:10Z",
+  "article_id": "jovs-2026-0004",
+  "status": "ACCEPTED",
+  "status_raw": "ACCEPT_WITH_NOTES",
+  "kind": "PROOF",
+  "title": "An Explicit Constant K <= 8 for the Park-Pham / Kahn-Kalai Theorem with Optimal Convergence Rate",
+  "headline": "K <= 8 (6.000x reduction vs Bell 2023 K = 48), 909-box zero-float Decimal certificate",
+  "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0004/",
+  "site_path": "articles/jovs-2026-0004/",
+  "defects": 6,
+  "defects_known": true,
+  "review_count": 1,
+  "checksum_summary": {
+    "listed": 4,
+    "verified": 4,
+    "missing": 0,
+    "mismatch": 0
+  },
+  "checksum_manifest_sha256": "7edf09c3964a26ebd0367f8bfc83f49c07e236a1aa8267ff9408de346eaaec44",
+  "reviewer_model_family": "deepseek-flash (V4.1)",
+  "state": "live",
+  "stale": false,
+  "never_deleted": true,
+  "source": "docs/articles/jovs-2026-0004 and reviews/jovs-2026-0004.json",
+  "what_i_do_not_claim": "No independent outside pass is claimed unless an external pin exists; no real DOI or ISSN is claimed."
+}

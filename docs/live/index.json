@@ -1,0 +1,101 @@
+{
+  "schema": "jovs-live-index-v1",
+  "generated_at": "2026-12-30T04:26:10Z",
+  "count": 10,
+  "live": 10,
+  "stale": 0,
+  "never_deleted": true,
+  "source": "federated push rows from docs/articles and reviews; unreachable rows become stale and are never deleted",
+  "rows": [
+    {
+      "article_id": "jovs-2026-0001",
+      "status": "REVISION",
+      "state": "live",
+      "stale": false,
+      "file": "article-jovs-2026-0001.json",
+      "row_sha256": "d2459d0db5e5f98b61bfe6819b0b7e0f7e688a5fc69e004601ca2ce1d9db8ac7",
+      "updated_at": "2026-12-30T04:26:10Z"
+    },
+    {
+      "article_id": "jovs-2026-0002",
+      "status": "REVISION",
+      "state": "live",
+      "stale": false,
+      "file": "article-jovs-2026-0002.json",
+      "row_sha256": "8ed1dafa713a507c7e27440174c658da54ee0841115364d69001f776fdf4abdc",
+      "updated_at": "2026-12-30T04:26:10Z"
+    },
+    {
+      "article_id": "jovs-2026-0003",
+      "status": "REVISION",
+      "state": "live",
+      "stale": false,
+      "file": "article-jovs-2026-0003.json",
+      "row_sha256": "2b597c0584cff2c5ea828297b6ec6e675aa1eef7a829e4c7c1bd1b4e506dea1c",
+      "updated_at": "2026-12-30T04:26:10Z"
+    },
+    {
+      "article_id": "jovs-2026-0004",
+      "status": "ACCEPTED",
+      "state": "live",
+      "stale": false,
+      "file": "article-jovs-2026-0004.json",
+      "row_sha256": "ac72fa9e6e7c7297f2c4d9f3ea7e41ca50320b29949135e20bb7680aec0e48e5",
+      "updated_at": "2026-12-30T04:26:10Z"
+    },
+    {
+      "article_id": "jovs-2026-0005",
+      "status": "REVISION",
+      "state": "live",
+      "stale": false,
+      "file": "article-jovs-2026-0005.json",
+      "row_sha256": "f73f32dc7d0b34e551347317483a30c0c1f71d30330734ec0b6da543c3757f46",
+      "updated_at": "2026-12-30T04:26:10Z"
+    },
+    {
+      "article_id": "jovs-2026-0006",
+      "status": "REVISION",
+      "state": "live",
+      "stale": false,
+      "file": "article-jovs-2026-0006.json",
+      "row_sha256": "1eaad46ef1eaf0b505e86c1e97f85df3c998e6c405f51db3b8d5b0017a102e90",
+      "updated_at": "2026-12-30T04:26:10Z"
+    },
+    {
+      "article_id": "jovs-2026-0007",
+      "status": "ACCEPTED",
+      "state": "live",
+      "stale": false,
+      "file": "article-jovs-2026-0007.json",
+      "row_sha256": "a139d65e77d311a8a270fe72b1cc269d1483b28bc7037a680c4e41c2b61c124c",
+      "updated_at": "2026-12-30T04:26:10Z"
+    },
+    {
+      "article_id": "jovs-2026-0008",
+      "status": "REVISION",
+      "state": "live",
+      "stale": false,
+      "file": "article-jovs-2026-0008.json",
+      "row_sha256": "ad60fb259b65d192df70f1da359a56b37976bb971710ac10efa5d78a953070c2",
+      "updated_at": "2026-12-30T04:26:10Z"
+    },
+    {
+      "article_id": "jovs-2026-0009",
+      "status": "REVISION",
+      "state": "live",
+      "stale": false,
+      "file": "article-jovs-2026-0009.json",
+      "row_sha256": "4a24891c286cd87f50f662b6724fb2020f8bc5b729e0de7feae4cba593ba17f2",
+      "updated_at": "2026-12-30T04:26:10Z"
+    },
+    {
+      "article_id": "jovs-2026-0010",
+      "status": "REVISION",
+      "state": "live",
+      "stale": false,
+      "file": "article-jovs-2026-0010.json",
+      "row_sha256": "3a2a2040b49ef7c14696305cbcfa9ff514f73e7f259125e3c95a632ba0dc9ac9",
+      "updated_at": "2026-12-30T04:26:10Z"
+    }
+  ]
+}

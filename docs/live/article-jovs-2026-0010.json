@@ -1,0 +1,28 @@
+{
+  "schema": "jovs-live-article-v1",
+  "generated_at": "2026-12-30T04:26:10Z",
+  "article_id": "jovs-2026-0010",
+  "status": "REVISION",
+  "status_raw": "MINOR_REVISION",
+  "kind": "COUNTEREXAMPLE",
+  "title": "Viterbo Equality Case Counterexamples: Exact Algebraic and Interval Certificates in Zero-Import Lean 4",
+  "headline": "10^-14 interval brackets, HKO > 1, quartic sign changes, 6 facet tables, 15 theorems",
+  "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0010/",
+  "site_path": "articles/jovs-2026-0010/",
+  "defects": 5,
+  "defects_known": true,
+  "review_count": 1,
+  "checksum_summary": {
+    "listed": 5,
+    "verified": 5,
+    "missing": 0,
+    "mismatch": 0
+  },
+  "checksum_manifest_sha256": "fb893a1e3cb3b7c2c7ee055571bd6dc8e072592ac27fbc67de98c8f4608094fe",
+  "reviewer_model_family": "deepseek-flash (V4.1)",
+  "state": "live",
+  "stale": false,
+  "never_deleted": true,
+  "source": "docs/articles/jovs-2026-0010 and reviews/jovs-2026-0010.json",
+  "what_i_do_not_claim": "No independent outside pass is claimed unless an external pin exists; no real DOI or ISSN is claimed."
+}

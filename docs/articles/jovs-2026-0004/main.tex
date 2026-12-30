@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newcommand{\code}[1]{\texttt{#1}}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}[section]
+
+\title{An Explicit Constant $K \le 8$ for the Park-Pham / Kahn-Kalai Theorem\\
+with Optimal Convergence Rate}
+\author{Jarett Dunn\\
+Independent researcher (\code{@staccoverflow})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We sharpen the explicit universal constant in the optimal-convergence-rate form of the Park-Pham (Kahn-Kalai) threshold theorem from K = 48 (base-2 logarithm; Bell, 2023, Theorem 3) down to K = 8, a 6.000x reduction (natural-log constant at most 11.5416). For every integer l at least 1, every q in (0, 1), every eps in (0, 1), and every l-bounded finite hypergraph H that is not q-small, whenever p is at least min(1, 8 q log2(l / eps)), a p-biased random subset contains an edge of H with probability strictly greater than 1 - eps. Our sharpening replaces naive per-dyadic-level Markov budgets with a full legal-path halving-tree dynamic program exploiting the constraint that successive sizes satisfy l(i+1) at most floor(l(i) / 2), combined with exact singleton removal and adaptive zero-floor-loss step budgets. This computer-assisted proof combines a standalone, zero-import Lean 4.37.1 core formalization (139 lines, 10 of 11 theorems depending on zero axioms and 1 on standard axioms) with a zero-float, 60-digit directed-rounding Python Decimal full halving-tree dynamic-programming certificate covering 909 boxes (maximum failure-to-epsilon ratio 0.99999137 strictly below 1.0) on top of Bell's halving iteration. We explicitly note that Lean verifies the arithmetic, tail-threshold, and generic DP-soundness lemmas rather than the end-to-end probabilistic theorem or the 909-box DP table, credit Tran and Vu (2024) for K = 3.998 at fixed eps = 1/2, and retain our earlier K = 7 draft on hold pending full-tree closure of its Case 1 greedy-path assumption.
+\end{abstract}
+
+\section{Main theorem and prior art}
+
+A hypergraph $\mathcal{H}$ on a finite ground set $X$ is \emph{$\ell$-bounded} if every $S \in \mathcal{H}$ has $|S| \le \ell$, and \emph{$q$-small} if there exists a family $\mathcal{U}$ of subsets of $X$ covering $\mathcal{H}$ (each $S \in \mathcal{H}$ contains some $U \in \mathcal{U}$) with $\sum_{U \in \mathcal{U}} q^{|U|} \le 1/2$. Let $X_p$ denote a $p$-biased random subset of $X$.
+
+\begin{theorem}[Explicit $K \le 8$ Park-Pham theorem with optimal convergence rate]\label{thm:pp-k8}
+Let $\ell \ge 1$ be an integer, $q \in (0, 1)$, $\varepsilon \in (0, 1)$, and let $\mathcal{H}$ be an $\ell$-bounded finite hypergraph on $X$ that is not $q$-small. If $p \ge \min\{1, 8 q \log_2(\ell / \varepsilon)\}$, then
+\[
+\Pr\bigl[\exists S \in \mathcal{H} : S \subseteq X_p\bigr] > 1 - \varepsilon.
+\]
+In natural logarithms, $K_{\ln} = 8 / \ln 2 \le 11.5416$.
+\end{theorem}
+
+Table~\ref{tab:pp-prior} summarizes verified prior art and our audited progression. Importantly, Tran and Vu (2024)~\cite{TV24} hold the stronger constant $K = 3.998$ for the \emph{fixed} probability regime $\varepsilon = 1/2$ ($p_c \le 3.998 q \log_2 \ell$); we make no claim on fixed $\varepsilon = 1/2$. Our improvement targets the \emph{full optimal-convergence-rate} theorem valid simultaneously for all $\ell \ge 1$ and all $\varepsilon \in (0, 1)$, where Bell (2023, Theorem~3)~\cite{Bel23} gave $K = 48$.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Prior art and audited progression for the optimal-convergence-rate theorem ($\log_2$ basis).}\label{tab:pp-prior}
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Result / source & $K$ & $K_{\ln}$ & Ratio vs.\ Bell Thm.\ 3 & Verification / regime status \\
+\midrule
+Park and Pham (2022/2024)~\cite{PP24} & unspec. & unspec. & n/a & $\varepsilon = 1/2$ (general: $O(q(\log\ell + \varepsilon^{-c}))$) \\
+Bell (2023, Thm.\ 2)~\cite{Bel23} & $8$ & $11.542$ & n/a & $\varepsilon = 1/2$ only \\
+Tran and Vu (2024)~\cite{TV24} & $3.998$ & $5.768$ & n/a & $\varepsilon = 1/2$ only (best fixed-$\varepsilon$) \\
+Bell (2023, Thm.\ 3)~\cite{Bel23} & $48$ & $69.249$ & $1.000\times$ & All $\ell \ge 2, \varepsilon \in (0, 1)$ \\
+\code{certify\_pp\_k12.py} + \code{K12.lean} & $12$ & $17.3124$ & $4.000\times$ & Verified (uniform $\rho$, 12,348 pairs) \\
+\code{certify\_pp\_k10.py} + \code{K10.lean} & $10$ & $14.4270$ & $4.800\times$ & Retained (Case 1 greedy-path note) \\
+\code{certify\_pp\_k9.py} + \code{K9.lean} & $9$ & $12.9843$ & $5.333\times$ & Retained (Case 1 greedy-path note) \\
+\textbf{\code{certify\_pp\_k8\_fulltree.py} + \code{K8.lean}} & \textbf{8} & \textbf{11.5416} & \textbf{6.000$\times$} & \textbf{Full-tree verified (909 boxes)} \\
+\code{certify\_pp\_k7\_tree.py} + \code{K7.lean} & $7$ & $10.0989$ & $6.857\times$ & \textbf{HOLD} (Case 1 greedy-path open) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Halving-tree exact legal-path dynamic programming}
+
+Our proof builds on Bell's halving iteration~\cite{Bel23} (adding dummy ground-set elements not in any edge of $\mathcal{H}$ so that $Lq|X_i|$ is integral, and noting $1 - (1 - Lq)^I \le ILq = Bq \le p$). Three sharpenings reduce $K$ from $48$ to $8$:
+\begin{enumerate}
+\item \emph{Exact singleton removal.} Reserve budget $m_0$ strictly for rank $\ell_i = 1$ (failure probability at most $\exp(-L m_0)$), removing the $t = 1$ term from the Markov budget for all $\ell_i \ge 2$ so only sizes $t \ge 2$ contribute to $S_2(L)$.
+\item \emph{Adaptive zero-floor-loss step budgeting.} Set $L = B / I$ rather than fixing $L$ and rounding $I$ down, ensuring $ILq = Bq \le p$ with zero floor loss.
+\item \emph{Full legal-path halving-tree DP.} Bounding each dyadic level $j \in \{2, \dots, 6\}$ independently assumes mutually exclusive worst-case odd sizes ($3, 5, 9, 17, 33$) simultaneously. Because every successful step satisfies $\ell_{i+1} \le \lfloor \ell_i / 2 \rfloor$, we assign rank budgets $M(\ell_i) = \mathrm{rem} \cdot \sqrt{E(\ell_i)} / S_{64}(L_{\mathrm{lo}})$ for $\ell_i \in [2, 64]$ (where $S_{64}$ maximizes $\sum \sqrt{E(\ell_i)}$ over legal halving paths) plus geometric dyadic tail budgets $M_j = 0.001 \cdot 2^{-(j-7)}$ for $j \ge 7$ (summing to $0.002$), so every legal path has total budget at most $m_0 + \mathrm{rem} + 0.002 = 0.500$. We propagate exact rounded-up MGF factors $\mathrm{dp}_f[\ell] = \max_{0 \le r \le \lfloor \ell/2 \rfloor} \mathrm{dp}_f[r] \cdot f(\ell)$ and rounded-down survival CDFs $F_\ell(t) = r_\ell F_\ell(t-1) + (1 - r_\ell)\min_{0 \le r \le \lfloor \ell/2 \rfloor} F_r(t-1)$ across \emph{all} legal transitions.
+\end{enumerate}
+
+\section{Hybrid verification: Lean 4.37.1 core and zero-float DP certificate}
+
+Verification separates cleanly into two audited layers:
+\begin{itemize}
+\item \emph{Lean 4.37.1 core (\code{ParkPhamK8.lean}, 139 lines, SHA-256 prefix \code{43da553c9197}):} Zero imports, zero \code{sorry}, zero \code{native\_decide}, zero errors, zero warnings. Ten of eleven theorems use \emph{zero} axioms (\code{budget\_split\_exact}: $140 + 358 + 2 = 500$; \code{geom\_tail\_ratio\_ok}: $4 \cdot 40^{32} \le 59^{32}$; \code{rho\_0\_taylor\_terms\_lb} and \code{rho\_0\_taylor\_lt}: $\rho_0 < 4379/10000$; \code{f0\_mgf\_factor\_lt}; \code{x\_slack\_positive\_exact}: $2^{59} \cdot 10^{80} < 17^{80}$; \code{log2\_17\_gt\_13\_17}; \code{x\_slack\_rational\_exact}: $37/767$; \code{C\_prod\_log2\_lt\_13\_4}; and the inductive soundness theorem \code{halving\_tree\_dp\_sound}). The remaining theorem \code{J0\_tail\_all\_J\_ge\_22} proves $84J \ge 1795$ for all $J \ge 22$ using standard axioms.
+\item \emph{Zero-float directed-rounding DP certificate (\code{certify\_pp\_k8\_\allowbreak fulltree.py}, \code{cert\_pp\_k8\_\allowbreak fulltree.json}):} Verified via AST inspection to contain zero IEEE-754 \code{float} literals (\code{float\_free: true}, 60-digit stdlib \code{Decimal} with explicit \code{ROUND\_FLOOR}/\code{ROUND\_CEILING}). Covers Case~0 ($\ell = 1$), Case~1 ($2 \le \ell \le 64$, full legal-path DP), Case~2 ($J \in [7, 21]$ covering $[65, 2^{21}]$), and Case~3 ($J \ge 22$, $L_{\mathrm{tail}} = 5.9$, $\theta = 1.7$, $m_0 = 0.14$, $S_{64} \le 0.5647527477$, $C_{\mathrm{prod}} \le 9.4056914032$, $\log_2 C_{\mathrm{prod}} \le 3.23353399$, $x_{\mathrm{slack}} \ge 0.04965576$, $S_0 \le 21.2956888 < 22$). Total: 909 certified boxes, $\max(\Pr_{\mathrm{fail}} / \varepsilon) = 0.99999137 < 1.0$ at $\ell = 53$, interval $[34.81184, 52.21776]$, JSON runtime $77.55$~s.
+\end{itemize}
+
+\section{Limitations and honest audit notes}
+
+First, \code{ParkPhamK8.lean} formalizes the exact rational arithmetic, tail threshold, and DP soundness core; the underlying probability-space halving iteration relies on Bell (2023)~\cite{Bel23} Proposition~4 rather than a full MeasureTheory formalization inside Lean. Second, during sibling-theorem auditing we identified that an earlier Case~1 helper checked only the greedy halving path $\ell \mapsto \lfloor \ell / 2 \rfloor$; \code{certify\_pp\_k8\_\allowbreak fulltree.py} eliminates that assumption completely for $K = 8$, while $K = 9, 10$ retain their greedy-path audit notes and $K = 7$ remains explicitly on hold pending full-tree closure. Third, complete checksums and the pinned commit (\code{9a8ce288a861}) for \url{https://github.com/staccDOTsol/park-pham-k12} appear in \code{MANIFEST.md}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

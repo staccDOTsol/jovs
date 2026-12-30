@@ -1,0 +1,41 @@
+{
+  "id": "jovs-2026-0001",
+  "verdict": "MINOR_REVISION",
+  "reviewer_type": "AI",
+  "reviewer_model": "deepseek-flash (V4.1)",
+  "reviewed_at": "2026-12-30T04:15:00Z",
+  "gates": {
+    "sha256_ok": true,
+    "lean_zero_sorry_code": false,
+    "citations_checked": false,
+    "scope_disclosed": true,
+    "repro_recipe_present": true
+  },
+  "defects_found": [
+    {
+      "severity": "MED",
+      "category": "CITATION",
+      "summary": "FKK17, FPST22 and IW25 use placeholder titles of the form Prior art on ... and surname-only author lists with explicit verify-before-submission notes; exact titles and initials need live record checks.",
+      "line_or_file": "references.bib:1-39"
+    },
+    {
+      "severity": "MED",
+      "category": "METADATA",
+      "summary": "The staged package contains only MANIFEST.md, main.pdf, main.tex and references.bib; NSatN3.lean is absent, so the zero-import, zero-sorry, 178-theorem and axiom-footprint claims cannot be scanned from the staged artifact and rest on upstream attestation.",
+      "line_or_file": "MANIFEST.md:23-24; SHA256SUMS.txt:1-4"
+    },
+    {
+      "severity": "MED",
+      "category": "ENDOGENY",
+      "summary": "Founding Issue 1 is single-author across all ten articles and this paper cites the author own earlier NSatLower.lean package as Dun26N2, leaving no independent author, citation or editorial check.",
+      "line_or_file": "main.tex:22-33; references.bib:41-45"
+    }
+  ],
+  "strengths": [
+    "States the exact theorem scope clearly, including that the 2n upper bound is prior art and that n >= 4 remains open.",
+    "Provides a concrete pinned commit, file digests, theorem-to-axiom mapping and clone-check-compile reproduction recipe.",
+    "Discloses the component-aware predecessor bound and the Section 10 strengthening without hiding the factor-of-two issue.",
+    "Reports exactness at n = 3 and no Mathlib or Std dependency in the stated Lean artifact."
+  ],
+  "summary": "The paper gives a clear standalone Lean claim for sat*(n, N) >= n + 3 with explicit artifact metadata and honest prior-art scope. Required revision is limited to live bibliography metadata, staging the Lean source for independent scanning, and addressing founding-issue endogeny."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "jovs-2026-0008",
+  "title": "Everett-Reed Counterexample: Exact 8n-Vertex Graph Family Certificates in Zero-Import Lean 4",
+  "abstract": "Standalone zero-import Lean 4.37.1 formalization of the 8n-vertex graph family G_n (n >= 3), a cyclic block rotation automorphism, an unconditional induced claw, exact G_3 invariants (24 vertices, 120 edges), and an exhaustive B_0 nonedge induced odd-path certificate from arXiv:2612.39609 (Hidefumi Ohsugi and Akiyoshi Tsuchiya, Minimal counterexamples to the Everett-Reed and Hougardy conjectures). The file contains 16 theorems with zero imports, zero sorry, zero native_decide, and zero custom axioms. Proving membership in class A and perfect contractility of every proper induced subgraph remain outside Lean.",
+  "authors": [
+    {
+      "name": "Jarett Dunn",
+      "given": "Jarett",
+      "surname": "Dunn",
+      "handle": "@staccoverflow",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "kind": "COUNTEREXAMPLE",
+  "headline": "Exact 24-vertex G_3 certificate and exhaustive 192-pair nonedge check, 16 theorems",
+  "license": "MIT",
+  "source_paper": {
+    "arxiv": "2612.39609",
+    "title": "Minimal counterexamples to the Everett-Reed and Hougardy conjectures",
+    "authors": "Hidefumi Ohsugi and Akiyoshi Tsuchiya",
+    "date": "2026-12-23"
+  },
+  "keywords": ["Lean 4", "formal verification", "Everett-Reed conjecture", "Hougardy conjecture", "counterexample"]
+}

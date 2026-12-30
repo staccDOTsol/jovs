@@ -1,0 +1,24 @@
+{
+  "id": "jovs-2026-0007",
+  "title": "Christophersen Counterexamples: Exact Finite Combinatorial and Invariant Certificates in Zero-Import Lean 4",
+  "abstract": "Standalone zero-import Lean 4.37.1 formalization of the exact finite combinatorial, Gaussian-binomial, F_2 binary-matrix rank, and invariant certificates reported in arXiv:2612.44121 (Viktor Lopatkin, Jets, differential constants and vector fields on fat points: Counterexamples to Christophersen's conjecture). The file certifies F_2^7 and F_2^6 lattice counts, M_6(F_2) rank counts summing to 2^36, invariant identities for all five counterexamples and both equality cases, and connected-sum Delta-shift arithmetic. The file contains 15 theorems, zero imports, zero sorry, zero native_decide, and zero custom axioms. The commutative-algebraic derivation and jet-rank proofs remain outside Lean.",
+  "authors": [
+    {
+      "name": "Jarett Dunn",
+      "given": "Jarett",
+      "surname": "Dunn",
+      "handle": "@staccoverflow",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "kind": "COUNTEREXAMPLE",
+  "headline": "Finite certificates for 5 counterexamples and 2 equality cases, 13/15 zero-axiom",
+  "license": "MIT",
+  "source_paper": {
+    "arxiv": "2612.44121",
+    "title": "Jets, differential constants and vector fields on fat points: Counterexamples to Christophersen's conjecture",
+    "authors": "Viktor Lopatkin",
+    "date": "2026-12-28"
+  },
+  "keywords": ["Lean 4", "formal verification", "Christophersen conjecture", "Gaussian binomial", "counterexample"]
+}

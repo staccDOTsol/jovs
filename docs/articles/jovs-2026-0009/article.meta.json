@@ -1,0 +1,24 @@
+{
+  "id": "jovs-2026-0009",
+  "title": "Lovasz-Plummer Counterexample: Exact Structural and Matching Certificates in Zero-Import Lean 4",
+  "abstract": "Standalone zero-import Lean 4.37.1 formalization of the structural core, tight-cut matching pattern, quadratic order expansion, matching-count envelope, and an unconditional pure-Nat refutation of Conjecture 1.1 (Lovasz-Plummer 1986) for every r >= 4 from arXiv:2612.37189 (Cheng Zhao and Lei Zhang, Counterexamples to the Lovasz-Plummer conjecture). The file contains 18 theorems with zero imports, zero sorry, zero native_decide, and zero custom axioms, including odd-cut parity, Dirac arithmetic contradiction, exact width sum, unique tight-cut matching pattern, and Bernoulli lower bounds. The graph-level gadget B construction and the matching-count inequality remain outside Lean.",
+  "authors": [
+    {
+      "name": "Jarett Dunn",
+      "given": "Jarett",
+      "surname": "Dunn",
+      "handle": "@staccoverflow",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "kind": "COUNTEREXAMPLE",
+  "headline": "Unconditional pure-Nat refutation for every r >= 4, 18 theorems, 0 axioms beyond std-3",
+  "license": "MIT",
+  "source_paper": {
+    "arxiv": "2612.37189",
+    "title": "Counterexamples to the Lovasz-Plummer conjecture",
+    "authors": "Cheng Zhao and Lei Zhang",
+    "date": "2026-12-27"
+  },
+  "keywords": ["Lean 4", "formal verification", "Lovasz-Plummer conjecture", "matching", "counterexample"]
+}

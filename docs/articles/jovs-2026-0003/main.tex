@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newcommand{\code}[1]{\texttt{#1}}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}[section]
+
+\title{Exact Induced Saturation Numbers and Single-Point Spectra in 2D Hypergrids $[t_1] \times [t_2]$:\\
+Standalone Lean 4.37.1 Proofs for $N$, $D_2$, $V_2$, $\Lambda_2$, and All Antichains $A_k$}
+\author{Jarett Dunn\\
+Independent researcher (\code{@staccoverflow})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine exact closed formulas for the minimum induced poset saturation numbers of five core families in every two-dimensional hypergrid [t1] x [t2] and prove complete single-point saturation spectra (minimum equals maximum saturation number, sat* = SAT*) for all antichains Ak (k at least 2) as well as the fork V2 and dual fork Lambda2. Specifically, in [t1] x [t2] we prove sat*(N) = t1 + t2 for t1, t2 at least 2 (minimum only, not SAT*); sat*(D2) = t1 + t2 - 1 for t1, t2 at least 1 (minimum only, not SAT*); sat*(V2) = SAT*(V2) = sat*(Lambda2) = SAT*(Lambda2) = t1 + t2 - 1 for t1, t2 at least 1; and sat*(Ak) = SAT*(Ak) = (k - 1)(t1 + t2 - (k - 1)) when k - 1 is at most min(t1, t2), else t1 * t2. On square grids [t] x [t], these upgrade the general Omega(sqrt(n)) dichotomy lower bound of Ciceksiz, Falgas-Ravry, Lato, and Sharifzadeh (2026) to exact formulas, and the single-point antichain spectrum contrasts with the Boolean lattice where the spectrum splits for k at least 6. All four results are formalized end-to-end across four standalone, zero-import Lean 4.37.1 modules totaling 5,632 lines and 194 theorems with zero errors, zero warnings, zero sorry placeholders, and zero native kernel-bypass tactics.
+\end{abstract}
+
+\section{Introduction and summary of exact results}
+
+Let $[t_1] \times [t_2] = \{0, \dots, t_1 - 1\} \times \{0, \dots, t_2 - 1\}$ carry the componentwise product order. For a finite poset $P$, denote by $\mathrm{sat}^*([t_1] \times [t_2], P)$ and $\mathrm{SAT}^*([t_1] \times [t_2], P)$ the minimum and maximum sizes, respectively, of a duplicate-free induced-$P$-saturated subset of $[t_1] \times [t_2]$.
+
+Ciceksiz, Falgas-Ravry, Lato, and Sharifzadeh (2026)~\cite{CFLS26} established a general $O(1)$ versus $\Omega(\sqrt{n})$ dichotomy for induced poset saturation in $[t]^n$. Here we resolve the exact 2D case for $N$, $D_2$ ($K_{1,2,1}$), $V_2$, $\Lambda_2$, and all antichains $A_k$ ($k \ge 2$). Table~\ref{tab:hg2d-summary} collects all exact formulas, square-grid specializations, and Lean~4.37.1 artifact statistics.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Exact induced saturation formulas and single-point spectra in $[t_1] \times [t_2]$ and $[t]^2$.}\label{tab:hg2d-summary}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Poset & Domain & Exact formula & Square $[t]^2$ & Spectrum / artifact \\
+\midrule
+$N$ & $t_1, t_2 \ge 2$ & $\mathrm{sat}^* = t_1 + t_2$ & $2t$ & \code{HypergridN2Exact.lean} (2,159 L) \\
+$D_2$ & $t_1, t_2 \ge 1$ & $\mathrm{sat}^* = t_1 + t_2 - 1$ & $2t - 1$ & \code{HypergridD2\_2DExact.lean} (1,157 L) \\
+$V_2$ & $t_1, t_2 \ge 1$ & $\mathrm{sat}^* = \mathrm{SAT}^* = t_1 + t_2 - 1$ & $2t - 1$ & Single-point; \code{HypergridV2\_2DExact.lean} \\
+$\Lambda_2$ & $t_1, t_2 \ge 1$ & $\mathrm{sat}^* = \mathrm{SAT}^* = t_1 + t_2 - 1$ & $2t - 1$ & Single-point; \code{HypergridV2\_2DExact.lean} \\
+$A_k$ ($k \ge 2$) & $t_1, t_2 \ge k{-}1$ & $\mathrm{sat}^* = \mathrm{SAT}^* = (k{-}1)(t_1{+}t_2{-}k{+}1)$ & $(k{-}1)(2t{-}k{+}1)$ & Single-point; \code{HypergridAk2DExact.lean} \\
+$A_k$ ($k \ge 2$) & $\min(t_1,t_2) < k{-}1$ & $\mathrm{sat}^* = \mathrm{SAT}^* = t_1 t_2$ & $t^2$ & Full grid; \code{HypergridAk2DExact.lean} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In particular, the single-point spectrum for $A_k$ in 2D hypergrids contrasts sharply with the Boolean lattice $\mathcal{B}_n$, where Dankovic and Ivan~\cite{DI24} proved $\mathrm{sat}^*(n, A_5) = 4n - 2$ and $\mathrm{sat}^*(n, A_6) = 5n - 5$, so the spectrum departs from $(k - 1)n$ once $k \ge 6$. Likewise, the single-point spectrum for $V_2$ and $\Lambda_2$ in 2D contrasts with $n \ge 3$, where $\mathrm{sat}^*([2]^3, V_2) = 4 < 5$.
+
+\section{The four exact theorems and proof techniques}
+
+\subsection{The \texorpdfstring{$N$}{N}-poset (\code{HypergridN2Exact.lean})}
+
+\begin{theorem}[\code{sat\_grid2\_N\_exact}, \code{sat\_grid\_sq\_N\_exact}]
+For all $t_1, t_2 \ge 2$, $\mathrm{sat}^*([t_1] \times [t_2], N) = t_1 + t_2$, attained by the explicit family $\mathrm{arms2}(t_1, t_2) = \{(0,0), (t_1{-}1, t_2{-}1)\} \cup \{(i, t_2{-}1) : i < t_1{-}1\} \cup \{(t_1{-}1, j) : j < t_2{-}1\}$. In particular, $\mathrm{sat}^*([t]^2, N) = 2t$.
+\end{theorem}
+
+The lower bound proves a stronger rectangle bound \code{box\_N\_sat\_lb}: every induced-$N$-saturated subset of $[L, U]$ has size at least $\mathrm{boxDim}(L, U) + 1$ in 1D and at least $\mathrm{boxDim}(L, U) + 2$ whenever $L_1 < U_1$ and $L_2 < U_2$. By series-parallel decomposition (\code{sp\_split}), every finite $N$-free poset with $|V| \ge 2$ splits into a parallel sum $A \sqcup B$ or a series sum $A * B$. In the parallel case (\code{parallel\_nw\_split}), comparability-incomparable pairs admit a strict NW-to-SE order yielding tight bounding boxes with exact unit gaps $U_{A,1} + 1 = L_{B,1}$ and $U_{B,2} + 1 = L_{A,2}$, so $\mathrm{boxDim}(L_A, U_A) + \mathrm{boxDim}(L_B, U_B) + 2 = \mathrm{boxDim}(L, U)$. In the series case, setting $M = (\max_1 A, \max_2 A)$ and $N_0 = (\min_1 B, \min_2 B)$ forces $[M, N_0] \subseteq \mathcal{F}$, giving either $M = N_0$ or $\mathrm{boxDim}(M, N_0) = 1$, and at least one factor remains strictly 2D since no chain is $N$-saturated on a strictly 2D rectangle.
+
+\subsection{The diamond poset \texorpdfstring{$D_2$}{D2} (\code{HypergridD2\_2DExact.lean})}
+
+\begin{theorem}[\code{sat\_grid2\_D2\_exact}, \code{sat\_grid\_sq\_D2\_exact}]
+For all $t_1, t_2 \ge 1$, $\mathrm{sat}^*([t_1] \times [t_2], D_2) = t_1 + t_2 - 1$, attained by the canonical L-shaped maximal chain $\{(x, 0) : x < t_1\} \cup \{(t_1 - 1, y) : 0 < y < t_2\}$. In particular, $\mathrm{sat}^*([t]^2, D_2) = 2t - 1$.
+\end{theorem}
+
+Every induced-$D_2$-saturated family $\mathcal{F}$ hits every column and row (\code{grid2\_\allowbreak hit\_\allowbreak every\_\allowbreak col}, \code{grid2\_\allowbreak hit\_\allowbreak every\_\allowbreak row}) and induces a connected bipartite graph on $[t_1] \sqcup [t_2]$ (\code{grid2\_\allowbreak bipartite\_\allowbreak connected}). For a nontrivial bipartition $[t_1] = A_1 \sqcup B_1$, $[t_2] = A_2 \sqcup B_2$ with $\mathcal{F} \subseteq (A_1 \times A_2) \cup (B_1 \times B_2)$, either a covering cross-pair $(p, q)$ maximizing $p_2$ then minimizing $q_1$ yields a mixed $D_2$-free point $(p_1, q_2)$, or when all cross-pairs are incomparable, a cross-pair $(u, v)$ with $u_1 < v_1, u_2 > v_2$ minimizing $v_1 + u_2$ yields a mixed $D_2$-free point $(v_1, u_2)$. Spanning-tree growth (\code{grow\_spanning\_edges}) gives $|\mathcal{F}| \ge t_1 + t_2 - 1$. This generalizes Ivan and Jaffe's Boolean-lattice theorem $\mathrm{sat}^*([2]^n, D_2) = n + 1$~\cite{IJ24D2} in dimension~$2$.
+
+\subsection{All antichains \texorpdfstring{$A_k$}{Ak} (\code{HypergridAk2DExact.lean})}
+
+\begin{theorem}[\code{grid2\_Ak\_sat\_spectrum\_exact}, \code{sat\_grid2\_Ak\_exact}, \code{sat\_grid\_sq\_Ak\_exact}]
+For all $k \ge 2$ and $t_1, t_2 \ge 1$, every duplicate-free induced-$A_k$-saturated subset $\mathcal{F}$ of $[t_1] \times [t_2]$ has the exact same cardinality: $(k - 1)(t_1 + t_2 - (k - 1))$ if $k - 1 \le \min(t_1, t_2)$, and $t_1 t_2$ otherwise.
+\end{theorem}
+
+The explicit witness $\mathrm{ak2Fam}(k, t_1, t_2) = \{(x, y) : x < k - 1 \text{ or } y \ge t_2 - (k - 1)\}$ achieves this size. For uniqueness, \code{hasAk\_iff\_nwChain} equates $A_k$-embeddings with strictly NW-to-SE chains. Peeling the computable NW Pareto frontier $C_1 = \mathrm{nwFront}(\mathcal{F})$ forces $(0,0), (t_1{-}1, t_2{-}1) \in C_1$ with no rank gap $\ge 2$, hence $|C_1| = t_1 + t_2 - 1$ (\code{nwFront\_hits\_every\_rank}, \code{nwFront\_length\_exact}). For $k = 2$, $\mathcal{F} \setminus C_1 = \emptyset$; for $k \ge 3$ ($t_1, t_2 \ge k$), shifting $(x, y) \mapsto (x - 1, y)$ bijects $\mathcal{F} \setminus C_1$ onto an induced-$A_{k-1}$-saturated family in $[t_1 - 1] \times [t_2 - 1]$, closing the induction on~$k$.
+
+\subsection{The fork \texorpdfstring{$V_2$}{V2} and dual fork \texorpdfstring{$\Lambda_2$}{Lambda2} (\code{HypergridV2\_2DExact.lean})}
+
+\begin{theorem}[\code{sat\_grid2\_V2\_exact}, \code{sat\_grid2\_Lambda2\_exact}]
+For all $t_1, t_2 \ge 1$, every duplicate-free induced-$V_2$-saturated (resp.\ induced-$\Lambda_2$-saturated) subset of $[t_1] \times [t_2]$ has exact cardinality $t_1 + t_2 - 1$, forming a spanning tree of $K_{t_1, t_2}$.
+\end{theorem}
+
+The canonical L-shaped chain achieves size $t_1 + t_2 - 1$. The upper bound $|\mathcal{F}| \le t_1 + t_2 - 1$ holds for every $V_2$-free subset (\code{v2\_free\_support\_le}, \code{v2\_free\_length\_le}): taking $(x, y) \in \mathcal{F}$ minimizing $x + y$, either its column or its row contains no other point of $\mathcal{F}$, so deleting it reduces active column-plus-row support by at least~$1$. The lower bound shows $(t_1 - 1, t_2 - 1) \in \mathcal{F}$ (\code{top\_mem\_of\_V2Sat}), full column and row coverage, and bipartite connectivity (choosing a comparable cross-pair $p < q$ minimizing $q_1 + q_2$ then maximizing $p_2$ gives mixed $V_2$-free $(q_1, p_2)$). Coordinate reversal \code{revPt} yields the exact dual theorem for $\Lambda_2$.
+
+\section{Formal verification manifest}
+
+Table~\ref{tab:hg2d-manifest} lists exact file hashes, line counts, theorem counts, and commits for all four standalone Lean~4.37.1 repositories (\code{-DautoImplicit=false}, zero imports, zero \code{set\_option}, zero errors, zero warnings, zero \code{sorry}, zero \code{native\_decide}). Every listed headline theorem uses solely \code{[propext, Classical.choice, Quot.sound]} (with \code{isN2\_gives\_embedding} on \code{[propext]} and \code{ak2Fam\_nodup} on \code{[propext, Quot.sound]}).
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Lean 4.37.1 artifact verification summary across the four 2D hypergrid repositories.}\label{tab:hg2d-manifest}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+File & Commit (12c) & Lines & Bytes & Thms & SHA-256 (12c) \\
+\midrule
+\code{HypergridN2Exact.lean} & \code{a8dc3ac68bc4} & 2,159 & 116,801 & 52 & \code{eadd5f7ec1f3} \\
+\code{HypergridD2\_2DExact.lean} & \code{19bfab1a86b5} & 1,157 & 59,773 & 53 & \code{27ed7150db6f} \\
+\code{HypergridAk2DExact.lean} & \code{52c8d54bacde} & 1,268 & 64,180 & 40 & \code{fad059810423} \\
+\code{HypergridV2\_2DExact.lean} & \code{923d8bc5c85f} & 1,048 & 51,814 & 49 & \code{e1a9a4d0e94b} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations and open problems}
+
+All four formalizations address two-dimensional hypergrids ($n = 2$). Note explicitly that \code{HypergridN2Exact.lean} and \code{HypergridD2\_2DExact.lean} establish the exact minimum saturation number $\mathrm{sat}^*$ only (not the maximum saturation number $\mathrm{SAT}^*$ or full spectrum), whereas \code{HypergridAk2DExact.lean} and \code{HypergridV2\_2DExact.lean} prove the complete single-point spectrum $\mathrm{sat}^* = \mathrm{SAT}^*$. Higher-dimensional exact values remain open in these repositories, including $\mathrm{sat}^*([t]^n, N)$ for $n \ge 3$, the conjecture $\mathrm{sat}^*([t]^n, D_2) = (t - 1)n + 1$ for $n, t \ge 3$, antichain saturation on $[t]^n$ for $n \ge 3$, general $V_k$ ($k \ge 3$) on $[t_1] \times [t_2]$, and $\mathrm{SAT}^*$ on $[t]^n$ for $n \ge 3$. Complete checksums and reproduction commands appear in \code{MANIFEST.md}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

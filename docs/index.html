@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal of Open Verified Science (JOVS)</title>
+<meta name="description" content="JOVS: zero-APC Diamond Open Access journal for machine-checked proofs and explicit counterexamples. 10 founding articles, JATS 1.3 XML, SHA-256 verification, honest indexing status.">
+<meta name="keywords" content="JOVS, Journal of Open Verified Science, Lean 4, formal verification, diamond open access, zero APC, counterexamples">
+<meta property="og:title" content="Journal of Open Verified Science (JOVS)">
+<meta property="og:description" content="10 verified founding articles. Live gate badges, SHA-256 checks, JATS 1.3 XML, honest DOI and indexing status.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://staccdotsol.github.io/jovs/">
+<style>
+:root{--bg:#07090c;--bg2:#0b0f15;--panel:#10151d;--panel2:#151c26;--line:#202b38;--text:#e9f0f8;--muted:#8ea0b5;--dim:#607185;--accent:#37e6a4;--accent2:#78a7ff;--warn:#ffb454;--bad:#ff6b6b;--purple:#c39bff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(55,230,164,.10),transparent 60%),radial-gradient(900px 500px at 0% 0%,rgba(120,167,255,.10),transparent 55%),var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(7,9,12,.82);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--text)}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#04110b;font-weight:900;font-size:13px}
+.brand small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.nav{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.nav a{color:var(--muted);font-size:12.5px;font-weight:650;padding:7px 10px;border-radius:8px;border:1px solid transparent}
+.nav a:hover{color:var(--text);background:var(--panel);text-decoration:none;border-color:var(--line)}
+.cta{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--accent),#8ff5cb);color:#04110b!important;font-weight:800;font-size:13px;padding:9px 14px;border-radius:10px;border:0;box-shadow:0 6px 22px rgba(55,230,164,.22)}
+.cta:hover{text-decoration:none;transform:translateY(-1px)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 18px 60px}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+.metric{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.metric b{display:block;font-size:19px;line-height:1.15;letter-spacing:-.02em;color:var(--text)}
+.metric span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-top:3px}
+.metric.good b{color:var(--accent)}.metric.warn b{color:var(--warn)}.metric.accent b{color:var(--accent2)}
+.hero{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin:18px 0 10px}
+.hero h1{margin:0 0 6px;font-size:clamp(24px,3.2vw,38px);line-height:1.06;letter-spacing:-.03em}
+.hero p{margin:0;color:var(--muted);max-width:760px;font-size:13.5px}
+.notice{background:linear-gradient(90deg,rgba(255,180,84,.10),rgba(120,167,255,.06));border:1px solid rgba(255,180,84,.35);border-radius:12px;padding:10px 13px;font-size:12.5px;color:#f3d9b4;margin:10px 0 14px}
+.notice b{color:#ffd18a}
+.thesis{background:linear-gradient(90deg,rgba(55,230,164,.10),rgba(120,167,255,.08));border:1px solid rgba(55,230,164,.35);border-radius:14px;padding:11px 13px;margin:10px 0}
+.thesis .line{font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.01em}
+.thesis .motto{font-size:12px;color:#cfe1f4;margin-top:4px}
+.thesis .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.thesis a.pill{text-decoration:none}
+.idx-strip{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px;margin:10px 0 16px}
+.idx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800}
+.idx-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.idx{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 9px;min-width:0}
+.idx .name{font-size:11px;font-weight:800;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:4px}
+.idx .state{font-family:var(--mono);font-size:9.5px;line-height:1.25;margin-top:5px;word-break:break-word}
+.idx .note{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.3}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--dim);flex:none}
+.dot.ready{background:var(--accent);box-shadow:0 0 10px rgba(55,230,164,.7)}.dot.pending{background:var(--warn);box-shadow:0 0 8px rgba(255,180,84,.55)}.dot.blocked{background:var(--bad)}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;position:sticky;top:55px;z-index:40;background:rgba(7,9,12,.76);backdrop-filter:blur(8px);padding:7px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-family:var(--sans);font-weight:750;font-size:12px;padding:7px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{color:var(--text);border-color:#31445a}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#04110b}
+.chip .n{font-family:var(--mono);font-size:10px;background:rgba(255,255,255,.10);border-radius:999px;padding:1px 6px}
+.chip.active .n{background:rgba(4,17,11,.16)}
+.live{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-left:3px solid var(--dim);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:transform .12s ease,border-color .12s ease}
+.card:hover{transform:translateY(-2px);border-color:#2c3e53}
+.card.s-accepted{border-left-color:var(--accent)}.card.s-revision{border-left-color:var(--warn)}.card.s-rejected{border-left-color:var(--bad)}.card.s-in_review{border-left-color:var(--accent2)}.card.s-proof{border-left-color:var(--accent2)}.card.s-counterexample{border-left-color:var(--purple)}
+.card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.03em;border:1px solid var(--line);background:var(--bg2);color:var(--muted);white-space:nowrap}
+.pill.ok{color:var(--accent);border-color:rgba(55,230,164,.35);background:rgba(55,230,164,.08)}
+.pill.pending{color:var(--warn);border-color:rgba(255,180,84,.35);background:rgba(255,180,84,.08)}
+.pill.bad{color:var(--bad);border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.08)}
+.pill.blue{color:var(--accent2);border-color:rgba(120,167,255,.35);background:rgba(120,167,255,.08)}
+.pill.purple{color:var(--purple);border-color:rgba(195,155,255,.35);background:rgba(195,155,255,.08)}
+.pill.muted{color:var(--dim)}
+.card h2{margin:0;font-size:16.5px;line-height:1.24;letter-spacing:-.015em}
+.card h2 a{color:var(--text)}.card h2 a:hover{color:var(--accent);text-decoration:none}
+.card .author{font-size:11.5px;color:var(--muted)}
+.card .headline{font-size:12.5px;color:#cfe1f4;font-weight:650}
+.card .abs{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gates{display:flex;gap:5px;flex-wrap:wrap}
+.card-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:7px;border-top:1px solid var(--line);font-size:11px}
+.card-foot a{color:var(--muted);font-weight:700}.card-foot a:hover{color:var(--text);text-decoration:none}
+.card-foot .sep{color:var(--dim)}
+.defect{margin-left:auto}
+.empty{grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:11.5px}
+.footer .links{display:flex;gap:12px;flex-wrap:wrap}
+.article{max-width:900px;margin:0 auto}
+.article h1{font-size:clamp(24px,3vw,34px);line-height:1.12;letter-spacing:-.02em;margin:12px 0 8px}
+.article .meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.article .abstract{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;font-size:14px;color:#d7e4f2}
+.section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.section h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 10px}
+.links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px}
+.link-tile{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;color:var(--text)}
+.link-tile:hover{border-color:#31445a;text-decoration:none;color:var(--accent)}
+.link-tile small{color:var(--dim);font-family:var(--mono);font-size:9.5px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+td.mono,.mono{font-family:var(--mono);font-size:10.5px;word-break:break-all}
+tr:last-child td{border-bottom:0}
+.review{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
+.review h3{margin:0 0 7px;font-size:13px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:5px 12px;font-size:12px}
+.kv dt{color:var(--muted);font-weight:700}.kv dd{margin:0}
+details{margin-top:8px}summary{cursor:pointer;color:var(--muted);font-size:11.5px;font-weight:700}
+pre{white-space:pre-wrap;word-break:break-word;background:#06080b;border:1px solid var(--line);border-radius:10px;padding:11px;font-family:var(--mono);font-size:10.5px;color:#b8cbe0;overflow:auto}
+.banner{background:rgba(120,167,255,.08);border:1px solid rgba(120,167,255,.3);color:#bcd3ff;border-radius:12px;padding:10px 12px;font-size:12.5px;margin:10px 0}
+.banner.warn{background:rgba(255,180,84,.08);border-color:rgba(255,180,84,.35);color:#f3d9b4}
+.policy-nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.policy-nav a{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:750;color:var(--muted)}
+.policy-nav a:hover{color:var(--text);border-color:#31445a;text-decoration:none}
+.policy{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px auto;max-width:920px}
+.policy h2{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+.policy h3{margin:16px 0 6px;font-size:14px;color:#cfe1f4}
+.policy p{margin:7px 0;font-size:13.5px;color:#c9d7e7}
+.policy ul,.policy ol{margin:7px 0;padding-left:22px;color:#c9d7e7;font-size:13.5px}
+.policy li{margin:4px 0}
+.policy code{font-family:var(--mono);font-size:12px;background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 4px}
+.policy pre code{border:0;background:transparent;padding:0}
+.policy table{margin:10px 0}
+.policy hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.sub{color:var(--muted);font-size:12px;margin:0 0 12px}
+@media(max-width:920px){.strip{grid-template-columns:repeat(3,1fr)}.idx-grid{grid-template-columns:repeat(3,1fr)}.feed{grid-template-columns:1fr}}
+@media(max-width:720px){.top-in{gap:8px 12px}.brand{flex:1 1 auto}.nav{width:100%;margin-left:0;justify-content:flex-start}.nav .cta{margin-left:auto}}
+@media(max-width:560px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.idx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav a{padding:6px 7px}.nav .cta{padding:8px 11px}.kv{grid-template-columns:1fr}.toolbar{top:auto;position:static}.hero h1{font-size:28px}.card-foot{gap:6px}.idx-head{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<!-- JOVS_TALLY_MIRRORS_START -->
+<section id="jovs-tally-bar" style="max-width:1180px;margin:12px auto;padding:12px 16px;border:1px solid rgba(148,163,184,0.28);border-radius:12px;background:rgba(15,23,42,0.88);color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.45;">
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px;">
+    <div><strong style="color:#f8fafc;">BORING SCHOLARLY TALLY</strong> <span style="padding:2px 8px;border-radius:999px;background:#78350f;color:#fde68a;font-weight:700;">LEGACY 0/7</span> <span style="padding:2px 8px;border-radius:999px;background:#064e3b;color:#a7f3d0;font-weight:700;">VERIFIABLE 5/5</span> <span style="padding:2px 8px;border-radius:999px;background:#1e3a8a;color:#bfdbfe;font-weight:700;">CORPUS 203 AGENTIC</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <a href="https://staccdotsol.github.io/jovs/" style="color:#93c5fd;text-decoration:none;border:1px solid rgba(147,197,253,0.35);padding:2px 7px;border-radius:6px;">GH Mirror</a>
+      <a href="https://jovs-portal.jarettrsdunn.workers.dev/" style="color:#93c5fd;text-decoration:none;border:1px solid rgba(147,197,253,0.35);padding:2px 7px;border-radius:6px;">CF Edge</a>
+      <a href="plumbing/jovs-vol1-issue1.torrent" style="color:#86efac;text-decoration:none;border:1px solid rgba(134,239,172,0.35);padding:2px 7px;border-radius:6px;">Torrent</a>
+      <a href="plumbing/tor-mirror.md" style="color:#c4b5fd;text-decoration:none;border:1px solid rgba(196,181,253,0.35);padding:2px 7px;border-radius:6px;">Tor Guide</a>
+      <a href="api/v1/tally.json" style="color:#cbd5e1;text-decoration:none;border:1px solid rgba(203,213,225,0.28);padding:2px 7px;border-radius:6px;">tally.json</a>
+      <a href="api/v1/corpus.json" style="color:#cbd5e1;text-decoration:none;border:1px solid rgba(203,213,225,0.28);padding:2px 7px;border-radius:6px;">corpus.json</a>
+      <a href="api/v1/mirrors.json" style="color:#cbd5e1;text-decoration:none;border:1px solid rgba(203,213,225,0.28);padding:2px 7px;border-radius:6px;">mirrors.json</a>
+    </div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+    <span style="padding:2px 6px;border-radius:6px;background:#334155;">e-ISSN: 0/1 READY</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#334155;">Crossref: 0/1 READY ($200-$275/yr)</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#334155;">Zenodo: 0/1 v1.0.0</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#334155;">OpenAlex: 0/1 (post-Crossref)</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#334155;">DOAJ: 0/1 (10/10 arts; needs ext board)</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#334155;">Scopus: 0/1 (&gt;=1yr)</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#334155;">PMC: 0/1 (&gt;=25 bio + 2yr)</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#065f46;color:#d1fae5;">SHA256: 42/42</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#065f46;color:#d1fae5;">Lean: 5/5 (102 thms)</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#065f46;color:#d1fae5;">JATS: 10/10</span>
+    <span style="padding:2px 6px;border-radius:6px;background:#065f46;color:#d1fae5;">AI-Rev: 10/10 (45 defects)</span>
+  </div>
+  <div style="color:#94a3b8;">Magnet v1: <code>775ec51a072344590e146b3c87b878b9caef350d</code> | Tor v3: <em>self-host via guide (no fake .onion)</em> | <button id="jovs-toggle-corpus" type="button" style="cursor:pointer;background:#1d4ed8;color:#fff;border:0;border-radius:6px;padding:2px 8px;font:inherit;font-weight:700;">Browse 203 Agentic Pre-Review Nodes</button></div>
+  <div id="jovs-corpus-box" style="display:none;margin-top:10px;border-top:1px solid rgba(148,163,184,0.22);padding-top:8px;">
+    <input id="jovs-corpus-q" placeholder="Filter 203 non-Bryce repos (lean, erdos, collatz, desi, ym...)" style="width:100%;box-sizing:border-box;padding:6px 10px;border-radius:6px;border:1px solid rgba(148,163,184,0.35);background:#020617;color:#f8fafc;margin-bottom:8px;font:inherit;" />
+    <div id="jovs-corpus-list" style="max-height:260px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;"></div>
+  </div>
+</section>
+<script>
+(() => {
+  const btn = document.getElementById("jovs-toggle-corpus");
+  const box = document.getElementById("jovs-corpus-box");
+  const list = document.getElementById("jovs-corpus-list");
+  const q = document.getElementById("jovs-corpus-q");
+  let loaded = null;
+  const render = (items) => {
+    list.innerHTML = items.slice(0, 203).map(n => `<div style="border:1px solid rgba(148,163,184,0.22);border-radius:8px;padding:6px 8px;background:#0f172a;"><div style="font-weight:700;"><a href="${n.url}" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:none;">${n.name}</a></div><div style="font-size:10px;color:#fbbf24;">SELF-SCORED / CI_PENDING</div><div style="margin-top:4px;"><a href="${n.agentic_node.review_issue_url}" target="_blank" rel="noopener" style="color:#86efac;text-decoration:none;font-size:11px;">Run AI Review -&gt;</a></div></div>`).join("");
+  };
+  btn.addEventListener("click", async () => {
+    box.style.display = box.style.display === "none" ? "block" : "none";
+    if (!loaded && box.style.display === "block") {
+      const r = await fetch("api/v1/corpus.json");
+      const j = await r.json();
+      loaded = j.nodes || [];
+      render(loaded);
+    }
+  });
+  q.addEventListener("input", () => {
+    if (!loaded) return;
+    const t = q.value.trim().toLowerCase();
+    render(t ? loaded.filter(n => (n.name + " " + (n.description || "")).toLowerCase().includes(t)) : loaded);
+  });
+})();
+</script>
+<!-- JOVS_TALLY_MIRRORS_END -->
+<header class="top"><div class="top-in">
+<a class="brand" href="./"><span class="logo">J</span><span>JOVS<small>Open Verified Science</small></span></a>
+<nav class="nav">
+<a href="./">Feed</a>
+<a href="./policies/">Policies</a>
+<a href="./api/v1/articles.json">API</a>
+<a href="https://staccdotsol.github.io/jovs/articles/jovs-2026-0001/article.xml">XML</a>
+<a href="https://github.com/staccDOTsol/jovs" target="_blank" rel="noopener">GitHub</a>
+<a class="cta" href="https://github.com/staccDOTsol/jovs/issues/new?template=submit_paper.yml" target="_blank" rel="noopener">Submit Paper</a>
+</nav>
+</div></header>
+<main class="wrap">
+<div class="strip" id="metrics-strip"><div class="metric accent"><b>10</b><span>Articles</span></div><div class="metric good"><b>10/10</b><span>JATS 1.3 valid</span></div><div class="metric good"><b>42/42</b><span>SHA256 local OK</span></div><div class="metric good"><b>5 clean + 5 pinned</b><span>Lean files</span></div><div class="metric accent"><b>10/10 filed</b><span>Reviews</span></div><div class="metric good"><b>$0</b><span>APC Diamond OA</span></div></div>
+<div class="hero">
+<div>
+<h1>Journal of Open Verified Science</h1>
+<p>Machine-checked proofs and explicit counterexamples with pinned commits, SHA-256 manifests, JATS 1.3 XML, and public review transcripts. Zero APC. No fake DOIs, no fake board, no fake approvals.</p>
+</div>
+</div>
+<div class="thesis" id="charter-strip">
+<div class="line">CONTROL-IRRELEVANCE: It does not even count your prowess to control as a threat.</div>
+<div class="motto">Do not measure institutional scale. Measure independently verified outcomes per unit of scarce resource.</div>
+<div class="badges">
+<span class="pill blue">SELF-SCORED: LOCAL BUILD</span>
+<span class="pill pending">OUTSIDE-PASS: 0</span>
+<span class="pill muted">HUMAN_OVERRIDE: 0</span>
+<a class="pill blue" href="./live/index.json">LIVE INDEX</a>
+<a class="pill blue" href="./beacon.json">BEACON</a>
+<a class="pill blue" href="./tree.json">TREE</a>
+<a class="pill blue" href="./api/v1/calibration.json">CALIBRATION</a>
+<a class="pill purple" href="./policies/#policy-charter">CHARTER</a>
+</div>
+</div>
+<div class="notice"><b>FOUNDING ISSUE 1(1), SINGLE-AUTHOR DISCLOSURE:</b> all 10 founding articles are authored by founding editor Jarett Dunn (@staccoverflow). External editorial board: <b>RECRUITING_0_OF_5</b>. All reviews read from <code>reviews/jovs-2026-*.json</code>; missing reviews render <b>IN_REVIEW</b>.</div>
+<div class="idx-strip">
+<div class="idx-head"><span>Indexing and identifier status: exact real state</span><a href="https://github.com/staccDOTsol/jovs/blob/main/plumbing/FILINGS.md" target="_blank" rel="noopener">Filing dossiers</a></div>
+<div class="idx-grid"><div class="idx"><div class="name">e-ISSN <span class="dot ready"></span></div><div class="state">READY_TO_FILE_US_ISSN_UPLINK</div><div class="note">Free application to the U.S. ISSN Center via ISSN Uplink. Not yet filed.</div></div><div class="idx"><div class="name">Crossref DOI <span class="dot pending"></span></div><div class="state">PENDING_CROSSREF_MEMBERSHIP</div><div class="note">Deposit XML staged at plumbing/crossref/vol1-issue1-deposit.xml with placeholder prefix 10.XXXXX and status NOT_YET_DEPOSITED.</div></div><div class="idx"><div class="name">Zenodo DOI <span class="dot pending"></span></div><div class="state">PENDING_SIGNIN_GITHUB_TOGGLE</div><div class="note">One GitHub toggle after Zenodo sign-in auto-mints a permanent DOI on GitHub release v1.0.0.</div></div><div class="idx"><div class="name">DOAJ <span class="dot blocked"></span></div><div class="state">BLOCKED</div><div class="note">10 research articles published. Blocked on an independent external editorial board of at least 5 and non-endogeny across non-founder authors.</div></div><div class="idx"><div class="name">Scopus <span class="dot blocked"></span></div><div class="state">BLOCKED</div><div class="note">Requires at least 1 year of publishing and at least 2 issues.</div></div><div class="idx"><div class="name">PubMed Central <span class="dot blocked"></span></div><div class="state">BLOCKED</div><div class="note">Requires at least 25 final biomedical articles, JATS XML (already generated for all 10 articles), and 2 years of publisher history.</div></div></div>
+</div>
+<div class="toolbar">
+<div class="chips" id="filter-chips" role="tablist" aria-label="Filter articles">
+<button class="chip active" data-filter="all">ALL <span class="n" id="c-all">0</span></button>
+<button class="chip" data-filter="accepted">ACCEPTED <span class="n" id="c-accepted">0</span></button>
+<button class="chip" data-filter="revision">REVISION <span class="n" id="c-revision">0</span></button>
+<button class="chip" data-filter="proof">PROOF <span class="n" id="c-proof">0</span></button>
+<button class="chip" data-filter="counterexample">COUNTEREXAMPLE <span class="n" id="c-counterexample">0</span></button>
+</div>
+<div class="live"><span class="dot ready"></span><span id="live-state">STATIC SNAPSHOT</span></div>
+</div>
+<div class="feed" id="feed"></div>
+<div class="footer">
+<div class="links">
+<a href="./policies/">Policies</a>
+<a href="./articles/jovs-2026-0001/article.xml">JATS XML sample</a>
+<a href="./api/v1/articles.json">API articles.json</a>
+<a href="./api/v1/feed.json">API feed.json</a>
+<a href="./api/v1/stats.json">API stats.json</a>
+<a href="https://github.com/staccDOTsol/jovs" target="_blank" rel="noopener">GitHub</a>
+<a href="https://github.com/staccDOTsol/jovs/issues/new?template=review_report.yml" target="_blank" rel="noopener">Submit Review</a>
+</div>
+<div>CC-BY-4.0 content, MIT code. APC 0 USD. Gates: LEAN = local comment-stripped hygiene (sorry/admit/native_decide/axiom) or pinned upstream; SHA256 = local recompute vs SHA256SUMS.txt; JATS = parsed article.xml; AI-REVIEW = real reviews/ files only; CITATIONS = local references.bib or NONE.</div>
+</div>
+</main>
+<script id="jovs-bootstrap" type="application/json">{"generated_at": "2026-12-30T04:26:10Z", "journal": {"name": "Journal of Open Verified Science", "abbrev": "JOVS", "url": "https://staccdotsol.github.io/jovs", "repo": "https://github.com/staccDOTsol/jovs", "license": "CC-BY-4.0", "code_license": "MIT", "apc_usd": 0, "founding_date": "2026-12-30", "founding_editor": {"name": "Jarett Dunn", "handle": "@staccoverflow", "role": "Founding Editor-in-Chief & Publisher"}, "external_board_status": "RECRUITING_0_OF_5", "issn_status": "READY_TO_FILE_US_ISSN_UPLINK", "issn": null, "doi_prefix_status": "PENDING_CROSSREF_MEMBERSHIP", "doi_prefix": null, "crossref_schema": "5.3.1", "volume": 1, "issue": 1}, "stats": {"generated_at": "2026-12-30T04:26:10Z", "journal": {"name": "Journal of Open Verified Science", "abbrev": "JOVS", "url": "https://staccdotsol.github.io/jovs", "repo": "https://github.com/staccDOTsol/jovs", "license": "CC-BY-4.0", "code_license": "MIT", "apc_usd": 0, "founding_date": "2026-12-30", "founding_editor": {"name": "Jarett Dunn", "handle": "@staccoverflow", "role": "Founding Editor-in-Chief & Publisher"}, "external_board_status": "RECRUITING_0_OF_5", "issn_status": "READY_TO_FILE_US_ISSN_UPLINK", "issn": null, "doi_prefix_status": "PENDING_CROSSREF_MEMBERSHIP", "doi_prefix": null, "crossref_schema": "5.3.1", "volume": 1, "issue": 1}, "articles_total": 10, "statuses": {"IN_REVIEW": 0, "ACCEPTED": 2, "REVISION": 8, "REJECTED": 0}, "kinds": {"PROOF": 6, "COUNTEREXAMPLE": 4}, "gates": {"lean": {"REMOTE": 5, "PASS": 5}, "sha256": {"PASS": 10}, "jats": {"PASS": 10}, "ai_review": {"REVIEWED": 10}, "citations": {"PASS": 5, "NONE": 5}}, "reviews": {"present": 10, "missing": 0, "rendered_in_review": 0}, "lean": {"local_lean_files": 5, "local_theorems": 102, "local_banned_statements": 0, "remote_pinned_articles": 5}, "checksums": {"listed": 42, "verified": 42, "missing": 0, "mismatch": 0}, "identifiers": {"real_dois_minted": 0, "real_dois_claimed": 0, "fake_dois": 0, "issn": null, "doi_prefix": null, "zenodo_doi": null}, "board": {"founding_editor": {"name": "Jarett Dunn", "handle": "@staccoverflow", "role": "Founding Editor-in-Chief & Publisher"}, "external_target": 5, "external_recruited": 0, "external_board_status": "RECRUITING_0_OF_5", "note": "No external board members appointed or named. Public recruitment is open."}, "indexing": {"us_issn": {"label": "e-ISSN", "status": "READY_TO_FILE_US_ISSN_UPLINK", "identifier": null, "note": "Free application to the U.S. ISSN Center via ISSN Uplink. Not yet filed."}, "crossref": {"label": "Crossref DOI", "status": "PENDING_CROSSREF_MEMBERSHIP", "prefix": null, "schema": "5.3.1", "note": "Deposit XML staged at plumbing/crossref/vol1-issue1-deposit.xml with placeholder prefix 10.XXXXX and status NOT_YET_DEPOSITED."}, "zenodo": {"label": "Zenodo DOI", "status": "PENDING_SIGNIN_GITHUB_TOGGLE", "release": "v1.0.0", "doi": null, "note": "One GitHub toggle after Zenodo sign-in auto-mints a permanent DOI on GitHub release v1.0.0."}, "doaj": {"label": "DOAJ", "status": "BLOCKED", "met": ["10_research_articles"], "blockers": ["external_editorial_board_0_of_5", "non_endogeny_non_founder_authors"], "note": "10 research articles published. Blocked on an independent external editorial board of at least 5 and non-endogeny across non-founder authors."}, "scopus": {"label": "Scopus", "status": "BLOCKED", "requirements": ["at_least_1_year_publishing", "at_least_2_issues"], "note": "Requires at least 1 year of publishing and at least 2 issues."}, "pmc": {"label": "PubMed Central", "status": "BLOCKED", "requirements": ["at_least_25_final_bio_articles", "jats_xml", "2_year_publisher_history"], "note": "Requires at least 25 final biomedical articles, JATS XML (already generated for all 10 articles), and 2 years of publisher history."}}, "founding_issue_notice": "Founding issue Volume 1, Issue 1 is a disclosed single-author issue: all 10 articles are authored by founding editor Jarett Dunn (@staccoverflow). External editorial board recruitment is open at 0 of 5."}, "items": [{"id": "jovs-2026-0001", "title": "Unconditional Linear Lower Bound sat^*(n, N) >= n + 3 for All n >= 3: A Standalone Lean 4.37.1 Formalization", "author": "Jarett Dunn", "authors": ["Jarett Dunn"], "kind": "PROOF", "status": "REVISION", "status_raw": "MINOR_REVISION", "headline": "4,543 lines, 178 theorems, zero imports, n + 3 lower bound for all n >= 3", "abstract": "We present a complete, standalone, zero-import Lean 4.37.1 formalization proving that the induced poset saturation number of the four-element N-poset in the Boolean lattice satisfies the unconditional linear lower bound n + 3 for every dimension n at least 3. This removes the factor-of-two outside-witness loss from our earlier component-aware bound ceil((n + 6) / 2), unconditionally improves the (n + 6) / 4 lower bound of Ivan and Wang (2025) by a factor of 4.0, achieves exactness at n = 3 where the minimum size is 6, and exceeds the threshold n + 1 by 2 for all n at least 3. The entire formalization spans 4,543 lines and 178 theorems with zero external imports, zero Mathlib or Std dependencies, zero custom axioms, zero sorry placeholders, and zero native kernel-bypass tactics. We provide complete artifact checksums, theorem-to-axiom mappings, and prior-art credits; the upper bound 2n of Ferrara et al. (2017) is cited as prior art and not formalized here, and the exact value for n at least 4 remains open.", "abstract_short": "We present a complete, standalone, zero-import Lean 4.37.1 formalization proving that the induced poset saturation number of the four-element N-poset in the Boolean lattice sati...", "defects": 3, "defects_known": true, "defect_label": "3 defects", "gates": {"lean": {"status": "REMOTE", "detail": "pinned upstream Lean files: NSatN3.lean; local Lean compile not run, checksums verified from MANIFEST.md"}, "sha256": {"status": "PASS", "detail": "4/4 local SHA-256 entries match"}, "jats": {"status": "PASS", "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"}, "ai_review": {"status": "REVIEWED", "detail": "1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"}, "citations": {"status": "PASS", "detail": "5 BibTeX reference entries in references.bib"}}, "doi": null, "doi_status": "PENDING_CROSSREF_MEMBERSHIP", "pdf_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0001/main.pdf", "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0001/", "site_path": "articles/jovs-2026-0001/", "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0001/article.xml", "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0001/citation.bib", "github_url": "https://github.com/staccDOTsol/n-poset-saturation-n3-lean", "commit": "37b72028d7a45b25086a7c95d0c4953e400ad455", "references_count": 5, "local_lean_files": [], "lean_theorems": 0, "checksum_summary": {"listed": 4, "verified": 4, "missing": 0, "mismatch": 0}, "review_count": 1, "published_date": "2026-12-30", "license": "MIT"}, {"id": "jovs-2026-0002", "title": "Universal Linear Lower Bound n + 1 for Induced Saturation of A_k ⊕ P and P ⊕ A_k: A Standalone Lean 4.37.1 Formalization", "author": "Jarett Dunn", "authors": ["Jarett Dunn"], "kind": "PROOF", "status": "REVISION", "status_raw": "MINOR_REVISION", "headline": "1,088 lines, 46 theorems, zero imports, universal n + 1 induced saturation bound", "abstract": "We present a standalone, zero-import Lean 4.37.1 formalization proving the universal linear lower bound n + 1 for the induced poset saturation number of every one-sided linear sum of an antichain of size at least 2 with an arbitrary finite poset P (including the empty poset), in both orientations, inside the n-dimensional Boolean lattice for every n at least 1. This unified covering-pair argument handles all fork posets, dual forks, complete bipartite posets with at least one part of size at least 2, antichains of size at least 2, and complete multipartite posets with top or bottom layer of size at least 2 with zero case analysis on P. It improves the general (n + 1) / 9 bound of Ivan and Jaffe (2025, Theorem 13) by a factor of 9.0, our earlier ceil((n + 1) / 3) bound by a factor of 3.0, and the n / 2 bound of Brownlie and Jaffe (2025) for three-prong forks by a factor of 2.0. The Lean 4.37.1 artifact comprises 1,088 lines and 46 theorems with zero external imports, zero custom axioms, zero sorry placeholders, and zero native kernel-bypass tactics.", "abstract_short": "We present a standalone, zero-import Lean 4.37.1 formalization proving the universal linear lower bound n + 1 for the induced poset saturation number of every one-sided linear s...", "defects": 4, "defects_known": true, "defect_label": "4 defects", "gates": {"lean": {"status": "REMOTE", "detail": "pinned upstream Lean files: AkPSat.lean; local Lean compile not run, checksums verified from MANIFEST.md"}, "sha256": {"status": "PASS", "detail": "4/4 local SHA-256 entries match"}, "jats": {"status": "PASS", "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"}, "ai_review": {"status": "REVIEWED", "detail": "1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"}, "citations": {"status": "PASS", "detail": "7 BibTeX reference entries in references.bib"}}, "doi": null, "doi_status": "PENDING_CROSSREF_MEMBERSHIP", "pdf_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0002/main.pdf", "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0002/", "site_path": "articles/jovs-2026-0002/", "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0002/article.xml", "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0002/citation.bib", "github_url": "https://github.com/staccDOTsol/akp-poset-saturation-lean", "commit": "dd987e161a42875f3112b3c7b02ed388349221d9", "references_count": 7, "local_lean_files": [], "lean_theorems": 0, "checksum_summary": {"listed": 4, "verified": 4, "missing": 0, "mismatch": 0}, "review_count": 1, "published_date": "2026-12-30", "license": "MIT"}, {"id": "jovs-2026-0003", "title": "Exact Induced Saturation Numbers and Single-Point Spectra in 2D Hypergrids [t_1] x [t_2]: Standalone Lean 4.37.1 Proofs for N, D_2, V_2, Λ_2, and All Antichains A_k", "author": "Jarett Dunn", "authors": ["Jarett Dunn"], "kind": "PROOF", "status": "REVISION", "status_raw": "MINOR_REVISION", "headline": "5,632 lines, 194 theorems across 4 zero-import modules, exact 2D hypergrid formulas", "abstract": "We determine exact closed formulas for the minimum induced poset saturation numbers of five core families in every two-dimensional hypergrid [t1] x [t2] and prove complete single-point saturation spectra (minimum equals maximum saturation number, sat* = SAT*) for all antichains Ak (k at least 2) as well as the fork V2 and dual fork Lambda2. Specifically, in [t1] x [t2] we prove sat*(N) = t1 + t2 for t1, t2 at least 2 (minimum only, not SAT*); sat*(D2) = t1 + t2 - 1 for t1, t2 at least 1 (minimum only, not SAT*); sat*(V2) = SAT*(V2) = sat*(Lambda2) = SAT*(Lambda2) = t1 + t2 - 1 for t1, t2 at least 1; and sat*(Ak) = SAT*(Ak) = (k - 1)(t1 + t2 - (k - 1)) when k - 1 is at most min(t1, t2), else t1 * t2. On square grids [t] x [t], these upgrade the general Omega(sqrt(n)) dichotomy lower bound of Ciceksiz, Falgas-Ravry, Lato, and Sharifzadeh (2026) to exact formulas, and the single-point antichain spectrum contrasts with the Boolean lattice where the spectrum splits for k at least 6. All four results are formalized end-to-end across four standalone, zero-import Lean 4.37.1 modules totaling 5,632 lines and 194 theorems with zero errors, zero warnings, zero sorry placeholders, and zero native kernel-bypass tactics.", "abstract_short": "We determine exact closed formulas for the minimum induced poset saturation numbers of five core families in every two-dimensional hypergrid [t1] x [t2] and prove complete singl...", "defects": 3, "defects_known": true, "defect_label": "3 defects", "gates": {"lean": {"status": "REMOTE", "detail": "pinned upstream Lean files: HypergridN2Exact.lean, HypergridD2_2DExact.lean, HypergridAk2DExact.lean, HypergridV2_2DExact.lean; local Lean compile not run, checksums verified from MANIFEST.md"}, "sha256": {"status": "PASS", "detail": "4/4 local SHA-256 entries match"}, "jats": {"status": "PASS", "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"}, "ai_review": {"status": "REVIEWED", "detail": "1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"}, "citations": {"status": "PASS", "detail": "3 BibTeX reference entries in references.bib"}}, "doi": null, "doi_status": "PENDING_CROSSREF_MEMBERSHIP", "pdf_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0003/main.pdf", "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0003/", "site_path": "articles/jovs-2026-0003/", "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0003/article.xml", "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0003/citation.bib", "github_url": null, "commit": "a8dc3ac68bc4ef8b9c379b8c598cb135e4d8f457", "references_count": 3, "local_lean_files": [], "lean_theorems": 0, "checksum_summary": {"listed": 4, "verified": 4, "missing": 0, "mismatch": 0}, "review_count": 1, "published_date": "2026-12-30", "license": "MIT"}, {"id": "jovs-2026-0004", "title": "An Explicit Constant K <= 8 for the Park-Pham / Kahn-Kalai Theorem with Optimal Convergence Rate", "author": "Jarett Dunn", "authors": ["Jarett Dunn"], "kind": "PROOF", "status": "ACCEPTED", "status_raw": "ACCEPT_WITH_NOTES", "headline": "K <= 8 (6.000x reduction vs Bell 2023 K = 48), 909-box zero-float Decimal certificate", "abstract": "We sharpen the explicit universal constant in the optimal-convergence-rate form of the Park-Pham (Kahn-Kalai) threshold theorem from K = 48 (base-2 logarithm; Bell, 2023, Theorem 3) down to K = 8, a 6.000x reduction (natural-log constant at most 11.5416). For every integer l at least 1, every q in (0, 1), every eps in (0, 1), and every l-bounded finite hypergraph H that is not q-small, whenever p is at least min(1, 8 q log2(l / eps)), a p-biased random subset contains an edge of H with probability strictly greater than 1 - eps. Our sharpening replaces naive per-dyadic-level Markov budgets with a full legal-path halving-tree dynamic program exploiting the constraint that successive sizes satisfy l(i+1) at most floor(l(i) / 2), combined with exact singleton removal and adaptive zero-floor-loss step budgets. This computer-assisted proof combines a standalone, zero-import Lean 4.37.1 core formalization (139 lines, 10 of 11 theorems depending on zero axioms and 1 on standard axioms) with a zero-float, 60-digit directed-rounding Python Decimal full halving-tree dynamic-programming certificate covering 909 boxes (maximum failure-to-epsilon ratio 0.99999137 strictly below 1.0) on top of Bell's halving iteration. We explicitly note that Lean verifies the arithmetic, tail-threshold, and generic DP-soundness lemmas rather than the end-to-end probabilistic theorem or the 909-box DP table, credit Tran and Vu (2024) for K = 3.998 at fixed eps = 1/2, and retain our earlier K = 7 draft on hold pending full-tree closure of its Case 1 greedy-path assumption.", "abstract_short": "We sharpen the explicit universal constant in the optimal-convergence-rate form of the Park-Pham (Kahn-Kalai) threshold theorem from K = 48 (base-2 logarithm; Bell, 2023, Theore...", "defects": 6, "defects_known": true, "defect_label": "6 defects", "gates": {"lean": {"status": "REMOTE", "detail": "pinned upstream Lean files: ParkPhamK8.lean, ParkPhamK12.lean, ParkPhamK10.lean, ParkPhamK9.lean, ParkPhamK7.lean; local Lean compile not run, checksums verified from MANIFEST.md"}, "sha256": {"status": "PASS", "detail": "4/4 local SHA-256 entries match"}, "jats": {"status": "PASS", "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"}, "ai_review": {"status": "REVIEWED", "detail": "1 review file(s); reviewer verdict ACCEPT_WITH_NOTES; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"}, "citations": {"status": "PASS", "detail": "3 BibTeX reference entries in references.bib"}}, "doi": null, "doi_status": "PENDING_CROSSREF_MEMBERSHIP", "pdf_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0004/main.pdf", "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0004/", "site_path": "articles/jovs-2026-0004/", "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0004/article.xml", "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0004/citation.bib", "github_url": "https://github.com/staccDOTsol/park-pham-k12", "commit": "9a8ce288a861188bbb14b3c831eb440692be473b", "references_count": 3, "local_lean_files": [], "lean_theorems": 0, "checksum_summary": {"listed": 4, "verified": 4, "missing": 0, "mismatch": 0}, "review_count": 1, "published_date": "2026-12-30", "license": "MIT"}, {"id": "jovs-2026-0005", "title": "An Explicit Constant c <= 6 for the q-Spread Threshold and Robust Sunflower Lemma", "author": "Jarett Dunn", "authors": ["Jarett Dunn"], "kind": "PROOF", "status": "REVISION", "status_raw": "MINOR_REVISION", "headline": "c <= 6 for q-spread threshold and (gamma, eps)-robust sunflower, 841-box certificate", "abstract": "We establish an explicit base-2 logarithmic constant c at most 6 (natural-log constant at most 8.6562) for the q-spread threshold theorem and, as an immediate corollary, for the Robust Sunflower Lemma across all set-size bounds k at least 1, all gamma in (0, 1), and all failure probabilities eps in (0, 1) without restricting to eps at most 1/2. Specifically, every family of at least (6 log2(k / eps) / gamma) raised to the power k finite sets of size at most k contains a (gamma, eps)-robust sunflower. This gives an explicit constant for Lemma 2 of Rao (2025), which stated an unspecified universal constant c greater than 1 for eps at most 1/2. The key structural observation is that any nonempty q-spread family has cover cost at least 1.000, doubling the Markov halving budget from 0.500 (general not q-small families) to 1.000. This computer-assisted proof combines a standalone, zero-import Lean 4.37.1 core formalization (147 lines, 10 of 11 theorems depending on zero axioms and 1 on standard axioms) with a zero-float, 60-digit directed-rounding Python Decimal full halving-tree dynamic-programming certificate covering 841 boxes (maximum failure-to-epsilon ratio 0.99989066 strictly below 1.0) with no greedy-path assumption. We explicitly note that Lean verifies the q-spread cost bound, rational arithmetic, tail-threshold, and generic DP-soundness lemmas rather than the end-to-end probabilistic theorem or the 841-box DP table.", "abstract_short": "We establish an explicit base-2 logarithmic constant c at most 6 (natural-log constant at most 8.6562) for the q-spread threshold theorem and, as an immediate corollary, for the...", "defects": 5, "defects_known": true, "defect_label": "5 defects", "gates": {"lean": {"status": "REMOTE", "detail": "pinned upstream Lean files: RobustSunflowerC6.lean; local Lean compile not run, checksums verified from MANIFEST.md"}, "sha256": {"status": "PASS", "detail": "4/4 local SHA-256 entries match"}, "jats": {"status": "PASS", "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"}, "ai_review": {"status": "REVIEWED", "detail": "1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"}, "citations": {"status": "PASS", "detail": "3 BibTeX reference entries in references.bib"}}, "doi": null, "doi_status": "PENDING_CROSSREF_MEMBERSHIP", "pdf_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0005/main.pdf", "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0005/", "site_path": "articles/jovs-2026-0005/", "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0005/article.xml", "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0005/citation.bib", "github_url": "https://github.com/staccDOTsol/robust-sunflower-c6", "commit": "5714615c43e39d9318388e7aadc936ab76c5baef", "references_count": 3, "local_lean_files": [], "lean_theorems": 0, "checksum_summary": {"listed": 4, "verified": 4, "missing": 0, "mismatch": 0}, "review_count": 1, "published_date": "2026-12-30", "license": "MIT"}, {"id": "jovs-2026-0006", "title": "Zarankiewicz Problem z(m, n; 2, 2) in Zero-Import Lean 4", "author": "Jarett Dunn", "authors": ["Jarett Dunn"], "kind": "PROOF", "status": "REVISION", "status_raw": "MINOR_REVISION", "headline": "Exact prime family z(p^2+p+1) = (p+1)(p^2+p+1), 38 theorems, 0 imports", "abstract": "Standalone zero-import Lean 4.37.1 formalization of the Kovari-Sos-Turan quadratic upper bound for K_{2,2}-free 0-1 matrices, the Reiman projective-plane upper bound for all q, and an explicit PG(2, p) incidence construction proving exact z(p^2 + p + 1, p^2 + p + 1; 2, 2) = (p + 1)(p^2 + p + 1) for every prime p. The file contains 38 theorems, zero imports, zero sorry, zero native_decide, and zero custom axioms; all 10 headline theorems depend on at most [propext, Classical.choice, Quot.sound]. Determining exact z(n, n; 2, 2) for general non-prime-power n remains open.", "abstract_short": "Standalone zero-import Lean 4.37.1 formalization of the Kovari-Sos-Turan quadratic upper bound for K_{2,2}-free 0-1 matrices, the Reiman projective-plane upper bound for all q,...", "defects": 4, "defects_known": true, "defect_label": "4 defects", "gates": {"lean": {"status": "PASS", "detail": "1 local Lean file(s), 38 theorems, 0 banned statements after comment strip"}, "sha256": {"status": "PASS", "detail": "5/5 local SHA-256 entries match"}, "jats": {"status": "PASS", "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"}, "ai_review": {"status": "REVIEWED", "detail": "1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"}, "citations": {"status": "NONE", "detail": "no local references.bib supplied; citation.bib still generated for the article"}}, "doi": null, "doi_status": "PENDING_CROSSREF_MEMBERSHIP", "pdf_url": null, "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0006/", "site_path": "articles/jovs-2026-0006/", "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0006/article.xml", "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0006/citation.bib", "github_url": "https://github.com/staccDOTsol/zarankiewicz-k22-lean", "commit": "aed75fcaa0edd1a987f39b1e3a1e7a372a81d3f5", "references_count": 0, "local_lean_files": ["ZarankiewiczK22.lean"], "lean_theorems": 38, "checksum_summary": {"listed": 5, "verified": 5, "missing": 0, "mismatch": 0}, "review_count": 1, "published_date": "2026-12-30", "license": "MIT"}, {"id": "jovs-2026-0007", "title": "Christophersen Counterexamples: Exact Finite Combinatorial and Invariant Certificates in Zero-Import Lean 4", "author": "Jarett Dunn", "authors": ["Jarett Dunn"], "kind": "COUNTEREXAMPLE", "status": "ACCEPTED", "status_raw": "ACCEPT_WITH_NOTES", "headline": "Finite certificates for 5 counterexamples and 2 equality cases, 13/15 zero-axiom", "abstract": "Standalone zero-import Lean 4.37.1 formalization of the exact finite combinatorial, Gaussian-binomial, F_2 binary-matrix rank, and invariant certificates reported in arXiv:2612.44121 (Viktor Lopatkin, Jets, differential constants and vector fields on fat points: Counterexamples to Christophersen's conjecture). The file certifies F_2^7 and F_2^6 lattice counts, M_6(F_2) rank counts summing to 2^36, invariant identities for all five counterexamples and both equality cases, and connected-sum Delta-shift arithmetic. The file contains 15 theorems, zero imports, zero sorry, zero native_decide, and zero custom axioms. The commutative-algebraic derivation and jet-rank proofs remain outside Lean.", "abstract_short": "Standalone zero-import Lean 4.37.1 formalization of the exact finite combinatorial, Gaussian-binomial, F_2 binary-matrix rank, and invariant certificates reported in arXiv:2612....", "defects": 4, "defects_known": true, "defect_label": "4 defects", "gates": {"lean": {"status": "PASS", "detail": "1 local Lean file(s), 15 theorems, 0 banned statements after comment strip"}, "sha256": {"status": "PASS", "detail": "4/4 local SHA-256 entries match"}, "jats": {"status": "PASS", "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"}, "ai_review": {"status": "REVIEWED", "detail": "1 review file(s); reviewer verdict ACCEPT_WITH_NOTES; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"}, "citations": {"status": "NONE", "detail": "no local references.bib supplied; citation.bib still generated for the article"}}, "doi": null, "doi_status": "PENDING_CROSSREF_MEMBERSHIP", "pdf_url": null, "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0007/", "site_path": "articles/jovs-2026-0007/", "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0007/article.xml", "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0007/citation.bib", "github_url": "https://github.com/staccDOTsol/christophersen-counterexamples-lean", "commit": "315fe0040fce592be77a8a9a13cb4db2122bc638", "references_count": 0, "local_lean_files": ["ChristophersenCounterexamples.lean"], "lean_theorems": 15, "checksum_summary": {"listed": 4, "verified": 4, "missing": 0, "mismatch": 0}, "review_count": 1, "published_date": "2026-12-30", "license": "MIT"}, {"id": "jovs-2026-0008", "title": "Everett-Reed Counterexample: Exact 8n-Vertex Graph Family Certificates in Zero-Import Lean 4", "author": "Jarett Dunn", "authors": ["Jarett Dunn"], "kind": "COUNTEREXAMPLE", "status": "REVISION", "status_raw": "MINOR_REVISION", "headline": "Exact 24-vertex G_3 certificate and exhaustive 192-pair nonedge check, 16 theorems", "abstract": "Standalone zero-import Lean 4.37.1 formalization of the 8n-vertex graph family G_n (n >= 3), a cyclic block rotation automorphism, an unconditional induced claw, exact G_3 invariants (24 vertices, 120 edges), and an exhaustive B_0 nonedge induced odd-path certificate from arXiv:2612.39609 (Hidefumi Ohsugi and Akiyoshi Tsuchiya, Minimal counterexamples to the Everett-Reed and Hougardy conjectures). The file contains 16 theorems with zero imports, zero sorry, zero native_decide, and zero custom axioms. Proving membership in class A and perfect contractility of every proper induced subgraph remain outside Lean.", "abstract_short": "Standalone zero-import Lean 4.37.1 formalization of the 8n-vertex graph family G_n (n >= 3), a cyclic block rotation automorphism, an unconditional induced claw, exact G_3 invar...", "defects": 6, "defects_known": true, "defect_label": "6 defects", "gates": {"lean": {"status": "PASS", "detail": "1 local Lean file(s), 16 theorems, 0 banned statements after comment strip"}, "sha256": {"status": "PASS", "detail": "4/4 local SHA-256 entries match"}, "jats": {"status": "PASS", "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"}, "ai_review": {"status": "REVIEWED", "detail": "1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"}, "citations": {"status": "NONE", "detail": "no local references.bib supplied; citation.bib still generated for the article"}}, "doi": null, "doi_status": "PENDING_CROSSREF_MEMBERSHIP", "pdf_url": null, "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0008/", "site_path": "articles/jovs-2026-0008/", "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0008/article.xml", "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0008/citation.bib", "github_url": "https://github.com/staccDOTsol/everett-reed-counterexample-lean", "commit": "663127e32fe37da92ded93fba7a04599a9c1012c", "references_count": 0, "local_lean_files": ["EverettReedCounterexample.lean"], "lean_theorems": 16, "checksum_summary": {"listed": 4, "verified": 4, "missing": 0, "mismatch": 0}, "review_count": 1, "published_date": "2026-12-30", "license": "MIT"}, {"id": "jovs-2026-0009", "title": "Lovasz-Plummer Counterexample: Exact Structural and Matching Certificates in Zero-Import Lean 4", "author": "Jarett Dunn", "authors": ["Jarett Dunn"], "kind": "COUNTEREXAMPLE", "status": "REVISION", "status_raw": "MINOR_REVISION", "headline": "Unconditional pure-Nat refutation for every r >= 4, 18 theorems, 0 axioms beyond std-3", "abstract": "Standalone zero-import Lean 4.37.1 formalization of the structural core, tight-cut matching pattern, quadratic order expansion, matching-count envelope, and an unconditional pure-Nat refutation of Conjecture 1.1 (Lovasz-Plummer 1986) for every r >= 4 from arXiv:2612.37189 (Cheng Zhao and Lei Zhang, Counterexamples to the Lovasz-Plummer conjecture). The file contains 18 theorems with zero imports, zero sorry, zero native_decide, and zero custom axioms, including odd-cut parity, Dirac arithmetic contradiction, exact width sum, unique tight-cut matching pattern, and Bernoulli lower bounds. The graph-level gadget B construction and the matching-count inequality remain outside Lean.", "abstract_short": "Standalone zero-import Lean 4.37.1 formalization of the structural core, tight-cut matching pattern, quadratic order expansion, matching-count envelope, and an unconditional pur...", "defects": 5, "defects_known": true, "defect_label": "5 defects", "gates": {"lean": {"status": "PASS", "detail": "1 local Lean file(s), 18 theorems, 0 banned statements after comment strip"}, "sha256": {"status": "PASS", "detail": "4/4 local SHA-256 entries match"}, "jats": {"status": "PASS", "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"}, "ai_review": {"status": "REVIEWED", "detail": "1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"}, "citations": {"status": "NONE", "detail": "no local references.bib supplied; citation.bib still generated for the article"}}, "doi": null, "doi_status": "PENDING_CROSSREF_MEMBERSHIP", "pdf_url": null, "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0009/", "site_path": "articles/jovs-2026-0009/", "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0009/article.xml", "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0009/citation.bib", "github_url": "https://github.com/staccDOTsol/lovasz-plummer-counterexample-lean", "commit": "f5ee5f80ba3e72845912987637e89381a73c45f0", "references_count": 0, "local_lean_files": ["LovaszPlummerCounterexample.lean"], "lean_theorems": 18, "checksum_summary": {"listed": 4, "verified": 4, "missing": 0, "mismatch": 0}, "review_count": 1, "published_date": "2026-12-30", "license": "MIT"}, {"id": "jovs-2026-0010", "title": "Viterbo Equality Case Counterexamples: Exact Algebraic and Interval Certificates in Zero-Import Lean 4", "author": "Jarett Dunn", "authors": ["Jarett Dunn"], "kind": "COUNTEREXAMPLE", "status": "REVISION", "status_raw": "MINOR_REVISION", "headline": "10^-14 interval brackets, HKO > 1, quartic sign changes, 6 facet tables, 15 theorems", "abstract": "Standalone zero-import Lean 4.37.1 formalization of exact algebraic, interval-enclosure, Pythagorean rotation, and combinatorial facet certificates from arXiv:2612.42572v1 (Osayande, Pan, and Riley, Explicit polytopal counterexamples to the equality case of Viterbo's conjecture). The file certifies cleared-denominator rotation orthogonality, 10^-14 integer brackets for sqrt(5) and phi, HKO sys(Pi x Pi') > 1, quartic sign changes for Examples 1 and 5, and table facet counts. The file contains 15 theorems with zero imports, zero sorry, zero native_decide, and zero custom axioms (10/15 use zero axioms). Symplectic geometry, generalized closed characteristics, Zoll characterization, Niven's theorem, and the analytic intermediate value theorem remain outside Lean.", "abstract_short": "Standalone zero-import Lean 4.37.1 formalization of exact algebraic, interval-enclosure, Pythagorean rotation, and combinatorial facet certificates from arXiv:2612.42572v1 (Osay...", "defects": 5, "defects_known": true, "defect_label": "5 defects", "gates": {"lean": {"status": "PASS", "detail": "1 local Lean file(s), 15 theorems, 0 banned statements after comment strip"}, "sha256": {"status": "PASS", "detail": "5/5 local SHA-256 entries match"}, "jats": {"status": "PASS", "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"}, "ai_review": {"status": "REVIEWED", "detail": "1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"}, "citations": {"status": "NONE", "detail": "no local references.bib supplied; citation.bib still generated for the article"}}, "doi": null, "doi_status": "PENDING_CROSSREF_MEMBERSHIP", "pdf_url": null, "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0010/", "site_path": "articles/jovs-2026-0010/", "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0010/article.xml", "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0010/citation.bib", "github_url": "https://github.com/staccDOTsol/viterbo-eq-counterexamples-lean", "commit": "8d6170b534fbb27c9db45c660013f98ab6663cb0", "references_count": 0, "local_lean_files": ["ViterboEqCounterexamples.lean"], "lean_theorems": 15, "checksum_summary": {"listed": 5, "verified": 5, "missing": 0, "mismatch": 0}, "review_count": 1, "published_date": "2026-12-30", "license": "MIT"}]}</script>
+<script>
+(function() {
+  var bootstrapEl = document.getElementById('jovs-bootstrap');
+  var state = JSON.parse(bootstrapEl.textContent);
+  var activeFilter = 'all';
+  var feedEl = document.getElementById('feed');
+  var liveEl = document.getElementById('live-state');
+
+  function esc(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function gateClass(status) {
+    if (status === 'PASS') return 'ok';
+    if (status === 'REMOTE' || status === 'REVIEWED') return 'blue';
+    if (status === 'PENDING' || status === 'PARTIAL') return 'pending';
+    if (status === 'FAIL') return 'bad';
+    return 'muted';
+  }
+
+  function gateLabel(status) {
+    if (status === 'REMOTE') return 'PINNED';
+    return status;
+  }
+
+  function statusClass(item) {
+    if (item.status === 'ACCEPTED') return 's-accepted';
+    if (item.status === 'REVISION') return 's-revision';
+    if (item.status === 'REJECTED') return 's-rejected';
+    if (item.kind === 'COUNTEREXAMPLE') return 's-counterexample';
+    return 's-proof';
+  }
+
+  function statusPillClass(status) {
+    if (status === 'ACCEPTED') return 'ok';
+    if (status === 'REVISION') return 'pending';
+    if (status === 'REJECTED') return 'bad';
+    return 'blue';
+  }
+
+  function matches(item, filter) {
+    if (filter === 'all') return true;
+    if (filter === 'accepted') return item.status === 'ACCEPTED';
+    if (filter === 'revision') return item.status === 'REVISION';
+    if (filter === 'proof') return item.kind === 'PROOF';
+    if (filter === 'counterexample') return item.kind === 'COUNTEREXAMPLE';
+    return true;
+  }
+
+  function updateCounts() {
+    var items = state.items || [];
+    document.getElementById('c-all').textContent = items.length;
+    document.getElementById('c-accepted').textContent = items.filter(function(i) { return i.status === 'ACCEPTED'; }).length;
+    document.getElementById('c-revision').textContent = items.filter(function(i) { return i.status === 'REVISION'; }).length;
+    document.getElementById('c-proof').textContent = items.filter(function(i) { return i.kind === 'PROOF'; }).length;
+    document.getElementById('c-counterexample').textContent = items.filter(function(i) { return i.kind === 'COUNTEREXAMPLE'; }).length;
+  }
+
+  function render() {
+    var items = (state.items || []).filter(function(item) { return matches(item, activeFilter); });
+    if (!items.length) {
+      feedEl.innerHTML = '<div class="empty">No articles in this filter yet. Reviews filed under reviews/ appear here as ACCEPTED or REVISION.</div>';
+      return;
+    }
+    feedEl.innerHTML = items.map(function(item) {
+      var gateKeys = [['lean', 'LEAN'], ['sha256', 'SHA256'], ['jats', 'JATS'], ['ai_review', 'AI-REVIEW'], ['citations', 'CITATIONS']];
+      var gatesHtml = gateKeys.map(function(pair) {
+        var g = (item.gates || {})[pair[0]] || { status: 'NONE' };
+        return '<span class="pill ' + gateClass(g.status) + '" title="' + esc(g.detail || '') + '">' + esc(pair[1]) + ' ' + esc(gateLabel(g.status)) + '</span>';
+      }).join('');
+      var defectClass = item.defects_known ? (item.defects > 0 ? 'bad' : 'ok') : 'pending';
+      var defectText = item.defects_known ? (String(item.defects) + (item.defects === 1 ? ' DEFECT' : ' DEFECTS')) : 'DEFECTS PENDING';
+      var pdfLink = item.pdf_url ? '<a href="' + esc(item.site_path) + 'main.pdf" target="_blank" rel="noopener">PDF</a><span class="sep">/</span>' : '';
+      var githubLink = item.github_url ? '<a href="' + esc(item.github_url) + '" target="_blank" rel="noopener">GITHUB</a><span class="sep">/</span>' : '';
+      return '<article class="card ' + statusClass(item) + '" data-id="' + esc(item.id) + '">' +
+        '<div class="card-top">' +
+          '<span class="pill muted">' + esc(item.id) + '</span>' +
+          '<span class="pill ' + (item.kind === 'COUNTEREXAMPLE' ? 'purple' : 'blue') + '">' + esc(item.kind) + '</span>' +
+          '<span class="pill ' + statusPillClass(item.status) + '" title="Recorded reviewer verdict: ' + esc(item.status_raw || item.status) + '">' + esc(item.status) + '</span>' +
+          '<span class="pill pending">DOI PENDING</span>' +
+        '</div>' +
+        '<h2><a href="' + esc(item.site_path) + '">' + esc(item.title) + '</a></h2>' +
+        '<div class="author">' + esc(item.author) + ' · ' + esc(item.published_date) + '</div>' +
+        '<div class="headline">' + esc(item.headline) + '</div>' +
+        '<div class="abs">' + esc(item.abstract_short) + '</div>' +
+        '<div class="gates">' + gatesHtml + '</div>' +
+        '<div class="card-foot">' +
+          '<a href="' + esc(item.site_path) + '">READ</a><span class="sep">/</span>' +
+          pdfLink +
+          '<a href="' + esc(item.site_path) + 'article.xml" target="_blank" rel="noopener">XML</a><span class="sep">/</span>' +
+          '<a href="' + esc(item.site_path) + 'citation.bib" target="_blank" rel="noopener">BIB</a><span class="sep">/</span>' +
+          githubLink +
+          '<span class="pill ' + defectClass + ' defect">' + esc(defectText) + '</span>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  document.getElementById('filter-chips').addEventListener('click', function(event) {
+    var target = event.target.closest('.chip');
+    if (!target) return;
+    activeFilter = target.getAttribute('data-filter') || 'all';
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(chip) {
+      chip.classList.toggle('active', chip === target);
+    });
+    render();
+  });
+
+  updateCounts();
+  render();
+
+  // Live refresh from /api/v1/feed.json; embedded JSON renders instantly first.
+  if (typeof fetch === 'function') {
+    var controller = new AbortController();
+    var timer = setTimeout(function() { controller.abort(); }, 3500);
+    fetch('./api/v1/feed.json', { cache: 'no-store', signal: controller.signal })
+      .then(function(response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(function(data) {
+        clearTimeout(timer);
+        if (data && Array.isArray(data.items)) {
+          state.items = data.items;
+          if (data.stats) state.stats = data.stats;
+          if (data.journal) state.journal = data.journal;
+          state.generated_at = data.generated_at || state.generated_at;
+          updateCounts();
+          render();
+          liveEl.textContent = 'LIVE FEED ' + (data.generated_at || '');
+          document.querySelector('.live .dot').className = 'dot ready';
+        }
+      })
+      .catch(function() {
+        clearTimeout(timer);
+        liveEl.textContent = 'EMBEDDED SNAPSHOT';
+      });
+  }
+})();
+</script>
+</body>
+</html>

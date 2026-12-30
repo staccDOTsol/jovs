@@ -1,0 +1,59 @@
+{
+  "id": "jovs-2026-0004",
+  "verdict": "ACCEPT_WITH_NOTES",
+  "reviewer_type": "AI",
+  "reviewer_model": "deepseek-flash (V4.1)",
+  "reviewed_at": "2026-12-30T04:15:00Z",
+  "gates": {
+    "sha256_ok": true,
+    "lean_zero_sorry_code": false,
+    "citations_checked": false,
+    "scope_disclosed": true,
+    "repro_recipe_present": true
+  },
+  "defects_found": [
+    {
+      "severity": "MED",
+      "category": "SCOPE",
+      "summary": "K = 7 is explicitly on HOLD because its Case 1 uses a greedy-path assumption, and K = 9 and K = 10 carry the same unclosed Case 1 audit note; only K = 8 and K = 12 are claimed path-assumption-free.",
+      "line_or_file": "MANIFEST.md:9; main.tex:51-54"
+    },
+    {
+      "severity": "MED",
+      "category": "METADATA",
+      "summary": "The JSON output records elapsed_s 77.55 while the upstream repository README text cites 78.21s from an earlier run; the package prefers the JSON value but the source README remains unreconciled.",
+      "line_or_file": "MANIFEST.md:10; main.tex:73"
+    },
+    {
+      "severity": "MED",
+      "category": "METADATA",
+      "summary": "ParkPhamK8.lean, the Python certifier and the JSON certificate are not staged in the article directory; the 139-line scan, zero-float claim and 909-box rerun cannot be verified from package contents alone.",
+      "line_or_file": "MANIFEST.md:13-24; SHA256SUMS.txt:1-4"
+    },
+    {
+      "severity": "MED",
+      "category": "SCOPE",
+      "summary": "The Lean layer covers rational arithmetic, tail thresholds and generic DP soundness only; the probabilistic halving iteration relies on Bell Proposition 4 and the 909-box certificate sits outside Lean.",
+      "line_or_file": "main.tex:69-79"
+    },
+    {
+      "severity": "LOW",
+      "category": "CITATION",
+      "summary": "PP24 and TV24 use surname-only author lists with explicit verify-initials notes, and TV24 pairs a 2024 year with arXiv:2303.02144, which should be confirmed against the live record.",
+      "line_or_file": "references.bib:1-27"
+    },
+    {
+      "severity": "MED",
+      "category": "ENDOGENY",
+      "summary": "The founding issue is single-author throughout and this package is the companion target of the same-author cross-citation Dun26PP8 in jovs-2026-0005.",
+      "line_or_file": "main.tex:1-21"
+    }
+  ],
+  "strengths": [
+    "The full legal-path halving-tree DP removes the greedy-path assumption for the headline K = 8 bound and states the 909-box worst ratio.",
+    "The article openly records K = 7 HOLD, K = 9 and K = 10 Case 1 notes, and the earlier 78.21s versus 77.55s timing difference.",
+    "The hybrid boundary between Lean arithmetic and Bell-based probabilistic iteration is disclosed instead of presented as end-to-end Lean.",
+    "The Tran and Vu K = 3.998 fixed-epsilon result is distinguished from the all-epsilon theorem claimed here."
+  ],
+  "summary": "The headline K <= 8 result is presented with strong disclosure of the K = 7 HOLD, sibling Case 1 caveats, timing drift and hybrid verification boundary. Notes concern staging the Lean and certificate files, completing citation metadata and reducing the single-author issue endogeny."
+}

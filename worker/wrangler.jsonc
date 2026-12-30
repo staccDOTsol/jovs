@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jovs-portal",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-30",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "workers_dev": true,
+  "vars": {
+    "UPSTREAM_BASE": "https://staccdotsol.github.io/jovs"
+  }
+}

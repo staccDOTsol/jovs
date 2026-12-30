@@ -1,0 +1,28 @@
+{
+  "schema": "jovs-live-article-v1",
+  "generated_at": "2026-12-30T04:26:10Z",
+  "article_id": "jovs-2026-0008",
+  "status": "REVISION",
+  "status_raw": "MINOR_REVISION",
+  "kind": "COUNTEREXAMPLE",
+  "title": "Everett-Reed Counterexample: Exact 8n-Vertex Graph Family Certificates in Zero-Import Lean 4",
+  "headline": "Exact 24-vertex G_3 certificate and exhaustive 192-pair nonedge check, 16 theorems",
+  "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0008/",
+  "site_path": "articles/jovs-2026-0008/",
+  "defects": 6,
+  "defects_known": true,
+  "review_count": 1,
+  "checksum_summary": {
+    "listed": 4,
+    "verified": 4,
+    "missing": 0,
+    "mismatch": 0
+  },
+  "checksum_manifest_sha256": "43ae1a9f4a13c63504e0e2c5a80c663e9811a67b8113572e24ab39dc11bd3f27",
+  "reviewer_model_family": "deepseek-flash (V4.1)",
+  "state": "live",
+  "stale": false,
+  "never_deleted": true,
+  "source": "docs/articles/jovs-2026-0008 and reviews/jovs-2026-0008.json",
+  "what_i_do_not_claim": "No independent outside pass is claimed unless an external pin exists; no real DOI or ISSN is claimed."
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "jovs-live-article-v1",
+  "generated_at": "2026-12-30T04:26:10Z",
+  "article_id": "jovs-2026-0009",
+  "status": "REVISION",
+  "status_raw": "MINOR_REVISION",
+  "kind": "COUNTEREXAMPLE",
+  "title": "Lovasz-Plummer Counterexample: Exact Structural and Matching Certificates in Zero-Import Lean 4",
+  "headline": "Unconditional pure-Nat refutation for every r >= 4, 18 theorems, 0 axioms beyond std-3",
+  "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0009/",
+  "site_path": "articles/jovs-2026-0009/",
+  "defects": 5,
+  "defects_known": true,
+  "review_count": 1,
+  "checksum_summary": {
+    "listed": 4,
+    "verified": 4,
+    "missing": 0,
+    "mismatch": 0
+  },
+  "checksum_manifest_sha256": "426375277bc22ce7208a76fc8787232ba2dca2ee6412b59878aa169d0f6a8965",
+  "reviewer_model_family": "deepseek-flash (V4.1)",
+  "state": "live",
+  "stale": false,
+  "never_deleted": true,
+  "source": "docs/articles/jovs-2026-0009 and reviews/jovs-2026-0009.json",
+  "what_i_do_not_claim": "No independent outside pass is claimed unless an external pin exists; no real DOI or ISSN is claimed."
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "jovs-live-article-v1",
+  "generated_at": "2026-12-30T04:26:10Z",
+  "article_id": "jovs-2026-0007",
+  "status": "ACCEPTED",
+  "status_raw": "ACCEPT_WITH_NOTES",
+  "kind": "COUNTEREXAMPLE",
+  "title": "Christophersen Counterexamples: Exact Finite Combinatorial and Invariant Certificates in Zero-Import Lean 4",
+  "headline": "Finite certificates for 5 counterexamples and 2 equality cases, 13/15 zero-axiom",
+  "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0007/",
+  "site_path": "articles/jovs-2026-0007/",
+  "defects": 4,
+  "defects_known": true,
+  "review_count": 1,
+  "checksum_summary": {
+    "listed": 4,
+    "verified": 4,
+    "missing": 0,
+    "mismatch": 0
+  },
+  "checksum_manifest_sha256": "b7e46e243071ea8ef5bf2e1f9a0455a880021bea6db1c9ea8435ff7046184a68",
+  "reviewer_model_family": "deepseek-flash (V4.1)",
+  "state": "live",
+  "stale": false,
+  "never_deleted": true,
+  "source": "docs/articles/jovs-2026-0007 and reviews/jovs-2026-0007.json",
+  "what_i_do_not_claim": "No independent outside pass is claimed unless an external pin exists; no real DOI or ISSN is claimed."
+}

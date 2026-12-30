@@ -1,0 +1,10 @@
+{
+  "id": "jovs-2026-0001",
+  "headline": "4,543 lines, 178 theorems, zero imports, n + 3 lower bound for all n >= 3",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "poset saturation",
+    "Boolean lattice"
+  ]
+}

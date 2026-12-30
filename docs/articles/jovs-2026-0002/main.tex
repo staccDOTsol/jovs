@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newcommand{\code}[1]{\texttt{#1}}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{Universal Linear Lower Bound $n + 1$ for Induced Saturation of $A_k \oplus P$ and $P \oplus A_k$:\\
+A Standalone Lean 4.37.1 Formalization}
+\author{Jarett Dunn\\
+Independent researcher (\code{@staccoverflow})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a standalone, zero-import Lean 4.37.1 formalization proving the universal linear lower bound n + 1 for the induced poset saturation number of every one-sided linear sum of an antichain of size at least 2 with an arbitrary finite poset P (including the empty poset), in both orientations, inside the n-dimensional Boolean lattice for every n at least 1. This unified covering-pair argument handles all fork posets, dual forks, complete bipartite posets with at least one part of size at least 2, antichains of size at least 2, and complete multipartite posets with top or bottom layer of size at least 2 with zero case analysis on P. It improves the general (n + 1) / 9 bound of Ivan and Jaffe (2025, Theorem 13) by a factor of 9.0, our earlier ceil((n + 1) / 3) bound by a factor of 3.0, and the n / 2 bound of Brownlie and Jaffe (2025) for three-prong forks by a factor of 2.0. The Lean 4.37.1 artifact comprises 1,088 lines and 46 theorems with zero external imports, zero custom axioms, zero sorry placeholders, and zero native kernel-bypass tactics.
+\end{abstract}
+
+\section{Introduction and prior art}
+
+For finite posets $P$ and $Q$, let $P * Q$ denote the linear sum placing every element of $P$ strictly above every element of $Q$ (matching~\cite{IJ25}). Let $A_k$ denote the antichain of size $k$, $V_k = A_k * K_1$, $\Lambda_k = K_1 * A_k$, and $K_{r,s} = A_r * A_s$. We study the minimum cardinality $\mathrm{sat}^*(n, Q)$ of an induced-$Q$-saturated family in the Boolean lattice $\mathcal{B}_n$.
+
+Table~\ref{tab:prior-akp} compares our unified bound against prior general and special-case bounds. Note that the asymptotic bound $\mathrm{sat}^*(n, A_k) = (k - 1)n - \Theta(k \log k)$ of Bastide, Groenland, Jacob, and Johnston (2024)~\cite{BGJJ24} and linear bounds for $K_{s,t}$ and $K_{s,2}$ by Liu (2025)~\cite{Liu25} address specific families, whereas our theorem handles all $A_k * P$ and $P * A_k$ simultaneously.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Lower bounds for induced saturation of one-sided linear sums in $\mathcal{B}_n$.}\label{tab:prior-akp}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Lower bound & Scope \\
+\midrule
+Ivan and Jaffe (2025, Thm.\ 13)~\cite{IJ25} & $(n + 1) / 9$ & All finite $P_1, P_2$, $k \ge 2$ \\
+Dunn (\code{P1AkP2Sat.lean})~\cite{Dun26P1} & $\lceil (n + 1) / 3 \rceil$ & All finite $P_1, P_2$, $k \ge 2$ \\
+Brownlie and Jaffe (2025)~\cite{BJ25} & $n / 2$ & $V_3$ and $\Lambda_3$ \\
+This work (\code{AkPSat.lean}) & $n + 1$ & All $A_k * P, P * A_k$, $k \ge 2$, $n \ge 1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Main theorem and covering-pair proof}
+
+\begin{theorem}[Formalized as \code{sat\_AkP\_ge\_n\_add\_1}, \code{sat\_PAk\_ge\_n\_add\_1}]\label{thm:main-akp}
+For every integer $n \ge 1$, every integer $k \ge 2$, every finite poset $P$ (including the empty poset), and every duplicate-free induced-$(A_k * P)$-saturated (or induced-$(P * A_k)$-saturated) family $\mathcal{F} \subseteq \mathcal{B}_n$,
+\[
+|\mathcal{F}| \ge n + 1.
+\]
+\end{theorem}
+
+The heart of the formalization is a stronger structural guarantee (\code{has\_covering\_pair\_AkP} in namespace \code{AkPSat}): every induced-$(A_k * P)$-saturated family $\mathcal{F}$ on $\mathcal{B}_n$ ($k \ge 2$, $n \ge 1$) contains $[n]$ and a covering pair $(X_i, X_i \cup \{i\}) \in \mathcal{F} \times \mathcal{F}$ in every coordinate $i \in [n]$:
+\begin{enumerate}
+\item \emph{Full set (\code{full\_mem\_AkP\_sat}).} Because $k \ge 2$, $[n]$ cannot lie in the top antichain $A_k$ (it strictly dominates every other subset) nor in $P$ (it strictly dominates $A_k$). By saturation, $[n] \in \mathcal{F}$.
+\item \emph{Coordinate covering pair (\code{has\_covering\_pair\_AkP}).} Assume for contradiction that no $(X, X \cup \{i\})$ lies in $\mathcal{F} \times \mathcal{F}$. Call $Z \in \mathcal{F}$ \emph{good} (predicate $Q(Z)$) if $i \in Z$ and there is an induced copy $f$ of $P$ in $\mathcal{F}$ lying strictly below $Z \setminus \{i\}$. Since $[n] \setminus \{i\} \notin \mathcal{F}$, saturation yields a copy $(g, f)$ of $A_k * P$ using $[n] \setminus \{i\}$. It cannot lie in $P$ because the sole strict superset of $[n] \setminus \{i\}$ is $[n]$, leaving no room for $A_k$ ($k \ge 2$). Thus $[n] \setminus \{i\}$ lies in $A_k$, so $Q([n])$ holds. Choose $Y$ satisfying $Q(Y)$ of minimum cardinality, with witness $f$ strictly below $Y \setminus \{i\}$. Since $Y \setminus \{i\} \notin \mathcal{F}$, saturation yields a copy $(g', f')$ of $A_k * P$ in $(Y \setminus \{i\}) :: \mathcal{F}$. If $Y \setminus \{i\}$ lies in $P$, pairing $f$ with $g'$ gives an induced $A_k * P$ in $\mathcal{F}$, contradiction. If $Y \setminus \{i\}$ lies at $r_0$ in $A_k$, replacing $g'(r_0)$ with $Y$ yields a copy in $\mathcal{F}$ unless some $g'(r)$ ($r \ne r_0$) is comparable to $Y$; the only nontrivial case is $g'(r) \subsetneq Y$ with $i \in g'(r)$, which implies $Q(g'(r))$ with $|g'(r)| < |Y|$, contradicting minimality.
+\item \emph{Forest/bit-split bound (\code{pairs\_le\_card\_sub\_one}).} Any family $\mathcal{F}$ containing a covering pair $(X_i, X_i \cup \{i\})$ for each of $n$ distinct coordinates satisfies $|\mathcal{F}| \ge n + 1$.
+\item \emph{Order duality (\code{sat\_PAk\_ge\_n\_add\_1}).} Complementing every set maps $P * A_k$ to $A_k * P^{\mathrm{op}}$ while preserving saturation and cardinality.
+\end{enumerate}
+
+Specializing $P$ yields immediate corollaries for $V_k$, $\Lambda_k$, $K_{r,s}$ ($\max(r, s) \ge 2$), $A_k$ ($k \ge 2$), and complete multipartite posets with top or bottom layer of size at least~$2$ (Table~\ref{tab:thms-akp}).
+
+\begin{table}[h]
+\centering
+\small
+\caption{Verified headline theorems in \code{AkPSat.lean} (1,088 lines, 46 theorems total).}\label{tab:thms-akp}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration (\code{AkPSat.*}) & Scope / formalized result \\
+\midrule
+\code{full\_mem\_AkP\_sat} & $[n] \in \mathcal{F}$ for all $k \ge 2$ and finite $P$ \\
+\code{has\_covering\_pair\_AkP} & Covering pair $(X, X \cup \{i\}) \in \mathcal{F}^2$ for all $i \in [n]$ \\
+\code{sat\_AkP\_ge\_n\_add\_1} & $|\mathcal{F}| \ge n + 1$ for $A_k * P$, $k \ge 2$, $n \ge 1$ \\
+\code{sat\_PAk\_ge\_n\_add\_1} & $|\mathcal{F}| \ge n + 1$ for $P * A_k$, $k \ge 2$, $n \ge 1$ \\
+\code{sat\_Vk\_ge\_n\_add\_1} & $|\mathcal{F}| \ge n + 1$ for $V_k = A_k * K_1$, $k \ge 2$, $n \ge 1$ \\
+\code{sat\_Lambda\_k\_ge\_n\_add\_1} & $|\mathcal{F}| \ge n + 1$ for $\Lambda_k = K_1 * A_k$, $k \ge 2$, $n \ge 1$ \\
+\code{sat\_Krs\_ge\_n\_add\_1} & $|\mathcal{F}| \ge n + 1$ for $K_{r,s} = A_r * A_s$, $\max(r,s) \ge 2$ \\
+\code{sat\_Ak\_ge\_n\_add\_1} & $|\mathcal{F}| \ge n + 1$ for $A_k$, $k \ge 2$, $n \ge 1$ \\
+\code{sat\_multiPoset\_top\_ge\_n\_add\_1} & Complete multipartite, top layer $k \ge 2$, $n \ge 1$ \\
+\code{sat\_multiPoset\_bot\_ge\_n\_add\_1} & Complete multipartite, bottom layer $k \ge 2$, $n \ge 1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations, open problems, and artifact availability}
+
+The exact value of $\mathrm{sat}^*(n, A_k * P)$ remains open in general, as does tightening $\mathrm{sat}^*(n, P_1 * A_k * P_2)$ beyond $\lceil (n + 1)/3 \rceil$ when neither extreme layer is an antichain of size at least~$2$. Earlier special-case bounds ($\mathrm{sat}^*(n, V_2) = n + 1$ classic; Ferrara et al.~\cite{FKK17} and sole-author butterfly poset $K_{2,2}$ lower bound $n + 1$ by Ivan~\cite{Iva20}; $A_k$ asymptotics~\cite{BGJJ24}; $K_{s,t}$ and $K_{s,2}$~\cite{Liu25}) are credited separately as prior art. Companion repositories cover $V_3, \Lambda_3 \ge n + 2$ and $K_{1,k,1} \ge n + 1$.
+
+The file \code{AkPSat.lean} (1,088 lines, 54,643 bytes, SHA-256 prefix \code{19f1a66c1dd3}) compiles cleanly under Lean~4.37.1 (\code{-DautoImplicit=false}) with zero imports, zero errors, zero warnings, zero \code{sorry}, zero \code{native\_decide}, and all 10/10 headline theorems strictly on \code{[propext, Classical.choice, Quot.sound]}. Repository: \url{https://github.com/staccDOTsol/akp-poset-saturation-lean} (commit \code{dd987e161a42}).
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

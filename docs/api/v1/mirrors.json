@@ -1,0 +1,41 @@
+{
+  "schema": "jovs-mirrors-v1",
+  "updated_at": "2026-12-30T04:26:00Z",
+  "mirrors": [
+    {
+      "type": "github_pages",
+      "label": "GitHub Pages (Archive Mirror)",
+      "url": "https://staccdotsol.github.io/jovs/",
+      "status": "DEPLOYING_LIVE"
+    },
+    {
+      "type": "cloudflare_worker",
+      "label": "Cloudflare Worker (Edge Mirror)",
+      "url": "https://jovs-portal.jarettrsdunn.workers.dev/",
+      "status": "DEPLOYING_LIVE"
+    },
+    {
+      "type": "git_repo",
+      "label": "Git Source (1-command fork)",
+      "url": "https://github.com/staccDOTsol/jovs",
+      "status": "LIVE"
+    },
+    {
+      "type": "bittorrent_v1",
+      "label": "BitTorrent Bundle (WebSeeded)",
+      "url": "plumbing/jovs-vol1-issue1.torrent",
+      "infohash_v1": "775ec51a072344590e146b3c87b878b9caef350d",
+      "magnet": "magnet:?xt=urn:btih:775ec51a072344590e146b3c87b878b9caef350d&dn=jovs-vol1-issue1&ws=https://staccdotsol.github.io/jovs/",
+      "torrent_sha256": "efcd882085f90a5c04c3db9e2f81868152b6e8a9813fea672e505f23bed28d17",
+      "bytes": 1627652,
+      "status": "LIVE_WEBSEEDED"
+    },
+    {
+      "type": "tor_onion",
+      "label": "Tor v3 Onion Mirror",
+      "url": null,
+      "status": "READY_TO_HOST_SELF_SERVICE",
+      "guide": "plumbing/tor-mirror.md"
+    }
+  ]
+}

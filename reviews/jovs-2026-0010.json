@@ -1,0 +1,53 @@
+{
+  "id": "jovs-2026-0010",
+  "verdict": "MINOR_REVISION",
+  "reviewer_type": "AI",
+  "reviewer_model": "deepseek-flash (V4.1)",
+  "reviewed_at": "2026-12-30T04:15:00Z",
+  "gates": {
+    "sha256_ok": false,
+    "lean_zero_sorry_code": true,
+    "citations_checked": true,
+    "scope_disclosed": true,
+    "repro_recipe_present": true
+  },
+  "defects_found": [
+    {
+      "severity": "MED",
+      "category": "METADATA",
+      "summary": "SHA256SUMS.txt lists .github/FUNDING.yml with digest 2a04eb26d27c, but the file is absent from the staged article directory; shasum reports 4/5 OK and one FAILED entry.",
+      "line_or_file": "SHA256SUMS.txt:1; CHANGELOG.md:7"
+    },
+    {
+      "severity": "MED",
+      "category": "PROOF_HYGIENE",
+      "summary": "all6_combinatorial_certificates checks only Example 1, 2, 3, 4 and 6 tuples for the facet-count conjunction; Example 5 is absent despite the name all6 and the six-count README list, with sharing tables with Example 1 asserted only in prose.",
+      "line_or_file": "ViterboEqCounterexamples.lean:267-285; README.md:28"
+    },
+    {
+      "severity": "MED",
+      "category": "SCOPE",
+      "summary": "The Lean file certifies finite integer, interval-enclosure and boolean table claims only; symplectic geometry, closed characteristics, Zoll characterization, Niven theorem and real analytic IVT remain outside Lean.",
+      "line_or_file": "README.md:24-32"
+    },
+    {
+      "severity": "LOW",
+      "category": "METADATA",
+      "summary": "No MANIFEST.md, main.tex or references.bib is staged; the arXiv:2612.42572v1 citation appears only in the README and Lean header.",
+      "line_or_file": "README.md:1-52; SHA256SUMS.txt:1-5"
+    },
+    {
+      "severity": "MED",
+      "category": "ENDOGENY",
+      "summary": "Founding Issue 1 is single-author across all ten articles, with no independent author or contributor.",
+      "line_or_file": "CHANGELOG.md:3-8"
+    }
+  ],
+  "strengths": [
+    "The file implements exact integer interval enclosure soundness and cleared-denominator Pythagorean rotation checks without floating point.",
+    "Comment-free scan finds zero sorry, admit, native_decide, axiom, set_option and import occurrences.",
+    "The README explicitly separates finite certificates from the geometric and analytic claims left outside Lean.",
+    "The Lean source hash and 285-line byte count match the CHANGELOG claim."
+  ],
+  "summary": "The package provides exact zero-import integer interval, rotation and sign-change certificates with a clear honest scope note. Revision must fix the missing .github/FUNDING.yml checksum entry, include Example 5 or rename all6_combinatorial_certificates, and close single-author endogeny and metadata gaps."
+}

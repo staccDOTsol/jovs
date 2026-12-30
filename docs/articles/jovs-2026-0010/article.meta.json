@@ -1,0 +1,24 @@
+{
+  "id": "jovs-2026-0010",
+  "title": "Viterbo Equality Case Counterexamples: Exact Algebraic and Interval Certificates in Zero-Import Lean 4",
+  "abstract": "Standalone zero-import Lean 4.37.1 formalization of exact algebraic, interval-enclosure, Pythagorean rotation, and combinatorial facet certificates from arXiv:2612.42572v1 (Osayande, Pan, and Riley, Explicit polytopal counterexamples to the equality case of Viterbo's conjecture). The file certifies cleared-denominator rotation orthogonality, 10^-14 integer brackets for sqrt(5) and phi, HKO sys(Pi x Pi') > 1, quartic sign changes for Examples 1 and 5, and table facet counts. The file contains 15 theorems with zero imports, zero sorry, zero native_decide, and zero custom axioms (10/15 use zero axioms). Symplectic geometry, generalized closed characteristics, Zoll characterization, Niven's theorem, and the analytic intermediate value theorem remain outside Lean.",
+  "authors": [
+    {
+      "name": "Jarett Dunn",
+      "given": "Jarett",
+      "surname": "Dunn",
+      "handle": "@staccoverflow",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "kind": "COUNTEREXAMPLE",
+  "headline": "10^-14 interval brackets, HKO > 1, quartic sign changes, 6 facet tables, 15 theorems",
+  "license": "MIT",
+  "source_paper": {
+    "arxiv": "2612.42572",
+    "title": "Explicit polytopal counterexamples to the equality case of Viterbo's conjecture",
+    "authors": "Osayande, Pan, and Riley",
+    "date": "2026-12-26"
+  },
+  "keywords": ["Lean 4", "formal verification", "Viterbo conjecture", "interval enclosure", "counterexample"]
+}

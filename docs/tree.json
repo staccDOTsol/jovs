@@ -1,0 +1,415 @@
+{
+  "schema": "jovs-lineage-tree-v1",
+  "generated_at": "2026-12-30T04:26:10Z",
+  "root": "volume:1",
+  "lineage": [
+    "volume",
+    "issue",
+    "article",
+    "review"
+  ],
+  "counts": {
+    "volume": 1,
+    "issue": 1,
+    "article": 10,
+    "review": 10,
+    "nodes": 22,
+    "edges": 21,
+    "roots": 1,
+    "orphan_edges": 0
+  },
+  "nodes": [
+    {
+      "id": "volume:1",
+      "type": "volume",
+      "label": "Volume 1",
+      "parent": null,
+      "volume": 1
+    },
+    {
+      "id": "issue:1:1",
+      "type": "issue",
+      "label": "Volume 1, Issue 1",
+      "parent": "volume:1",
+      "volume": 1,
+      "issue": 1,
+      "published_date": "2026-12-30"
+    },
+    {
+      "id": "article:jovs-2026-0001",
+      "type": "article",
+      "article_id": "jovs-2026-0001",
+      "label": "jovs-2026-0001",
+      "parent": "issue:1:1",
+      "status": "REVISION",
+      "kind": "PROOF",
+      "review_count": 1,
+      "checksum_summary": {
+        "listed": 4,
+        "verified": 4,
+        "missing": 0,
+        "mismatch": 0
+      }
+    },
+    {
+      "id": "review:jovs-2026-0001:1",
+      "type": "review",
+      "article_id": "jovs-2026-0001",
+      "label": "AI reviewer (deepseek-flash (V4.1))",
+      "parent": "article:jovs-2026-0001",
+      "source_file": "reviews/jovs-2026-0001.json",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "verdict": "MINOR_REVISION",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects": 3
+    },
+    {
+      "id": "article:jovs-2026-0002",
+      "type": "article",
+      "article_id": "jovs-2026-0002",
+      "label": "jovs-2026-0002",
+      "parent": "issue:1:1",
+      "status": "REVISION",
+      "kind": "PROOF",
+      "review_count": 1,
+      "checksum_summary": {
+        "listed": 4,
+        "verified": 4,
+        "missing": 0,
+        "mismatch": 0
+      }
+    },
+    {
+      "id": "review:jovs-2026-0002:1",
+      "type": "review",
+      "article_id": "jovs-2026-0002",
+      "label": "AI reviewer (deepseek-flash (V4.1))",
+      "parent": "article:jovs-2026-0002",
+      "source_file": "reviews/jovs-2026-0002.json",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "verdict": "MINOR_REVISION",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects": 4
+    },
+    {
+      "id": "article:jovs-2026-0003",
+      "type": "article",
+      "article_id": "jovs-2026-0003",
+      "label": "jovs-2026-0003",
+      "parent": "issue:1:1",
+      "status": "REVISION",
+      "kind": "PROOF",
+      "review_count": 1,
+      "checksum_summary": {
+        "listed": 4,
+        "verified": 4,
+        "missing": 0,
+        "mismatch": 0
+      }
+    },
+    {
+      "id": "review:jovs-2026-0003:1",
+      "type": "review",
+      "article_id": "jovs-2026-0003",
+      "label": "AI reviewer (deepseek-flash (V4.1))",
+      "parent": "article:jovs-2026-0003",
+      "source_file": "reviews/jovs-2026-0003.json",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "verdict": "MINOR_REVISION",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects": 3
+    },
+    {
+      "id": "article:jovs-2026-0004",
+      "type": "article",
+      "article_id": "jovs-2026-0004",
+      "label": "jovs-2026-0004",
+      "parent": "issue:1:1",
+      "status": "ACCEPTED",
+      "kind": "PROOF",
+      "review_count": 1,
+      "checksum_summary": {
+        "listed": 4,
+        "verified": 4,
+        "missing": 0,
+        "mismatch": 0
+      }
+    },
+    {
+      "id": "review:jovs-2026-0004:1",
+      "type": "review",
+      "article_id": "jovs-2026-0004",
+      "label": "AI reviewer (deepseek-flash (V4.1))",
+      "parent": "article:jovs-2026-0004",
+      "source_file": "reviews/jovs-2026-0004.json",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "verdict": "ACCEPT_WITH_NOTES",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects": 6
+    },
+    {
+      "id": "article:jovs-2026-0005",
+      "type": "article",
+      "article_id": "jovs-2026-0005",
+      "label": "jovs-2026-0005",
+      "parent": "issue:1:1",
+      "status": "REVISION",
+      "kind": "PROOF",
+      "review_count": 1,
+      "checksum_summary": {
+        "listed": 4,
+        "verified": 4,
+        "missing": 0,
+        "mismatch": 0
+      }
+    },
+    {
+      "id": "review:jovs-2026-0005:1",
+      "type": "review",
+      "article_id": "jovs-2026-0005",
+      "label": "AI reviewer (deepseek-flash (V4.1))",
+      "parent": "article:jovs-2026-0005",
+      "source_file": "reviews/jovs-2026-0005.json",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "verdict": "MINOR_REVISION",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects": 5
+    },
+    {
+      "id": "article:jovs-2026-0006",
+      "type": "article",
+      "article_id": "jovs-2026-0006",
+      "label": "jovs-2026-0006",
+      "parent": "issue:1:1",
+      "status": "REVISION",
+      "kind": "PROOF",
+      "review_count": 1,
+      "checksum_summary": {
+        "listed": 5,
+        "verified": 5,
+        "missing": 0,
+        "mismatch": 0
+      }
+    },
+    {
+      "id": "review:jovs-2026-0006:1",
+      "type": "review",
+      "article_id": "jovs-2026-0006",
+      "label": "AI reviewer (deepseek-flash (V4.1))",
+      "parent": "article:jovs-2026-0006",
+      "source_file": "reviews/jovs-2026-0006.json",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "verdict": "MINOR_REVISION",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects": 4
+    },
+    {
+      "id": "article:jovs-2026-0007",
+      "type": "article",
+      "article_id": "jovs-2026-0007",
+      "label": "jovs-2026-0007",
+      "parent": "issue:1:1",
+      "status": "ACCEPTED",
+      "kind": "COUNTEREXAMPLE",
+      "review_count": 1,
+      "checksum_summary": {
+        "listed": 4,
+        "verified": 4,
+        "missing": 0,
+        "mismatch": 0
+      }
+    },
+    {
+      "id": "review:jovs-2026-0007:1",
+      "type": "review",
+      "article_id": "jovs-2026-0007",
+      "label": "AI reviewer (deepseek-flash (V4.1))",
+      "parent": "article:jovs-2026-0007",
+      "source_file": "reviews/jovs-2026-0007.json",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "verdict": "ACCEPT_WITH_NOTES",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects": 4
+    },
+    {
+      "id": "article:jovs-2026-0008",
+      "type": "article",
+      "article_id": "jovs-2026-0008",
+      "label": "jovs-2026-0008",
+      "parent": "issue:1:1",
+      "status": "REVISION",
+      "kind": "COUNTEREXAMPLE",
+      "review_count": 1,
+      "checksum_summary": {
+        "listed": 4,
+        "verified": 4,
+        "missing": 0,
+        "mismatch": 0
+      }
+    },
+    {
+      "id": "review:jovs-2026-0008:1",
+      "type": "review",
+      "article_id": "jovs-2026-0008",
+      "label": "AI reviewer (deepseek-flash (V4.1))",
+      "parent": "article:jovs-2026-0008",
+      "source_file": "reviews/jovs-2026-0008.json",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "verdict": "MINOR_REVISION",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects": 6
+    },
+    {
+      "id": "article:jovs-2026-0009",
+      "type": "article",
+      "article_id": "jovs-2026-0009",
+      "label": "jovs-2026-0009",
+      "parent": "issue:1:1",
+      "status": "REVISION",
+      "kind": "COUNTEREXAMPLE",
+      "review_count": 1,
+      "checksum_summary": {
+        "listed": 4,
+        "verified": 4,
+        "missing": 0,
+        "mismatch": 0
+      }
+    },
+    {
+      "id": "review:jovs-2026-0009:1",
+      "type": "review",
+      "article_id": "jovs-2026-0009",
+      "label": "AI reviewer (deepseek-flash (V4.1))",
+      "parent": "article:jovs-2026-0009",
+      "source_file": "reviews/jovs-2026-0009.json",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "verdict": "MINOR_REVISION",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects": 5
+    },
+    {
+      "id": "article:jovs-2026-0010",
+      "type": "article",
+      "article_id": "jovs-2026-0010",
+      "label": "jovs-2026-0010",
+      "parent": "issue:1:1",
+      "status": "REVISION",
+      "kind": "COUNTEREXAMPLE",
+      "review_count": 1,
+      "checksum_summary": {
+        "listed": 5,
+        "verified": 5,
+        "missing": 0,
+        "mismatch": 0
+      }
+    },
+    {
+      "id": "review:jovs-2026-0010:1",
+      "type": "review",
+      "article_id": "jovs-2026-0010",
+      "label": "AI reviewer (deepseek-flash (V4.1))",
+      "parent": "article:jovs-2026-0010",
+      "source_file": "reviews/jovs-2026-0010.json",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "verdict": "MINOR_REVISION",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects": 5
+    }
+  ],
+  "edges": [
+    {
+      "from": "volume:1",
+      "to": "issue:1:1"
+    },
+    {
+      "from": "issue:1:1",
+      "to": "article:jovs-2026-0001"
+    },
+    {
+      "from": "article:jovs-2026-0001",
+      "to": "review:jovs-2026-0001:1"
+    },
+    {
+      "from": "issue:1:1",
+      "to": "article:jovs-2026-0002"
+    },
+    {
+      "from": "article:jovs-2026-0002",
+      "to": "review:jovs-2026-0002:1"
+    },
+    {
+      "from": "issue:1:1",
+      "to": "article:jovs-2026-0003"
+    },
+    {
+      "from": "article:jovs-2026-0003",
+      "to": "review:jovs-2026-0003:1"
+    },
+    {
+      "from": "issue:1:1",
+      "to": "article:jovs-2026-0004"
+    },
+    {
+      "from": "article:jovs-2026-0004",
+      "to": "review:jovs-2026-0004:1"
+    },
+    {
+      "from": "issue:1:1",
+      "to": "article:jovs-2026-0005"
+    },
+    {
+      "from": "article:jovs-2026-0005",
+      "to": "review:jovs-2026-0005:1"
+    },
+    {
+      "from": "issue:1:1",
+      "to": "article:jovs-2026-0006"
+    },
+    {
+      "from": "article:jovs-2026-0006",
+      "to": "review:jovs-2026-0006:1"
+    },
+    {
+      "from": "issue:1:1",
+      "to": "article:jovs-2026-0007"
+    },
+    {
+      "from": "article:jovs-2026-0007",
+      "to": "review:jovs-2026-0007:1"
+    },
+    {
+      "from": "issue:1:1",
+      "to": "article:jovs-2026-0008"
+    },
+    {
+      "from": "article:jovs-2026-0008",
+      "to": "review:jovs-2026-0008:1"
+    },
+    {
+      "from": "issue:1:1",
+      "to": "article:jovs-2026-0009"
+    },
+    {
+      "from": "article:jovs-2026-0009",
+      "to": "review:jovs-2026-0009:1"
+    },
+    {
+      "from": "issue:1:1",
+      "to": "article:jovs-2026-0010"
+    },
+    {
+      "from": "article:jovs-2026-0010",
+      "to": "review:jovs-2026-0010:1"
+    }
+  ]
+}

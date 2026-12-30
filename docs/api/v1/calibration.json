@@ -1,0 +1,737 @@
+{
+  "schema": "jovs-reviewer-calibration-v1",
+  "generated_at": "2026-12-30T04:26:10Z",
+  "ledger_type": "calibration_only",
+  "basis": "Real defects flagged in reviews/*.json. Prestige, upvotes, citations, and board size are not calibration evidence.",
+  "reviewer_model": "deepseek-flash (V4.1)",
+  "reviewer_model_family": "deepseek-flash",
+  "reviewer_models": [
+    "deepseek-flash (V4.1)"
+  ],
+  "reviewer_types": [
+    "AI"
+  ],
+  "reviews_total": 10,
+  "defects_flagged_total": 45,
+  "by_severity": {
+    "HIGH": 2,
+    "LOW": 12,
+    "MED": 31
+  },
+  "by_category": {
+    "CITATION": 7,
+    "ENDOGENY": 10,
+    "METADATA": 14,
+    "PROOF_HYGIENE": 6,
+    "SCOPE": 8
+  },
+  "confirmed_by_ci": {
+    "count": 0,
+    "status": "awaiting_author_response",
+    "note": "No review file records CI confirmation of a flagged defect."
+  },
+  "confirmed_by_human": {
+    "count": 0,
+    "status": "awaiting_author_response",
+    "note": "No review file records human confirmation of a flagged defect."
+  },
+  "false_positives_refuted": {
+    "count": 0,
+    "status": "awaiting_author_response",
+    "note": "No review file records a refuted finding yet."
+  },
+  "reproductions_verified": {
+    "count": 0,
+    "status": "awaiting_author_response",
+    "note": "No review file records an independent reproduction yet."
+  },
+  "human_override": {
+    "events": 0,
+    "status": "none_filed",
+    "note": "Any HUMAN_OVERRIDE requires a signed flag and renders a permanent HUMAN_OVERRIDE badge."
+  },
+  "scoring_separation": {
+    "self_scored": true,
+    "outside_pass": 0,
+    "note": "This ledger is a self-scored compilation of local review files; it is not an independent outside pass."
+  },
+  "articles": [
+    {
+      "article_id": "jovs-2026-0001",
+      "review_file": "reviews/jovs-2026-0001.json",
+      "verdict_raw": "MINOR_REVISION",
+      "status": "REVISION",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects_flagged": 3,
+      "by_severity": {
+        "MED": 3
+      },
+      "by_category": {
+        "CITATION": 1,
+        "ENDOGENY": 1,
+        "METADATA": 1
+      },
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response",
+      "summary": "The paper gives a clear standalone Lean claim for sat*(n, N) >= n + 3 with explicit artifact metadata and honest prior-art scope. Required revision is limited to live bibliography metadata, staging the Lean source for independent scanning, and addressing founding-issue endogeny."
+    },
+    {
+      "article_id": "jovs-2026-0002",
+      "review_file": "reviews/jovs-2026-0002.json",
+      "verdict_raw": "MINOR_REVISION",
+      "status": "REVISION",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects_flagged": 4,
+      "by_severity": {
+        "LOW": 1,
+        "MED": 3
+      },
+      "by_category": {
+        "CITATION": 2,
+        "ENDOGENY": 1,
+        "METADATA": 1
+      },
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response",
+      "summary": "The article states a clean universal n + 1 covering-pair theorem with well-defined scope and artifact metadata. Revision should fix live bibliography entries, stage AkPSat.lean for direct scanning, and mitigate single-author founding-issue endogeny."
+    },
+    {
+      "article_id": "jovs-2026-0003",
+      "review_file": "reviews/jovs-2026-0003.json",
+      "verdict_raw": "MINOR_REVISION",
+      "status": "REVISION",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects_flagged": 3,
+      "by_severity": {
+        "MED": 3
+      },
+      "by_category": {
+        "CITATION": 1,
+        "ENDOGENY": 1,
+        "METADATA": 1
+      },
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response",
+      "summary": "The paper presents exact 2D hypergrid formulas with a clear separation between minimum saturation and single-point spectrum claims. Revision should complete the two unfinished bibliography records, stage the four Lean sources for direct scan, and address founding-issue single-author endogeny."
+    },
+    {
+      "article_id": "jovs-2026-0004",
+      "review_file": "reviews/jovs-2026-0004.json",
+      "verdict_raw": "ACCEPT_WITH_NOTES",
+      "status": "ACCEPTED",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects_flagged": 6,
+      "by_severity": {
+        "LOW": 1,
+        "MED": 5
+      },
+      "by_category": {
+        "CITATION": 1,
+        "ENDOGENY": 1,
+        "METADATA": 2,
+        "SCOPE": 2
+      },
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response",
+      "summary": "The headline K <= 8 result is presented with strong disclosure of the K = 7 HOLD, sibling Case 1 caveats, timing drift and hybrid verification boundary. Notes concern staging the Lean and certificate files, completing citation metadata and reducing the single-author issue endogeny."
+    },
+    {
+      "article_id": "jovs-2026-0005",
+      "review_file": "reviews/jovs-2026-0005.json",
+      "verdict_raw": "MINOR_REVISION",
+      "status": "REVISION",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects_flagged": 5,
+      "by_severity": {
+        "HIGH": 1,
+        "MED": 4
+      },
+      "by_category": {
+        "ENDOGENY": 1,
+        "METADATA": 2,
+        "PROOF_HYGIENE": 1,
+        "SCOPE": 1
+      },
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response",
+      "summary": "The c <= 6 q-spread and robust sunflower result is motivated cleanly and accompanied by explicit timing and hybrid-scope disclosures. Revision should reconcile the upstream timing text, avoid overstating the q-spread Lean lemma without staged definitions, stage the Lean and certificate artifacts, and address the intra-issue self-citation."
+    },
+    {
+      "article_id": "jovs-2026-0006",
+      "review_file": "reviews/jovs-2026-0006.json",
+      "verdict_raw": "MINOR_REVISION",
+      "status": "REVISION",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects_flagged": 4,
+      "by_severity": {
+        "LOW": 2,
+        "MED": 2
+      },
+      "by_category": {
+        "CITATION": 1,
+        "ENDOGENY": 1,
+        "METADATA": 2
+      },
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response",
+      "summary": "The package supplies a clean zero-import Lean treatment of KST and Reiman bounds with an exact prime family and clear scope limits. Revision must restore the missing .github/FUNDING.yml entry or remove it from SHA256SUMS.txt, add formal citations, and address single-author issue endogeny."
+    },
+    {
+      "article_id": "jovs-2026-0007",
+      "review_file": "reviews/jovs-2026-0007.json",
+      "verdict_raw": "ACCEPT_WITH_NOTES",
+      "status": "ACCEPTED",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects_flagged": 4,
+      "by_severity": {
+        "LOW": 2,
+        "MED": 2
+      },
+      "by_category": {
+        "CITATION": 1,
+        "ENDOGENY": 1,
+        "METADATA": 1,
+        "SCOPE": 1
+      },
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response",
+      "summary": "The package is a tight finite-certificate Lean companion with clear arithmetic theorem statements and an honest scope note. Notes concern the gap between these finite certificates and the external disproof derivation, missing journal bibliography metadata, and founding-issue endogeny."
+    },
+    {
+      "article_id": "jovs-2026-0008",
+      "review_file": "reviews/jovs-2026-0008.json",
+      "verdict_raw": "MINOR_REVISION",
+      "status": "REVISION",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects_flagged": 6,
+      "by_severity": {
+        "LOW": 3,
+        "MED": 3
+      },
+      "by_category": {
+        "ENDOGENY": 1,
+        "METADATA": 1,
+        "PROOF_HYGIENE": 3,
+        "SCOPE": 1
+      },
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response",
+      "summary": "The Lean package provides a concrete graph definition, automorphism and finite G_3 certificates with useful honest notes. Revision should add or remove the P6 reflection dependency, correct the stale edge-count docstring, state the B_0-to-all-pairs step formally, and close the scope and endogeny notes."
+    },
+    {
+      "article_id": "jovs-2026-0009",
+      "review_file": "reviews/jovs-2026-0009.json",
+      "verdict_raw": "MINOR_REVISION",
+      "status": "REVISION",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects_flagged": 5,
+      "by_severity": {
+        "HIGH": 1,
+        "LOW": 2,
+        "MED": 2
+      },
+      "by_category": {
+        "ENDOGENY": 1,
+        "METADATA": 1,
+        "PROOF_HYGIENE": 1,
+        "SCOPE": 2
+      },
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response",
+      "summary": "The package offers a clean pure-Nat arithmetic core with exact order and envelope bounds and an honest scope paragraph. Revision should rename or reframe lovasz_plummer_refuted to match what Lean proves, remove the hr warning, and close citation and endogeny metadata gaps."
+    },
+    {
+      "article_id": "jovs-2026-0010",
+      "review_file": "reviews/jovs-2026-0010.json",
+      "verdict_raw": "MINOR_REVISION",
+      "status": "REVISION",
+      "reviewer_type": "AI",
+      "reviewer_model": "deepseek-flash (V4.1)",
+      "reviewed_at": "2026-12-30T04:15:00Z",
+      "defects_flagged": 5,
+      "by_severity": {
+        "LOW": 1,
+        "MED": 4
+      },
+      "by_category": {
+        "ENDOGENY": 1,
+        "METADATA": 2,
+        "PROOF_HYGIENE": 1,
+        "SCOPE": 1
+      },
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response",
+      "summary": "The package provides exact zero-import integer interval, rotation and sign-change certificates with a clear honest scope note. Revision must fix the missing .github/FUNDING.yml checksum entry, include Example 5 or rename all6_combinatorial_certificates, and close single-author endogeny and metadata gaps."
+    }
+  ],
+  "defects": [
+    {
+      "article_id": "jovs-2026-0001",
+      "review_file": "reviews/jovs-2026-0001.json",
+      "severity": "MED",
+      "category": "CITATION",
+      "line_or_file": "references.bib:1-39",
+      "summary": "FKK17, FPST22 and IW25 use placeholder titles of the form Prior art on ... and surname-only author lists with explicit verify-before-submission notes; exact titles and initials need live record checks.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0001",
+      "review_file": "reviews/jovs-2026-0001.json",
+      "severity": "MED",
+      "category": "METADATA",
+      "line_or_file": "MANIFEST.md:23-24; SHA256SUMS.txt:1-4",
+      "summary": "The staged package contains only MANIFEST.md, main.pdf, main.tex and references.bib; NSatN3.lean is absent, so the zero-import, zero-sorry, 178-theorem and axiom-footprint claims cannot be scanned from the staged artifact and rest on upstream attestation.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0001",
+      "review_file": "reviews/jovs-2026-0001.json",
+      "severity": "MED",
+      "category": "ENDOGENY",
+      "line_or_file": "main.tex:22-33; references.bib:41-45",
+      "summary": "Founding Issue 1 is single-author across all ten articles and this paper cites the author own earlier NSatLower.lean package as Dun26N2, leaving no independent author, citation or editorial check.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0002",
+      "review_file": "reviews/jovs-2026-0002.json",
+      "severity": "MED",
+      "category": "CITATION",
+      "line_or_file": "references.bib:11-47",
+      "summary": "BJ25, FKK17 and BGJJ24 have surname-only author lists and placeholder titles with verify notes; exact titles and initials need live checks before submission.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0002",
+      "review_file": "reviews/jovs-2026-0002.json",
+      "severity": "LOW",
+      "category": "CITATION",
+      "line_or_file": "references.bib:50-55; main.tex:27",
+      "summary": "Liu25 is dated 2024 in the bib year field while its note and the main text cite the 2025 Discrete Mathematics record; the year should be reconciled.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0002",
+      "review_file": "reviews/jovs-2026-0002.json",
+      "severity": "MED",
+      "category": "METADATA",
+      "line_or_file": "MANIFEST.md:23-24; SHA256SUMS.txt:1-4",
+      "summary": "AkPSat.lean is not staged in the article directory; SHA256SUMS.txt covers only the four paper files, so the 1,088-line, 46-theorem and zero-sorry claims cannot be independently scanned from the package.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0002",
+      "review_file": "reviews/jovs-2026-0002.json",
+      "severity": "MED",
+      "category": "ENDOGENY",
+      "line_or_file": "main.tex:21; references.bib:59-63",
+      "summary": "The founding issue is single-author throughout and this paper cites the author own earlier P1AkP2Sat package as Dun26P1, so no independent author or citation verification is present.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0003",
+      "review_file": "reviews/jovs-2026-0003.json",
+      "severity": "MED",
+      "category": "CITATION",
+      "line_or_file": "references.bib:9-21",
+      "summary": "DI24 and IJ24D2 use placeholder titles and surname-only author lists with explicit verify-before-submission notes; complete records are still owed.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0003",
+      "review_file": "reviews/jovs-2026-0003.json",
+      "severity": "MED",
+      "category": "METADATA",
+      "line_or_file": "MANIFEST.md:26-31; SHA256SUMS.txt:1-4",
+      "summary": "No Lean source for the four hypergrid repositories is staged in the article directory; the 5,632-line, 194-theorem and zero-sorry claims rest solely on MANIFEST attestations and external digests.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0003",
+      "review_file": "reviews/jovs-2026-0003.json",
+      "severity": "MED",
+      "category": "ENDOGENY",
+      "line_or_file": "main.tex:14-16; MANIFEST.md:3",
+      "summary": "All ten articles in Founding Issue 1, including this one, have the same single author with no independent contributor or authorial check.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0004",
+      "review_file": "reviews/jovs-2026-0004.json",
+      "severity": "MED",
+      "category": "SCOPE",
+      "line_or_file": "MANIFEST.md:9; main.tex:51-54",
+      "summary": "K = 7 is explicitly on HOLD because its Case 1 uses a greedy-path assumption, and K = 9 and K = 10 carry the same unclosed Case 1 audit note; only K = 8 and K = 12 are claimed path-assumption-free.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0004",
+      "review_file": "reviews/jovs-2026-0004.json",
+      "severity": "MED",
+      "category": "METADATA",
+      "line_or_file": "MANIFEST.md:10; main.tex:73",
+      "summary": "The JSON output records elapsed_s 77.55 while the upstream repository README text cites 78.21s from an earlier run; the package prefers the JSON value but the source README remains unreconciled.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0004",
+      "review_file": "reviews/jovs-2026-0004.json",
+      "severity": "MED",
+      "category": "METADATA",
+      "line_or_file": "MANIFEST.md:13-24; SHA256SUMS.txt:1-4",
+      "summary": "ParkPhamK8.lean, the Python certifier and the JSON certificate are not staged in the article directory; the 139-line scan, zero-float claim and 909-box rerun cannot be verified from package contents alone.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0004",
+      "review_file": "reviews/jovs-2026-0004.json",
+      "severity": "MED",
+      "category": "SCOPE",
+      "line_or_file": "main.tex:69-79",
+      "summary": "The Lean layer covers rational arithmetic, tail thresholds and generic DP soundness only; the probabilistic halving iteration relies on Bell Proposition 4 and the 909-box certificate sits outside Lean.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0004",
+      "review_file": "reviews/jovs-2026-0004.json",
+      "severity": "LOW",
+      "category": "CITATION",
+      "line_or_file": "references.bib:1-27",
+      "summary": "PP24 and TV24 use surname-only author lists with explicit verify-initials notes, and TV24 pairs a 2024 year with arXiv:2303.02144, which should be confirmed against the live record.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0004",
+      "review_file": "reviews/jovs-2026-0004.json",
+      "severity": "MED",
+      "category": "ENDOGENY",
+      "line_or_file": "main.tex:1-21",
+      "summary": "The founding issue is single-author throughout and this package is the companion target of the same-author cross-citation Dun26PP8 in jovs-2026-0005.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0005",
+      "review_file": "reviews/jovs-2026-0005.json",
+      "severity": "MED",
+      "category": "METADATA",
+      "line_or_file": "MANIFEST.md:9; main.tex:58,80",
+      "summary": "The JSON certificate records elapsed_s 262.23 while REPORT.md states 215.57s from an earlier run; the package cites the JSON value but the upstream report text is still inconsistent.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0005",
+      "review_file": "reviews/jovs-2026-0005.json",
+      "severity": "MED",
+      "category": "PROOF_HYGIENE",
+      "line_or_file": "main.tex:54-56",
+      "summary": "main.tex describes q_spread_cost_ge_one as the integer-scaled proof of equation (1), but the staged Package contains no Lean definitions of q-spreadness, cover or cost, so that formalization claim is not auditable and overstates a likely arithmetic cancellation lemma.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0005",
+      "review_file": "reviews/jovs-2026-0005.json",
+      "severity": "MED",
+      "category": "METADATA",
+      "line_or_file": "MANIFEST.md:13-22; SHA256SUMS.txt:1-4",
+      "summary": "RobustSunflowerC6.lean, certify_robust_sf_c6.py and cert_robust_sf_c6.json are not staged; the 147-line scan, float-free check and 841-box rerun cannot be independently verified from the article directory.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0005",
+      "review_file": "reviews/jovs-2026-0005.json",
+      "severity": "MED",
+      "category": "SCOPE",
+      "line_or_file": "main.tex:63,80",
+      "summary": "The Lean layer is limited to q-spread cost, rational arithmetic, tail thresholds and generic DP soundness; the probabilistic reduction relies on Bell Proposition 4 and the 841-box certificate remains outside Lean.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0005",
+      "review_file": "reviews/jovs-2026-0005.json",
+      "severity": "HIGH",
+      "category": "ENDOGENY",
+      "line_or_file": "main.tex:54; references.bib:19-24",
+      "summary": "The paper cites Dun26PP8, the same-author companion submitted as jovs-2026-0004 in the same single-author founding issue, creating an intra-issue self-citation dependency.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0006",
+      "review_file": "reviews/jovs-2026-0006.json",
+      "severity": "MED",
+      "category": "METADATA",
+      "line_or_file": "SHA256SUMS.txt:5; CHANGELOG.md:5",
+      "summary": "SHA256SUMS.txt lists .github/FUNDING.yml with digest 2a04eb26d27c, but that file is absent from the staged article directory; shasum reports 4/5 OK and one FAILED entry.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0006",
+      "review_file": "reviews/jovs-2026-0006.json",
+      "severity": "LOW",
+      "category": "CITATION",
+      "line_or_file": "README.md:7; ZarankiewiczK22.lean:417-470",
+      "summary": "KST and Reiman bounds are named without a references.bib or any author, year or identifier record for the prior art.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0006",
+      "review_file": "reviews/jovs-2026-0006.json",
+      "severity": "LOW",
+      "category": "METADATA",
+      "line_or_file": "README.md:1-37",
+      "summary": "No MANIFEST.md, main.tex or references.bib is staged, and the README Verification section omits the commit pin and the shasum check command.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0006",
+      "review_file": "reviews/jovs-2026-0006.json",
+      "severity": "MED",
+      "category": "ENDOGENY",
+      "line_or_file": "README.md:1-3",
+      "summary": "Founding Issue 1 is single-author across all ten articles and this Lean package has no independent author or contributor.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0007",
+      "review_file": "reviews/jovs-2026-0007.json",
+      "severity": "MED",
+      "category": "SCOPE",
+      "line_or_file": "README.md:20-22; ChristophersenCounterexamples.lean:166-169",
+      "summary": "The Lean file certifies finite Gaussian-binomial, rank-count and integer invariant identities only; the commutative-algebraic derivation and jet-rank proofs of arXiv:2612.44121 remain outside Lean, and christophersen_part_i_disproved is an integer inequality rather than a derived disproof.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0007",
+      "review_file": "reviews/jovs-2026-0007.json",
+      "severity": "LOW",
+      "category": "METADATA",
+      "line_or_file": "README.md:1-27; SHA256SUMS.txt:1-4",
+      "summary": "No MANIFEST.md, main.tex or references.bib is staged; the citation to arXiv:2612.44121 appears only in the README and Lean header comment.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0007",
+      "review_file": "reviews/jovs-2026-0007.json",
+      "severity": "LOW",
+      "category": "CITATION",
+      "line_or_file": "README.md:3; ChristophersenCounterexamples.lean:3-8",
+      "summary": "The prior-art paper is cited inline by arXiv identifier and author name without a formal bibliography entry.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0007",
+      "review_file": "reviews/jovs-2026-0007.json",
+      "severity": "MED",
+      "category": "ENDOGENY",
+      "line_or_file": "CHANGELOG.md:5-8",
+      "summary": "Founding Issue 1 is single-author across all ten articles, and this package formalizes an external paper without any independent co-author or authorial verification.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0008",
+      "review_file": "reviews/jovs-2026-0008.json",
+      "severity": "MED",
+      "category": "PROOF_HYGIENE",
+      "line_or_file": "EverettReedCounterexample.lean:344-386; README.md:27",
+      "summary": "checkIndP6 has no soundness bridge lemma analogous to isIndP4_of_check; the README admits it is checked by inspection, so the boolean check in g3_all_nonedges_have_odd_path_b0 does not formally establish an induced length-5 path.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0008",
+      "review_file": "reviews/jovs-2026-0008.json",
+      "severity": "LOW",
+      "category": "PROOF_HYGIENE",
+      "line_or_file": "EverettReedCounterexample.lean:368-372",
+      "summary": "The docstring above g3_twoEdges_exact still states 2 * |E(G_3)| = 300 and |E(G_3)| = 150 while the proved theorem is degreeSum 3 = 240, that is 120 edges.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0008",
+      "review_file": "reviews/jovs-2026-0008.json",
+      "severity": "LOW",
+      "category": "PROOF_HYGIENE",
+      "line_or_file": "EverettReedCounterexample.lean:380-386; README.md:22",
+      "summary": "The exhaustive check covers only pairs with the first vertex in B_0 (8 x 24 = 192 pairs); extension to all vertex pairs via gnAdj_rot_aut is prose rather than a Lean theorem.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0008",
+      "review_file": "reviews/jovs-2026-0008.json",
+      "severity": "MED",
+      "category": "SCOPE",
+      "line_or_file": "README.md:24-31",
+      "summary": "Membership of G_n in the target graph class (no odd hole, antihole or odd prism) and perfect contractility of every proper induced subgraph remain outside Lean despite the counterexample headline.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0008",
+      "review_file": "reviews/jovs-2026-0008.json",
+      "severity": "LOW",
+      "category": "METADATA",
+      "line_or_file": "README.md:1-40; SHA256SUMS.txt:1-4",
+      "summary": "No MANIFEST.md, main.tex or references.bib is staged; the arXiv:2612.39609 citation lives only in the README and Lean header.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0008",
+      "review_file": "reviews/jovs-2026-0008.json",
+      "severity": "MED",
+      "category": "ENDOGENY",
+      "line_or_file": "CHANGELOG.md:5-8",
+      "summary": "Founding Issue 1 is single-author across all ten articles, with no independent contributor or authorial check.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0009",
+      "review_file": "reviews/jovs-2026-0009.json",
+      "severity": "LOW",
+      "category": "PROOF_HYGIENE",
+      "line_or_file": "LovaszPlummerCounterexample.lean:89; README.md:7",
+      "summary": "The reference build emits one unused-variable warning for hr at line 89 in widthW_le_2rm, as documented in README and CHANGELOG.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0009",
+      "review_file": "reviews/jovs-2026-0009.json",
+      "severity": "HIGH",
+      "category": "SCOPE",
+      "line_or_file": "LovaszPlummerCounterexample.lean:342-405; README.md:20-22",
+      "summary": "The theorem named lovasz_plummer_refuted is a pure Nat arithmetic inequality over abstract parameters r, br, q and C; no graph, matching, odd-order gadget B or M(G_m) <= upperM inequality is defined in Lean, so the name overclaims a graph-level refutation.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0009",
+      "review_file": "reviews/jovs-2026-0009.json",
+      "severity": "MED",
+      "category": "SCOPE",
+      "line_or_file": "LovaszPlummerCounterexample.lean:16-30",
+      "summary": "odd_cut_parity and dirac_matching_contradiction are arithmetic restatements that assume the graph counting identities as hypotheses rather than deriving them from graph definitions.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0009",
+      "review_file": "reviews/jovs-2026-0009.json",
+      "severity": "LOW",
+      "category": "METADATA",
+      "line_or_file": "README.md:1-33; SHA256SUMS.txt:1-4",
+      "summary": "No MANIFEST.md, main.tex or references.bib is staged; the arXiv:2612.37189 citation appears only in the README and Lean header.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0009",
+      "review_file": "reviews/jovs-2026-0009.json",
+      "severity": "MED",
+      "category": "ENDOGENY",
+      "line_or_file": "CHANGELOG.md:5-8",
+      "summary": "Founding Issue 1 is single-author across all ten articles, with no independent author or contributor.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0010",
+      "review_file": "reviews/jovs-2026-0010.json",
+      "severity": "MED",
+      "category": "METADATA",
+      "line_or_file": "SHA256SUMS.txt:1; CHANGELOG.md:7",
+      "summary": "SHA256SUMS.txt lists .github/FUNDING.yml with digest 2a04eb26d27c, but the file is absent from the staged article directory; shasum reports 4/5 OK and one FAILED entry.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0010",
+      "review_file": "reviews/jovs-2026-0010.json",
+      "severity": "MED",
+      "category": "PROOF_HYGIENE",
+      "line_or_file": "ViterboEqCounterexamples.lean:267-285; README.md:28",
+      "summary": "all6_combinatorial_certificates checks only Example 1, 2, 3, 4 and 6 tuples for the facet-count conjunction; Example 5 is absent despite the name all6 and the six-count README list, with sharing tables with Example 1 asserted only in prose.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0010",
+      "review_file": "reviews/jovs-2026-0010.json",
+      "severity": "MED",
+      "category": "SCOPE",
+      "line_or_file": "README.md:24-32",
+      "summary": "The Lean file certifies finite integer, interval-enclosure and boolean table claims only; symplectic geometry, closed characteristics, Zoll characterization, Niven theorem and real analytic IVT remain outside Lean.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0010",
+      "review_file": "reviews/jovs-2026-0010.json",
+      "severity": "LOW",
+      "category": "METADATA",
+      "line_or_file": "README.md:1-52; SHA256SUMS.txt:1-5",
+      "summary": "No MANIFEST.md, main.tex or references.bib is staged; the arXiv:2612.42572v1 citation appears only in the README and Lean header.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    },
+    {
+      "article_id": "jovs-2026-0010",
+      "review_file": "reviews/jovs-2026-0010.json",
+      "severity": "MED",
+      "category": "ENDOGENY",
+      "line_or_file": "CHANGELOG.md:3-8",
+      "summary": "Founding Issue 1 is single-author across all ten articles, with no independent author or contributor.",
+      "confirmed_by_ci": "awaiting_author_response",
+      "confirmed_by_human": "awaiting_author_response"
+    }
+  ]
+}

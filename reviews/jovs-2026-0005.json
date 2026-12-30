@@ -1,0 +1,53 @@
+{
+  "id": "jovs-2026-0005",
+  "verdict": "MINOR_REVISION",
+  "reviewer_type": "AI",
+  "reviewer_model": "deepseek-flash (V4.1)",
+  "reviewed_at": "2026-12-30T04:15:00Z",
+  "gates": {
+    "sha256_ok": true,
+    "lean_zero_sorry_code": false,
+    "citations_checked": true,
+    "scope_disclosed": true,
+    "repro_recipe_present": true
+  },
+  "defects_found": [
+    {
+      "severity": "MED",
+      "category": "METADATA",
+      "summary": "The JSON certificate records elapsed_s 262.23 while REPORT.md states 215.57s from an earlier run; the package cites the JSON value but the upstream report text is still inconsistent.",
+      "line_or_file": "MANIFEST.md:9; main.tex:58,80"
+    },
+    {
+      "severity": "MED",
+      "category": "PROOF_HYGIENE",
+      "summary": "main.tex describes q_spread_cost_ge_one as the integer-scaled proof of equation (1), but the staged Package contains no Lean definitions of q-spreadness, cover or cost, so that formalization claim is not auditable and overstates a likely arithmetic cancellation lemma.",
+      "line_or_file": "main.tex:54-56"
+    },
+    {
+      "severity": "MED",
+      "category": "METADATA",
+      "summary": "RobustSunflowerC6.lean, certify_robust_sf_c6.py and cert_robust_sf_c6.json are not staged; the 147-line scan, float-free check and 841-box rerun cannot be independently verified from the article directory.",
+      "line_or_file": "MANIFEST.md:13-22; SHA256SUMS.txt:1-4"
+    },
+    {
+      "severity": "MED",
+      "category": "SCOPE",
+      "summary": "The Lean layer is limited to q-spread cost, rational arithmetic, tail thresholds and generic DP soundness; the probabilistic reduction relies on Bell Proposition 4 and the 841-box certificate remains outside Lean.",
+      "line_or_file": "main.tex:63,80"
+    },
+    {
+      "severity": "HIGH",
+      "category": "ENDOGENY",
+      "summary": "The paper cites Dun26PP8, the same-author companion submitted as jovs-2026-0004 in the same single-author founding issue, creating an intra-issue self-citation dependency.",
+      "line_or_file": "main.tex:54; references.bib:19-24"
+    }
+  ],
+  "strengths": [
+    "The q-spread cover-cost observation is simple and well motivated, with an explicit c <= 6 and natural-log value stated up front.",
+    "The article clearly extends the Robust Sunflower Lemma to all epsilon in (0, 1) and separates its claim from Rao Lemma 2.",
+    "It openly states the 215.57s versus 262.23s timing mismatch and the reliance on Bell Proposition 4.",
+    "The Lean core theorem list and the zero-float 60-digit decimal certificate scope are both itemized."
+  ],
+  "summary": "The c <= 6 q-spread and robust sunflower result is motivated cleanly and accompanied by explicit timing and hybrid-scope disclosures. Revision should reconcile the upstream timing text, avoid overstating the q-spread Lean lemma without staged definitions, stage the Lean and certificate artifacts, and address the intra-issue self-citation."
+}

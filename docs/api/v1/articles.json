@@ -1,0 +1,1566 @@
+{
+  "generated_at": "2026-12-30T04:26:10Z",
+  "journal": {
+    "name": "Journal of Open Verified Science",
+    "abbrev": "JOVS",
+    "url": "https://staccdotsol.github.io/jovs",
+    "repo": "https://github.com/staccDOTsol/jovs",
+    "license": "CC-BY-4.0",
+    "code_license": "MIT",
+    "apc_usd": 0,
+    "founding_date": "2026-12-30",
+    "founding_editor": {
+      "name": "Jarett Dunn",
+      "handle": "@staccoverflow",
+      "role": "Founding Editor-in-Chief & Publisher"
+    },
+    "external_board_status": "RECRUITING_0_OF_5",
+    "issn_status": "READY_TO_FILE_US_ISSN_UPLINK",
+    "issn": null,
+    "doi_prefix_status": "PENDING_CROSSREF_MEMBERSHIP",
+    "doi_prefix": null,
+    "crossref_schema": "5.3.1",
+    "volume": 1,
+    "issue": 1
+  },
+  "count": 10,
+  "articles": [
+    {
+      "id": "jovs-2026-0001",
+      "title": "Unconditional Linear Lower Bound sat^*(n, N) >= n + 3 for All n >= 3: A Standalone Lean 4.37.1 Formalization",
+      "author": "Jarett Dunn",
+      "authors": [
+        {
+          "name": "Jarett Dunn",
+          "given": "Jarett",
+          "surname": "Dunn",
+          "handle": "@staccoverflow",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "kind": "PROOF",
+      "status": "REVISION",
+      "status_raw": "MINOR_REVISION",
+      "headline": "4,543 lines, 178 theorems, zero imports, n + 3 lower bound for all n >= 3",
+      "abstract": "We present a complete, standalone, zero-import Lean 4.37.1 formalization proving that the induced poset saturation number of the four-element N-poset in the Boolean lattice satisfies the unconditional linear lower bound n + 3 for every dimension n at least 3. This removes the factor-of-two outside-witness loss from our earlier component-aware bound ceil((n + 6) / 2), unconditionally improves the (n + 6) / 4 lower bound of Ivan and Wang (2025) by a factor of 4.0, achieves exactness at n = 3 where the minimum size is 6, and exceeds the threshold n + 1 by 2 for all n at least 3. The entire formalization spans 4,543 lines and 178 theorems with zero external imports, zero Mathlib or Std dependencies, zero custom axioms, zero sorry placeholders, and zero native kernel-bypass tactics. We provide complete artifact checksums, theorem-to-axiom mappings, and prior-art credits; the upper bound 2n of Ferrara et al. (2017) is cited as prior art and not formalized here, and the exact value for n at least 4 remains open.",
+      "abstract_short": "We present a complete, standalone, zero-import Lean 4.37.1 formalization proving that the induced poset saturation number of the four-element N-poset in the Boolean lattice sati...",
+      "defects": 3,
+      "defects_known": true,
+      "defect_label": "3 defects",
+      "gates": {
+        "lean": {
+          "status": "REMOTE",
+          "detail": "pinned upstream Lean files: NSatN3.lean; local Lean compile not run, checksums verified from MANIFEST.md"
+        },
+        "sha256": {
+          "status": "PASS",
+          "detail": "4/4 local SHA-256 entries match"
+        },
+        "jats": {
+          "status": "PASS",
+          "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"
+        },
+        "ai_review": {
+          "status": "REVIEWED",
+          "detail": "1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"
+        },
+        "citations": {
+          "status": "PASS",
+          "detail": "5 BibTeX reference entries in references.bib"
+        }
+      },
+      "doi": null,
+      "doi_status": "PENDING_CROSSREF_MEMBERSHIP",
+      "pdf_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0001/main.pdf",
+      "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0001/",
+      "site_path": "articles/jovs-2026-0001/",
+      "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0001/article.xml",
+      "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0001/citation.bib",
+      "github_url": "https://github.com/staccDOTsol/n-poset-saturation-n3-lean",
+      "commit": "37b72028d7a45b25086a7c95d0c4953e400ad455",
+      "references_count": 5,
+      "local_lean_files": [],
+      "lean_theorems": 0,
+      "checksum_summary": {
+        "listed": 4,
+        "verified": 4,
+        "missing": 0,
+        "mismatch": 0
+      },
+      "review_count": 1,
+      "published_date": "2026-12-30",
+      "license": "MIT",
+      "checksums": [
+        {
+          "file": "MANIFEST.md",
+          "declared": "985b476e91922052ecc9718930d924d8966e32e33d9ac922065b76bad7608fa8",
+          "actual": "985b476e91922052ecc9718930d924d8966e32e33d9ac922065b76bad7608fa8",
+          "status": "OK",
+          "bytes": 2061
+        },
+        {
+          "file": "main.pdf",
+          "declared": "d98028a98a10ab5537bac4c9e554cfb23e9f7fdfe42956cfd00f3f9efccc8ad9",
+          "actual": "d98028a98a10ab5537bac4c9e554cfb23e9f7fdfe42956cfd00f3f9efccc8ad9",
+          "status": "OK",
+          "bytes": 87368
+        },
+        {
+          "file": "main.tex",
+          "declared": "5a74887b8730adc2893c63a8008e48f75eecb569ebeaf6df42b54d1a888b997d",
+          "actual": "5a74887b8730adc2893c63a8008e48f75eecb569ebeaf6df42b54d1a888b997d",
+          "status": "OK",
+          "bytes": 8937
+        },
+        {
+          "file": "references.bib",
+          "declared": "3f697a3f01bb0f0bc9e6b92079b35248dccc29ac44544ce2bcc15a007a7e82a5",
+          "actual": "3f697a3f01bb0f0bc9e6b92079b35248dccc29ac44544ce2bcc15a007a7e82a5",
+          "status": "OK",
+          "bytes": 1525
+        }
+      ],
+      "reviews": [
+        {
+          "source_file": "reviews/jovs-2026-0001.json",
+          "status": "REVISION",
+          "reviewer": "AI reviewer (deepseek-flash (V4.1))",
+          "claim_owner": "UNDISCLOSED",
+          "model_family": "deepseek-flash (V4.1)",
+          "author_model_family": "UNDISCLOSED",
+          "reviewer_type": "AI",
+          "cross_family": "UNDISCLOSED_AUTHOR_FAMILY",
+          "defect_count": 3,
+          "defects_known": true,
+          "summary": "The paper gives a clear standalone Lean claim for sat*(n, N) >= n + 3 with explicit artifact metadata and honest prior-art scope. Required revision is limited to live bibliography metadata, staging the Lean source for independent scanning, and addressing founding-issue endogeny.",
+          "findings": [
+            "[MED/CITATION] FKK17, FPST22 and IW25 use placeholder titles of the form Prior art on ... and surname-only author lists with explicit verify-before-submission notes; exact titles and initials need live record checks. (source: references.bib:1-39)",
+            "[MED/METADATA] The staged package contains only MANIFEST.md, main.pdf, main.tex and references.bib; NSatN3.lean is absent, so the zero-import, zero-sorry, 178-theorem and axiom-footprint claims cannot be scanned from the staged artifact and rest on upstream attestation. (source: MANIFEST.md:23-24; SHA256SUMS.txt:1-4)",
+            "[MED/ENDOGENY] Founding Issue 1 is single-author across all ten articles and this paper cites the author own earlier NSatLower.lean package as Dun26N2, leaving no independent author, citation or editorial check. (source: main.tex:22-33; references.bib:41-45)"
+          ],
+          "strengths": [
+            "States the exact theorem scope clearly, including that the 2n upper bound is prior art and that n >= 4 remains open.",
+            "Provides a concrete pinned commit, file digests, theorem-to-axiom mapping and clone-check-compile reproduction recipe.",
+            "Discloses the component-aware predecessor bound and the Section 10 strengthening without hiding the factor-of-two issue.",
+            "Reports exactness at n = 3 and no Mathlib or Std dependency in the stated Lean artifact."
+          ],
+          "checks": {
+            "sha256_ok": true,
+            "lean_zero_sorry_code": false,
+            "citations_checked": false,
+            "scope_disclosed": true,
+            "repro_recipe_present": true
+          },
+          "reviewed_at": "2026-12-30T04:15:00Z",
+          "editor_of_record": "NOT_RECORDED_IN_REVIEW_FILE",
+          "status_raw": "MINOR_REVISION"
+        }
+      ],
+      "repositories": [
+        "https://github.com/staccDOTsol/n-poset-saturation-n3-lean"
+      ],
+      "commits": [
+        "37b72028d7a45b25086a7c95d0c4953e400ad455"
+      ],
+      "upstream_lean_files": [
+        "NSatN3.lean"
+      ],
+      "lean_reports": []
+    },
+    {
+      "id": "jovs-2026-0002",
+      "title": "Universal Linear Lower Bound n + 1 for Induced Saturation of A_k ⊕ P and P ⊕ A_k: A Standalone Lean 4.37.1 Formalization",
+      "author": "Jarett Dunn",
+      "authors": [
+        {
+          "name": "Jarett Dunn",
+          "given": "Jarett",
+          "surname": "Dunn",
+          "handle": "@staccoverflow",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "kind": "PROOF",
+      "status": "REVISION",
+      "status_raw": "MINOR_REVISION",
+      "headline": "1,088 lines, 46 theorems, zero imports, universal n + 1 induced saturation bound",
+      "abstract": "We present a standalone, zero-import Lean 4.37.1 formalization proving the universal linear lower bound n + 1 for the induced poset saturation number of every one-sided linear sum of an antichain of size at least 2 with an arbitrary finite poset P (including the empty poset), in both orientations, inside the n-dimensional Boolean lattice for every n at least 1. This unified covering-pair argument handles all fork posets, dual forks, complete bipartite posets with at least one part of size at least 2, antichains of size at least 2, and complete multipartite posets with top or bottom layer of size at least 2 with zero case analysis on P. It improves the general (n + 1) / 9 bound of Ivan and Jaffe (2025, Theorem 13) by a factor of 9.0, our earlier ceil((n + 1) / 3) bound by a factor of 3.0, and the n / 2 bound of Brownlie and Jaffe (2025) for three-prong forks by a factor of 2.0. The Lean 4.37.1 artifact comprises 1,088 lines and 46 theorems with zero external imports, zero custom axioms, zero sorry placeholders, and zero native kernel-bypass tactics.",
+      "abstract_short": "We present a standalone, zero-import Lean 4.37.1 formalization proving the universal linear lower bound n + 1 for the induced poset saturation number of every one-sided linear s...",
+      "defects": 4,
+      "defects_known": true,
+      "defect_label": "4 defects",
+      "gates": {
+        "lean": {
+          "status": "REMOTE",
+          "detail": "pinned upstream Lean files: AkPSat.lean; local Lean compile not run, checksums verified from MANIFEST.md"
+        },
+        "sha256": {
+          "status": "PASS",
+          "detail": "4/4 local SHA-256 entries match"
+        },
+        "jats": {
+          "status": "PASS",
+          "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"
+        },
+        "ai_review": {
+          "status": "REVIEWED",
+          "detail": "1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"
+        },
+        "citations": {
+          "status": "PASS",
+          "detail": "7 BibTeX reference entries in references.bib"
+        }
+      },
+      "doi": null,
+      "doi_status": "PENDING_CROSSREF_MEMBERSHIP",
+      "pdf_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0002/main.pdf",
+      "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0002/",
+      "site_path": "articles/jovs-2026-0002/",
+      "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0002/article.xml",
+      "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0002/citation.bib",
+      "github_url": "https://github.com/staccDOTsol/akp-poset-saturation-lean",
+      "commit": "dd987e161a42875f3112b3c7b02ed388349221d9",
+      "references_count": 7,
+      "local_lean_files": [],
+      "lean_theorems": 0,
+      "checksum_summary": {
+        "listed": 4,
+        "verified": 4,
+        "missing": 0,
+        "mismatch": 0
+      },
+      "review_count": 1,
+      "published_date": "2026-12-30",
+      "license": "MIT",
+      "checksums": [
+        {
+          "file": "MANIFEST.md",
+          "declared": "cd6bb3cc9253108f060f1a0903aa159999c22b4afc2870897eb95bcf76a92308",
+          "actual": "cd6bb3cc9253108f060f1a0903aa159999c22b4afc2870897eb95bcf76a92308",
+          "status": "OK",
+          "bytes": 2378
+        },
+        {
+          "file": "main.pdf",
+          "declared": "762c177feed560d7f0ab2a0f97ce5e89ef22d3d63687bd3474d40b42cb3a1fa6",
+          "actual": "762c177feed560d7f0ab2a0f97ce5e89ef22d3d63687bd3474d40b42cb3a1fa6",
+          "status": "OK",
+          "bytes": 74270
+        },
+        {
+          "file": "main.tex",
+          "declared": "2f4a357753fc260129d51492e5faf664b17c0ce0c1618daa93f1f6fd08871195",
+          "actual": "2f4a357753fc260129d51492e5faf664b17c0ce0c1618daa93f1f6fd08871195",
+          "status": "OK",
+          "bytes": 8746
+        },
+        {
+          "file": "references.bib",
+          "declared": "d79655f85a29430a7dab934290217e9ef742629bffdb0eb81bd7b3973b4f36c7",
+          "actual": "d79655f85a29430a7dab934290217e9ef742629bffdb0eb81bd7b3973b4f36c7",
+          "status": "OK",
+          "bytes": 1926
+        }
+      ],
+      "reviews": [
+        {
+          "source_file": "reviews/jovs-2026-0002.json",
+          "status": "REVISION",
+          "reviewer": "AI reviewer (deepseek-flash (V4.1))",
+          "claim_owner": "UNDISCLOSED",
+          "model_family": "deepseek-flash (V4.1)",
+          "author_model_family": "UNDISCLOSED",
+          "reviewer_type": "AI",
+          "cross_family": "UNDISCLOSED_AUTHOR_FAMILY",
+          "defect_count": 4,
+          "defects_known": true,
+          "summary": "The article states a clean universal n + 1 covering-pair theorem with well-defined scope and artifact metadata. Revision should fix live bibliography entries, stage AkPSat.lean for direct scanning, and mitigate single-author founding-issue endogeny.",
+          "findings": [
+            "[MED/CITATION] BJ25, FKK17 and BGJJ24 have surname-only author lists and placeholder titles with verify notes; exact titles and initials need live checks before submission. (source: references.bib:11-47)",
+            "[LOW/CITATION] Liu25 is dated 2024 in the bib year field while its note and the main text cite the 2025 Discrete Mathematics record; the year should be reconciled. (source: references.bib:50-55; main.tex:27)",
+            "[MED/METADATA] AkPSat.lean is not staged in the article directory; SHA256SUMS.txt covers only the four paper files, so the 1,088-line, 46-theorem and zero-sorry claims cannot be independently scanned from the package. (source: MANIFEST.md:23-24; SHA256SUMS.txt:1-4)",
+            "[MED/ENDOGENY] The founding issue is single-author throughout and this paper cites the author own earlier P1AkP2Sat package as Dun26P1, so no independent author or citation verification is present. (source: main.tex:21; references.bib:59-63)"
+          ],
+          "strengths": [
+            "The covering-pair theorem is described with a concrete zero-case-analysis mechanism and a clear order-duality step.",
+            "Specializations to V_k, Lambda_k, K_{r,s}, A_k and multipartite posets are itemized in a compact theorem table.",
+            "The prior-art table separates fixed-family bounds from the claimed universal A_k * P and P * A_k scope.",
+            "Pinned commit, checksums and a complete reproduction block are supplied in MANIFEST.md."
+          ],
+          "checks": {
+            "sha256_ok": true,
+            "lean_zero_sorry_code": false,
+            "citations_checked": false,
+            "scope_disclosed": true,
+            "repro_recipe_present": true
+          },
+          "reviewed_at": "2026-12-30T04:15:00Z",
+          "editor_of_record": "NOT_RECORDED_IN_REVIEW_FILE",
+          "status_raw": "MINOR_REVISION"
+        }
+      ],
+      "repositories": [
+        "https://github.com/staccDOTsol/akp-poset-saturation-lean"
+      ],
+      "commits": [
+        "dd987e161a42875f3112b3c7b02ed388349221d9"
+      ],
+      "upstream_lean_files": [
+        "AkPSat.lean"
+      ],
+      "lean_reports": []
+    },
+    {
+      "id": "jovs-2026-0003",
+      "title": "Exact Induced Saturation Numbers and Single-Point Spectra in 2D Hypergrids [t_1] x [t_2]: Standalone Lean 4.37.1 Proofs for N, D_2, V_2, Λ_2, and All Antichains A_k",
+      "author": "Jarett Dunn",
+      "authors": [
+        {
+          "name": "Jarett Dunn",
+          "given": "Jarett",
+          "surname": "Dunn",
+          "handle": "@staccoverflow",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "kind": "PROOF",
+      "status": "REVISION",
+      "status_raw": "MINOR_REVISION",
+      "headline": "5,632 lines, 194 theorems across 4 zero-import modules, exact 2D hypergrid formulas",
+      "abstract": "We determine exact closed formulas for the minimum induced poset saturation numbers of five core families in every two-dimensional hypergrid [t1] x [t2] and prove complete single-point saturation spectra (minimum equals maximum saturation number, sat* = SAT*) for all antichains Ak (k at least 2) as well as the fork V2 and dual fork Lambda2. Specifically, in [t1] x [t2] we prove sat*(N) = t1 + t2 for t1, t2 at least 2 (minimum only, not SAT*); sat*(D2) = t1 + t2 - 1 for t1, t2 at least 1 (minimum only, not SAT*); sat*(V2) = SAT*(V2) = sat*(Lambda2) = SAT*(Lambda2) = t1 + t2 - 1 for t1, t2 at least 1; and sat*(Ak) = SAT*(Ak) = (k - 1)(t1 + t2 - (k - 1)) when k - 1 is at most min(t1, t2), else t1 * t2. On square grids [t] x [t], these upgrade the general Omega(sqrt(n)) dichotomy lower bound of Ciceksiz, Falgas-Ravry, Lato, and Sharifzadeh (2026) to exact formulas, and the single-point antichain spectrum contrasts with the Boolean lattice where the spectrum splits for k at least 6. All four results are formalized end-to-end across four standalone, zero-import Lean 4.37.1 modules totaling 5,632 lines and 194 theorems with zero errors, zero warnings, zero sorry placeholders, and zero native kernel-bypass tactics.",
+      "abstract_short": "We determine exact closed formulas for the minimum induced poset saturation numbers of five core families in every two-dimensional hypergrid [t1] x [t2] and prove complete singl...",
+      "defects": 3,
+      "defects_known": true,
+      "defect_label": "3 defects",
+      "gates": {
+        "lean": {
+          "status": "REMOTE",
+          "detail": "pinned upstream Lean files: HypergridN2Exact.lean, HypergridD2_2DExact.lean, HypergridAk2DExact.lean, HypergridV2_2DExact.lean; local Lean compile not run, checksums verified from MANIFEST.md"
+        },
+        "sha256": {
+          "status": "PASS",
+          "detail": "4/4 local SHA-256 entries match"
+        },
+        "jats": {
+          "status": "PASS",
+          "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"
+        },
+        "ai_review": {
+          "status": "REVIEWED",
+          "detail": "1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"
+        },
+        "citations": {
+          "status": "PASS",
+          "detail": "3 BibTeX reference entries in references.bib"
+        }
+      },
+      "doi": null,
+      "doi_status": "PENDING_CROSSREF_MEMBERSHIP",
+      "pdf_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0003/main.pdf",
+      "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0003/",
+      "site_path": "articles/jovs-2026-0003/",
+      "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0003/article.xml",
+      "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0003/citation.bib",
+      "github_url": null,
+      "commit": "a8dc3ac68bc4ef8b9c379b8c598cb135e4d8f457",
+      "references_count": 3,
+      "local_lean_files": [],
+      "lean_theorems": 0,
+      "checksum_summary": {
+        "listed": 4,
+        "verified": 4,
+        "missing": 0,
+        "mismatch": 0
+      },
+      "review_count": 1,
+      "published_date": "2026-12-30",
+      "license": "MIT",
+      "checksums": [
+        {
+          "file": "MANIFEST.md",
+          "declared": "2864f6c3ae4906ea5e73f50955816fcb1e857a0ac10c361085556ec64c02afe7",
+          "actual": "2864f6c3ae4906ea5e73f50955816fcb1e857a0ac10c361085556ec64c02afe7",
+          "status": "OK",
+          "bytes": 3463
+        },
+        {
+          "file": "main.pdf",
+          "declared": "c96608abdcd582b9058ed3b92b428ab76caecab331c6b25a834b6d67021e3d1d",
+          "actual": "c96608abdcd582b9058ed3b92b428ab76caecab331c6b25a834b6d67021e3d1d",
+          "status": "OK",
+          "bytes": 92988
+        },
+        {
+          "file": "main.tex",
+          "declared": "61d1605340564028f6185047f8a2734095e48dfa6cb5ac085cd53b58cb3203d9",
+          "actual": "61d1605340564028f6185047f8a2734095e48dfa6cb5ac085cd53b58cb3203d9",
+          "status": "OK",
+          "bytes": 11931
+        },
+        {
+          "file": "references.bib",
+          "declared": "5ae8fb98eb2e92a998650d056ea10957abc2fbebc97bcbc107328e56552091ff",
+          "actual": "5ae8fb98eb2e92a998650d056ea10957abc2fbebc97bcbc107328e56552091ff",
+          "status": "OK",
+          "bytes": 743
+        }
+      ],
+      "reviews": [
+        {
+          "source_file": "reviews/jovs-2026-0003.json",
+          "status": "REVISION",
+          "reviewer": "AI reviewer (deepseek-flash (V4.1))",
+          "claim_owner": "UNDISCLOSED",
+          "model_family": "deepseek-flash (V4.1)",
+          "author_model_family": "UNDISCLOSED",
+          "reviewer_type": "AI",
+          "cross_family": "UNDISCLOSED_AUTHOR_FAMILY",
+          "defect_count": 3,
+          "defects_known": true,
+          "summary": "The paper presents exact 2D hypergrid formulas with a clear separation between minimum saturation and single-point spectrum claims. Revision should complete the two unfinished bibliography records, stage the four Lean sources for direct scan, and address founding-issue single-author endogeny.",
+          "findings": [
+            "[MED/CITATION] DI24 and IJ24D2 use placeholder titles and surname-only author lists with explicit verify-before-submission notes; complete records are still owed. (source: references.bib:9-21)",
+            "[MED/METADATA] No Lean source for the four hypergrid repositories is staged in the article directory; the 5,632-line, 194-theorem and zero-sorry claims rest solely on MANIFEST attestations and external digests. (source: MANIFEST.md:26-31; SHA256SUMS.txt:1-4)",
+            "[MED/ENDOGENY] All ten articles in Founding Issue 1, including this one, have the same single author with no independent contributor or authorial check. (source: main.tex:14-16; MANIFEST.md:3)"
+          ],
+          "strengths": [
+            "The article is unusually explicit about minimum-only results for N and D2 versus single-point spectra for A_k, V_2 and Lambda_2.",
+            "Four separate pinned repositories and their digests are grouped in a readable manifest table.",
+            "The Limitations section clearly lists higher-dimensional open problems and excludes unsupported SAT* claims.",
+            "The square-grid specializations and Boolean-lattice contrast are stated plainly."
+          ],
+          "checks": {
+            "sha256_ok": true,
+            "lean_zero_sorry_code": false,
+            "citations_checked": false,
+            "scope_disclosed": true,
+            "repro_recipe_present": true
+          },
+          "reviewed_at": "2026-12-30T04:15:00Z",
+          "editor_of_record": "NOT_RECORDED_IN_REVIEW_FILE",
+          "status_raw": "MINOR_REVISION"
+        }
+      ],
+      "repositories": [],
+      "commits": [
+        "a8dc3ac68bc4ef8b9c379b8c598cb135e4d8f457",
+        "19bfab1a86b520968cc0007e6c6045ff964da4b9",
+        "52c8d54bacdebf868a497fd11ee04754b4659478",
+        "923d8bc5c85f9906a59b908d714d9395149e1f91"
+      ],
+      "upstream_lean_files": [
+        "HypergridN2Exact.lean",
+        "HypergridD2_2DExact.lean",
+        "HypergridAk2DExact.lean",
+        "HypergridV2_2DExact.lean"
+      ],
+      "lean_reports": []
+    },
+    {
+      "id": "jovs-2026-0004",
+      "title": "An Explicit Constant K <= 8 for the Park-Pham / Kahn-Kalai Theorem with Optimal Convergence Rate",
+      "author": "Jarett Dunn",
+      "authors": [
+        {
+          "name": "Jarett Dunn",
+          "given": "Jarett",
+          "surname": "Dunn",
+          "handle": "@staccoverflow",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "kind": "PROOF",
+      "status": "ACCEPTED",
+      "status_raw": "ACCEPT_WITH_NOTES",
+      "headline": "K <= 8 (6.000x reduction vs Bell 2023 K = 48), 909-box zero-float Decimal certificate",
+      "abstract": "We sharpen the explicit universal constant in the optimal-convergence-rate form of the Park-Pham (Kahn-Kalai) threshold theorem from K = 48 (base-2 logarithm; Bell, 2023, Theorem 3) down to K = 8, a 6.000x reduction (natural-log constant at most 11.5416). For every integer l at least 1, every q in (0, 1), every eps in (0, 1), and every l-bounded finite hypergraph H that is not q-small, whenever p is at least min(1, 8 q log2(l / eps)), a p-biased random subset contains an edge of H with probability strictly greater than 1 - eps. Our sharpening replaces naive per-dyadic-level Markov budgets with a full legal-path halving-tree dynamic program exploiting the constraint that successive sizes satisfy l(i+1) at most floor(l(i) / 2), combined with exact singleton removal and adaptive zero-floor-loss step budgets. This computer-assisted proof combines a standalone, zero-import Lean 4.37.1 core formalization (139 lines, 10 of 11 theorems depending on zero axioms and 1 on standard axioms) with a zero-float, 60-digit directed-rounding Python Decimal full halving-tree dynamic-programming certificate covering 909 boxes (maximum failure-to-epsilon ratio 0.99999137 strictly below 1.0) on top of Bell's halving iteration. We explicitly note that Lean verifies the arithmetic, tail-threshold, and generic DP-soundness lemmas rather than the end-to-end probabilistic theorem or the 909-box DP table, credit Tran and Vu (2024) for K = 3.998 at fixed eps = 1/2, and retain our earlier K = 7 draft on hold pending full-tree closure of its Case 1 greedy-path assumption.",
+      "abstract_short": "We sharpen the explicit universal constant in the optimal-convergence-rate form of the Park-Pham (Kahn-Kalai) threshold theorem from K = 48 (base-2 logarithm; Bell, 2023, Theore...",
+      "defects": 6,
+      "defects_known": true,
+      "defect_label": "6 defects",
+      "gates": {
+        "lean": {
+          "status": "REMOTE",
+          "detail": "pinned upstream Lean files: ParkPhamK8.lean, ParkPhamK12.lean, ParkPhamK10.lean, ParkPhamK9.lean, ParkPhamK7.lean; local Lean compile not run, checksums verified from MANIFEST.md"
+        },
+        "sha256": {
+          "status": "PASS",
+          "detail": "4/4 local SHA-256 entries match"
+        },
+        "jats": {
+          "status": "PASS",
+          "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"
+        },
+        "ai_review": {
+          "status": "REVIEWED",
+          "detail": "1 review file(s); reviewer verdict ACCEPT_WITH_NOTES; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"
+        },
+        "citations": {
+          "status": "PASS",
+          "detail": "3 BibTeX reference entries in references.bib"
+        }
+      },
+      "doi": null,
+      "doi_status": "PENDING_CROSSREF_MEMBERSHIP",
+      "pdf_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0004/main.pdf",
+      "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0004/",
+      "site_path": "articles/jovs-2026-0004/",
+      "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0004/article.xml",
+      "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0004/citation.bib",
+      "github_url": "https://github.com/staccDOTsol/park-pham-k12",
+      "commit": "9a8ce288a861188bbb14b3c831eb440692be473b",
+      "references_count": 3,
+      "local_lean_files": [],
+      "lean_theorems": 0,
+      "checksum_summary": {
+        "listed": 4,
+        "verified": 4,
+        "missing": 0,
+        "mismatch": 0
+      },
+      "review_count": 1,
+      "published_date": "2026-12-30",
+      "license": "MIT",
+      "checksums": [
+        {
+          "file": "MANIFEST.md",
+          "declared": "8532b352342c2c884f75596c6b741a16992845536253e1d42099fe3fe3949a2b",
+          "actual": "8532b352342c2c884f75596c6b741a16992845536253e1d42099fe3fe3949a2b",
+          "status": "OK",
+          "bytes": 3692
+        },
+        {
+          "file": "main.pdf",
+          "declared": "06689bd35280ed64cd67caaf99268a9ba08c25701b53f0be005ee5ecc726c08d",
+          "actual": "06689bd35280ed64cd67caaf99268a9ba08c25701b53f0be005ee5ecc726c08d",
+          "status": "OK",
+          "bytes": 99791
+        },
+        {
+          "file": "main.tex",
+          "declared": "5a144e9a8bb0ff532d7214a997428ddc377215ce5c633725d94fadef9a9af2cb",
+          "actual": "5a144e9a8bb0ff532d7214a997428ddc377215ce5c633725d94fadef9a9af2cb",
+          "status": "OK",
+          "bytes": 9571
+        },
+        {
+          "file": "references.bib",
+          "declared": "f9660b10e805c915a3a405b5994eb54c12e172f6c4662ff78dca5e34b3850b3a",
+          "actual": "f9660b10e805c915a3a405b5994eb54c12e172f6c4662ff78dca5e34b3850b3a",
+          "status": "OK",
+          "bytes": 728
+        }
+      ],
+      "reviews": [
+        {
+          "source_file": "reviews/jovs-2026-0004.json",
+          "status": "ACCEPTED",
+          "reviewer": "AI reviewer (deepseek-flash (V4.1))",
+          "claim_owner": "UNDISCLOSED",
+          "model_family": "deepseek-flash (V4.1)",
+          "author_model_family": "UNDISCLOSED",
+          "reviewer_type": "AI",
+          "cross_family": "UNDISCLOSED_AUTHOR_FAMILY",
+          "defect_count": 6,
+          "defects_known": true,
+          "summary": "The headline K <= 8 result is presented with strong disclosure of the K = 7 HOLD, sibling Case 1 caveats, timing drift and hybrid verification boundary. Notes concern staging the Lean and certificate files, completing citation metadata and reducing the single-author issue endogeny.",
+          "findings": [
+            "[MED/SCOPE] K = 7 is explicitly on HOLD because its Case 1 uses a greedy-path assumption, and K = 9 and K = 10 carry the same unclosed Case 1 audit note; only K = 8 and K = 12 are claimed path-assumption-free. (source: MANIFEST.md:9; main.tex:51-54)",
+            "[MED/METADATA] The JSON output records elapsed_s 77.55 while the upstream repository README text cites 78.21s from an earlier run; the package prefers the JSON value but the source README remains unreconciled. (source: MANIFEST.md:10; main.tex:73)",
+            "[MED/METADATA] ParkPhamK8.lean, the Python certifier and the JSON certificate are not staged in the article directory; the 139-line scan, zero-float claim and 909-box rerun cannot be verified from package contents alone. (source: MANIFEST.md:13-24; SHA256SUMS.txt:1-4)",
+            "[MED/SCOPE] The Lean layer covers rational arithmetic, tail thresholds and generic DP soundness only; the probabilistic halving iteration relies on Bell Proposition 4 and the 909-box certificate sits outside Lean. (source: main.tex:69-79)",
+            "[LOW/CITATION] PP24 and TV24 use surname-only author lists with explicit verify-initials notes, and TV24 pairs a 2024 year with arXiv:2303.02144, which should be confirmed against the live record. (source: references.bib:1-27)",
+            "[MED/ENDOGENY] The founding issue is single-author throughout and this package is the companion target of the same-author cross-citation Dun26PP8 in jovs-2026-0005. (source: main.tex:1-21)"
+          ],
+          "strengths": [
+            "The full legal-path halving-tree DP removes the greedy-path assumption for the headline K = 8 bound and states the 909-box worst ratio.",
+            "The article openly records K = 7 HOLD, K = 9 and K = 10 Case 1 notes, and the earlier 78.21s versus 77.55s timing difference.",
+            "The hybrid boundary between Lean arithmetic and Bell-based probabilistic iteration is disclosed instead of presented as end-to-end Lean.",
+            "The Tran and Vu K = 3.998 fixed-epsilon result is distinguished from the all-epsilon theorem claimed here."
+          ],
+          "checks": {
+            "sha256_ok": true,
+            "lean_zero_sorry_code": false,
+            "citations_checked": false,
+            "scope_disclosed": true,
+            "repro_recipe_present": true
+          },
+          "reviewed_at": "2026-12-30T04:15:00Z",
+          "editor_of_record": "NOT_RECORDED_IN_REVIEW_FILE",
+          "status_raw": "ACCEPT_WITH_NOTES"
+        }
+      ],
+      "repositories": [
+        "https://github.com/staccDOTsol/park-pham-k12"
+      ],
+      "commits": [
+        "9a8ce288a861188bbb14b3c831eb440692be473b"
+      ],
+      "upstream_lean_files": [
+        "ParkPhamK8.lean",
+        "ParkPhamK12.lean",
+        "ParkPhamK10.lean",
+        "ParkPhamK9.lean",
+        "ParkPhamK7.lean"
+      ],
+      "lean_reports": []
+    },
+    {
+      "id": "jovs-2026-0005",
+      "title": "An Explicit Constant c <= 6 for the q-Spread Threshold and Robust Sunflower Lemma",
+      "author": "Jarett Dunn",
+      "authors": [
+        {
+          "name": "Jarett Dunn",
+          "given": "Jarett",
+          "surname": "Dunn",
+          "handle": "@staccoverflow",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "kind": "PROOF",
+      "status": "REVISION",
+      "status_raw": "MINOR_REVISION",
+      "headline": "c <= 6 for q-spread threshold and (gamma, eps)-robust sunflower, 841-box certificate",
+      "abstract": "We establish an explicit base-2 logarithmic constant c at most 6 (natural-log constant at most 8.6562) for the q-spread threshold theorem and, as an immediate corollary, for the Robust Sunflower Lemma across all set-size bounds k at least 1, all gamma in (0, 1), and all failure probabilities eps in (0, 1) without restricting to eps at most 1/2. Specifically, every family of at least (6 log2(k / eps) / gamma) raised to the power k finite sets of size at most k contains a (gamma, eps)-robust sunflower. This gives an explicit constant for Lemma 2 of Rao (2025), which stated an unspecified universal constant c greater than 1 for eps at most 1/2. The key structural observation is that any nonempty q-spread family has cover cost at least 1.000, doubling the Markov halving budget from 0.500 (general not q-small families) to 1.000. This computer-assisted proof combines a standalone, zero-import Lean 4.37.1 core formalization (147 lines, 10 of 11 theorems depending on zero axioms and 1 on standard axioms) with a zero-float, 60-digit directed-rounding Python Decimal full halving-tree dynamic-programming certificate covering 841 boxes (maximum failure-to-epsilon ratio 0.99989066 strictly below 1.0) with no greedy-path assumption. We explicitly note that Lean verifies the q-spread cost bound, rational arithmetic, tail-threshold, and generic DP-soundness lemmas rather than the end-to-end probabilistic theorem or the 841-box DP table.",
+      "abstract_short": "We establish an explicit base-2 logarithmic constant c at most 6 (natural-log constant at most 8.6562) for the q-spread threshold theorem and, as an immediate corollary, for the...",
+      "defects": 5,
+      "defects_known": true,
+      "defect_label": "5 defects",
+      "gates": {
+        "lean": {
+          "status": "REMOTE",
+          "detail": "pinned upstream Lean files: RobustSunflowerC6.lean; local Lean compile not run, checksums verified from MANIFEST.md"
+        },
+        "sha256": {
+          "status": "PASS",
+          "detail": "4/4 local SHA-256 entries match"
+        },
+        "jats": {
+          "status": "PASS",
+          "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"
+        },
+        "ai_review": {
+          "status": "REVIEWED",
+          "detail": "1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"
+        },
+        "citations": {
+          "status": "PASS",
+          "detail": "3 BibTeX reference entries in references.bib"
+        }
+      },
+      "doi": null,
+      "doi_status": "PENDING_CROSSREF_MEMBERSHIP",
+      "pdf_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0005/main.pdf",
+      "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0005/",
+      "site_path": "articles/jovs-2026-0005/",
+      "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0005/article.xml",
+      "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0005/citation.bib",
+      "github_url": "https://github.com/staccDOTsol/robust-sunflower-c6",
+      "commit": "5714615c43e39d9318388e7aadc936ab76c5baef",
+      "references_count": 3,
+      "local_lean_files": [],
+      "lean_theorems": 0,
+      "checksum_summary": {
+        "listed": 4,
+        "verified": 4,
+        "missing": 0,
+        "mismatch": 0
+      },
+      "review_count": 1,
+      "published_date": "2026-12-30",
+      "license": "MIT",
+      "checksums": [
+        {
+          "file": "MANIFEST.md",
+          "declared": "7cc75d2e5d60642c7d657eaee0eb25c66b4be8138a60bc78766968564b303b9e",
+          "actual": "7cc75d2e5d60642c7d657eaee0eb25c66b4be8138a60bc78766968564b303b9e",
+          "status": "OK",
+          "bytes": 2224
+        },
+        {
+          "file": "main.pdf",
+          "declared": "2200b449528746959a8e0a7880db47bdd46b23de088868f687fca9543395f50d",
+          "actual": "2200b449528746959a8e0a7880db47bdd46b23de088868f687fca9543395f50d",
+          "status": "OK",
+          "bytes": 92837
+        },
+        {
+          "file": "main.tex",
+          "declared": "165fbcb21c15d1cf2f8e94de53e0f56d380784a23bee52e574871c20bd959312",
+          "actual": "165fbcb21c15d1cf2f8e94de53e0f56d380784a23bee52e574871c20bd959312",
+          "status": "OK",
+          "bytes": 8034
+        },
+        {
+          "file": "references.bib",
+          "declared": "dbad762bd800b3289c869608b78c39c5e04b0c22beee93373b6db6c90a4417de",
+          "actual": "dbad762bd800b3289c869608b78c39c5e04b0c22beee93373b6db6c90a4417de",
+          "status": "OK",
+          "bytes": 646
+        }
+      ],
+      "reviews": [
+        {
+          "source_file": "reviews/jovs-2026-0005.json",
+          "status": "REVISION",
+          "reviewer": "AI reviewer (deepseek-flash (V4.1))",
+          "claim_owner": "UNDISCLOSED",
+          "model_family": "deepseek-flash (V4.1)",
+          "author_model_family": "UNDISCLOSED",
+          "reviewer_type": "AI",
+          "cross_family": "UNDISCLOSED_AUTHOR_FAMILY",
+          "defect_count": 5,
+          "defects_known": true,
+          "summary": "The c <= 6 q-spread and robust sunflower result is motivated cleanly and accompanied by explicit timing and hybrid-scope disclosures. Revision should reconcile the upstream timing text, avoid overstating the q-spread Lean lemma without staged definitions, stage the Lean and certificate artifacts, and address the intra-issue self-citation.",
+          "findings": [
+            "[MED/METADATA] The JSON certificate records elapsed_s 262.23 while REPORT.md states 215.57s from an earlier run; the package cites the JSON value but the upstream report text is still inconsistent. (source: MANIFEST.md:9; main.tex:58,80)",
+            "[MED/PROOF_HYGIENE] main.tex describes q_spread_cost_ge_one as the integer-scaled proof of equation (1), but the staged Package contains no Lean definitions of q-spreadness, cover or cost, so that formalization claim is not auditable and overstates a likely arithmetic cancellation lemma. (source: main.tex:54-56)",
+            "[MED/METADATA] RobustSunflowerC6.lean, certify_robust_sf_c6.py and cert_robust_sf_c6.json are not staged; the 147-line scan, float-free check and 841-box rerun cannot be independently verified from the article directory. (source: MANIFEST.md:13-22; SHA256SUMS.txt:1-4)",
+            "[MED/SCOPE] The Lean layer is limited to q-spread cost, rational arithmetic, tail thresholds and generic DP soundness; the probabilistic reduction relies on Bell Proposition 4 and the 841-box certificate remains outside Lean. (source: main.tex:63,80)",
+            "[HIGH/ENDOGENY] The paper cites Dun26PP8, the same-author companion submitted as jovs-2026-0004 in the same single-author founding issue, creating an intra-issue self-citation dependency. (source: main.tex:54; references.bib:19-24)"
+          ],
+          "strengths": [
+            "The q-spread cover-cost observation is simple and well motivated, with an explicit c <= 6 and natural-log value stated up front.",
+            "The article clearly extends the Robust Sunflower Lemma to all epsilon in (0, 1) and separates its claim from Rao Lemma 2.",
+            "It openly states the 215.57s versus 262.23s timing mismatch and the reliance on Bell Proposition 4.",
+            "The Lean core theorem list and the zero-float 60-digit decimal certificate scope are both itemized."
+          ],
+          "checks": {
+            "sha256_ok": true,
+            "lean_zero_sorry_code": false,
+            "citations_checked": true,
+            "scope_disclosed": true,
+            "repro_recipe_present": true
+          },
+          "reviewed_at": "2026-12-30T04:15:00Z",
+          "editor_of_record": "NOT_RECORDED_IN_REVIEW_FILE",
+          "status_raw": "MINOR_REVISION"
+        }
+      ],
+      "repositories": [
+        "https://github.com/staccDOTsol/robust-sunflower-c6"
+      ],
+      "commits": [
+        "5714615c43e39d9318388e7aadc936ab76c5baef"
+      ],
+      "upstream_lean_files": [
+        "RobustSunflowerC6.lean"
+      ],
+      "lean_reports": []
+    },
+    {
+      "id": "jovs-2026-0006",
+      "title": "Zarankiewicz Problem z(m, n; 2, 2) in Zero-Import Lean 4",
+      "author": "Jarett Dunn",
+      "authors": [
+        {
+          "name": "Jarett Dunn",
+          "given": "Jarett",
+          "surname": "Dunn",
+          "handle": "@staccoverflow",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "kind": "PROOF",
+      "status": "REVISION",
+      "status_raw": "MINOR_REVISION",
+      "headline": "Exact prime family z(p^2+p+1) = (p+1)(p^2+p+1), 38 theorems, 0 imports",
+      "abstract": "Standalone zero-import Lean 4.37.1 formalization of the Kovari-Sos-Turan quadratic upper bound for K_{2,2}-free 0-1 matrices, the Reiman projective-plane upper bound for all q, and an explicit PG(2, p) incidence construction proving exact z(p^2 + p + 1, p^2 + p + 1; 2, 2) = (p + 1)(p^2 + p + 1) for every prime p. The file contains 38 theorems, zero imports, zero sorry, zero native_decide, and zero custom axioms; all 10 headline theorems depend on at most [propext, Classical.choice, Quot.sound]. Determining exact z(n, n; 2, 2) for general non-prime-power n remains open.",
+      "abstract_short": "Standalone zero-import Lean 4.37.1 formalization of the Kovari-Sos-Turan quadratic upper bound for K_{2,2}-free 0-1 matrices, the Reiman projective-plane upper bound for all q,...",
+      "defects": 4,
+      "defects_known": true,
+      "defect_label": "4 defects",
+      "gates": {
+        "lean": {
+          "status": "PASS",
+          "detail": "1 local Lean file(s), 38 theorems, 0 banned statements after comment strip"
+        },
+        "sha256": {
+          "status": "PASS",
+          "detail": "5/5 local SHA-256 entries match"
+        },
+        "jats": {
+          "status": "PASS",
+          "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"
+        },
+        "ai_review": {
+          "status": "REVIEWED",
+          "detail": "1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"
+        },
+        "citations": {
+          "status": "NONE",
+          "detail": "no local references.bib supplied; citation.bib still generated for the article"
+        }
+      },
+      "doi": null,
+      "doi_status": "PENDING_CROSSREF_MEMBERSHIP",
+      "pdf_url": null,
+      "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0006/",
+      "site_path": "articles/jovs-2026-0006/",
+      "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0006/article.xml",
+      "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0006/citation.bib",
+      "github_url": "https://github.com/staccDOTsol/zarankiewicz-k22-lean",
+      "commit": "aed75fcaa0edd1a987f39b1e3a1e7a372a81d3f5",
+      "references_count": 0,
+      "local_lean_files": [
+        "ZarankiewiczK22.lean"
+      ],
+      "lean_theorems": 38,
+      "checksum_summary": {
+        "listed": 5,
+        "verified": 5,
+        "missing": 0,
+        "mismatch": 0
+      },
+      "review_count": 1,
+      "published_date": "2026-12-30",
+      "license": "MIT",
+      "checksums": [
+        {
+          "file": "ZarankiewiczK22.lean",
+          "declared": "137ca4266d7ed39ff2b5fb55515902184214a284b0c88758049708fa6b324d6e",
+          "actual": "137ca4266d7ed39ff2b5fb55515902184214a284b0c88758049708fa6b324d6e",
+          "status": "OK",
+          "bytes": 52162
+        },
+        {
+          "file": "README.md",
+          "declared": "427fa85f10bfd865af8308ff492cd7d07b884b82519f0363e93a15cd736b85f7",
+          "actual": "427fa85f10bfd865af8308ff492cd7d07b884b82519f0363e93a15cd736b85f7",
+          "status": "OK",
+          "bytes": 2281
+        },
+        {
+          "file": "CHANGELOG.md",
+          "declared": "1923c6801c27fd989b35dff6a3b2108b97b4e36f39d5933ce192617dca38752e",
+          "actual": "1923c6801c27fd989b35dff6a3b2108b97b4e36f39d5933ce192617dca38752e",
+          "status": "OK",
+          "bytes": 690
+        },
+        {
+          "file": "LICENSE",
+          "declared": "d9456ea200594b8599dc726f8c7aeaab3e4216c35bb96763a5e2bc5e1b790a46",
+          "actual": "d9456ea200594b8599dc726f8c7aeaab3e4216c35bb96763a5e2bc5e1b790a46",
+          "status": "OK",
+          "bytes": 1085
+        },
+        {
+          "file": ".github/FUNDING.yml",
+          "declared": "2a04eb26d27c8fbfd311fc954638119205e07b6e3bb486a55cfce38dce4bfe51",
+          "actual": "2a04eb26d27c8fbfd311fc954638119205e07b6e3bb486a55cfce38dce4bfe51",
+          "status": "OK",
+          "bytes": 22
+        }
+      ],
+      "reviews": [
+        {
+          "source_file": "reviews/jovs-2026-0006.json",
+          "status": "REVISION",
+          "reviewer": "AI reviewer (deepseek-flash (V4.1))",
+          "claim_owner": "UNDISCLOSED",
+          "model_family": "deepseek-flash (V4.1)",
+          "author_model_family": "UNDISCLOSED",
+          "reviewer_type": "AI",
+          "cross_family": "UNDISCLOSED_AUTHOR_FAMILY",
+          "defect_count": 4,
+          "defects_known": true,
+          "summary": "The package supplies a clean zero-import Lean treatment of KST and Reiman bounds with an exact prime family and clear scope limits. Revision must restore the missing .github/FUNDING.yml entry or remove it from SHA256SUMS.txt, add formal citations, and address single-author issue endogeny.",
+          "findings": [
+            "[MED/METADATA] SHA256SUMS.txt lists .github/FUNDING.yml with digest 2a04eb26d27c, but that file is absent from the staged article directory; shasum reports 4/5 OK and one FAILED entry. (source: SHA256SUMS.txt:5; CHANGELOG.md:5)",
+            "[LOW/CITATION] KST and Reiman bounds are named without a references.bib or any author, year or identifier record for the prior art. (source: README.md:7; ZarankiewiczK22.lean:417-470)",
+            "[LOW/METADATA] No MANIFEST.md, main.tex or references.bib is staged, and the README Verification section omits the commit pin and the shasum check command. (source: README.md:1-37)",
+            "[MED/ENDOGENY] Founding Issue 1 is single-author across all ten articles and this Lean package has no independent author or contributor. (source: README.md:1-3)"
+          ],
+          "strengths": [
+            "The Lean file is self-contained with zero imports and a clean comment-free scan for sorry, admit, native_decide, axiom and set_option.",
+            "The headline theorem list covers universal KST and Reiman bounds plus an explicit PG(2, p) incidence construction for all primes p.",
+            "The README scope note clearly limits exactness to prime projective-plane sizes and leaves general non-prime-power n open.",
+            "Theorem statements are concrete and avoid hiding the finite over primes restriction."
+          ],
+          "checks": {
+            "sha256_ok": false,
+            "lean_zero_sorry_code": true,
+            "citations_checked": false,
+            "scope_disclosed": true,
+            "repro_recipe_present": true
+          },
+          "reviewed_at": "2026-12-30T04:15:00Z",
+          "editor_of_record": "NOT_RECORDED_IN_REVIEW_FILE",
+          "status_raw": "MINOR_REVISION"
+        }
+      ],
+      "repositories": [
+        "https://github.com/staccDOTsol/zarankiewicz-k22-lean"
+      ],
+      "commits": [
+        "aed75fcaa0edd1a987f39b1e3a1e7a372a81d3f5"
+      ],
+      "upstream_lean_files": [],
+      "lean_reports": [
+        {
+          "file": "ZarankiewiczK22.lean",
+          "lines": 1125,
+          "bytes": 52162,
+          "sha256": "137ca4266d7ed39ff2b5fb55515902184214a284b0c88758049708fa6b324d6e",
+          "theorems": 38,
+          "banned": {
+            "sorry": 0,
+            "admit": 0,
+            "native_decide": 0,
+            "axiom": 0
+          },
+          "banned_total": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "jovs-2026-0007",
+      "title": "Christophersen Counterexamples: Exact Finite Combinatorial and Invariant Certificates in Zero-Import Lean 4",
+      "author": "Jarett Dunn",
+      "authors": [
+        {
+          "name": "Jarett Dunn",
+          "given": "Jarett",
+          "surname": "Dunn",
+          "handle": "@staccoverflow",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "kind": "COUNTEREXAMPLE",
+      "status": "ACCEPTED",
+      "status_raw": "ACCEPT_WITH_NOTES",
+      "headline": "Finite certificates for 5 counterexamples and 2 equality cases, 13/15 zero-axiom",
+      "abstract": "Standalone zero-import Lean 4.37.1 formalization of the exact finite combinatorial, Gaussian-binomial, F_2 binary-matrix rank, and invariant certificates reported in arXiv:2612.44121 (Viktor Lopatkin, Jets, differential constants and vector fields on fat points: Counterexamples to Christophersen's conjecture). The file certifies F_2^7 and F_2^6 lattice counts, M_6(F_2) rank counts summing to 2^36, invariant identities for all five counterexamples and both equality cases, and connected-sum Delta-shift arithmetic. The file contains 15 theorems, zero imports, zero sorry, zero native_decide, and zero custom axioms. The commutative-algebraic derivation and jet-rank proofs remain outside Lean.",
+      "abstract_short": "Standalone zero-import Lean 4.37.1 formalization of the exact finite combinatorial, Gaussian-binomial, F_2 binary-matrix rank, and invariant certificates reported in arXiv:2612....",
+      "defects": 4,
+      "defects_known": true,
+      "defect_label": "4 defects",
+      "gates": {
+        "lean": {
+          "status": "PASS",
+          "detail": "1 local Lean file(s), 15 theorems, 0 banned statements after comment strip"
+        },
+        "sha256": {
+          "status": "PASS",
+          "detail": "4/4 local SHA-256 entries match"
+        },
+        "jats": {
+          "status": "PASS",
+          "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"
+        },
+        "ai_review": {
+          "status": "REVIEWED",
+          "detail": "1 review file(s); reviewer verdict ACCEPT_WITH_NOTES; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"
+        },
+        "citations": {
+          "status": "NONE",
+          "detail": "no local references.bib supplied; citation.bib still generated for the article"
+        }
+      },
+      "doi": null,
+      "doi_status": "PENDING_CROSSREF_MEMBERSHIP",
+      "pdf_url": null,
+      "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0007/",
+      "site_path": "articles/jovs-2026-0007/",
+      "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0007/article.xml",
+      "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0007/citation.bib",
+      "github_url": "https://github.com/staccDOTsol/christophersen-counterexamples-lean",
+      "commit": "315fe0040fce592be77a8a9a13cb4db2122bc638",
+      "references_count": 0,
+      "local_lean_files": [
+        "ChristophersenCounterexamples.lean"
+      ],
+      "lean_theorems": 15,
+      "checksum_summary": {
+        "listed": 4,
+        "verified": 4,
+        "missing": 0,
+        "mismatch": 0
+      },
+      "review_count": 1,
+      "published_date": "2026-12-30",
+      "license": "MIT",
+      "checksums": [
+        {
+          "file": "CHANGELOG.md",
+          "declared": "9c1aaf885a70ac3b466036be5749d08aa834c9f650c5f85e8a08bce7fab1b31b",
+          "actual": "9c1aaf885a70ac3b466036be5749d08aa834c9f650c5f85e8a08bce7fab1b31b",
+          "status": "OK",
+          "bytes": 1083
+        },
+        {
+          "file": "ChristophersenCounterexamples.lean",
+          "declared": "e99a7692cb4417d5877e2ce743b0222c990ac2027f2abd9cce3259c442a9e4ae",
+          "actual": "e99a7692cb4417d5877e2ce743b0222c990ac2027f2abd9cce3259c442a9e4ae",
+          "status": "OK",
+          "bytes": 8220
+        },
+        {
+          "file": "LICENSE",
+          "declared": "d9456ea200594b8599dc726f8c7aeaab3e4216c35bb96763a5e2bc5e1b790a46",
+          "actual": "d9456ea200594b8599dc726f8c7aeaab3e4216c35bb96763a5e2bc5e1b790a46",
+          "status": "OK",
+          "bytes": 1085
+        },
+        {
+          "file": "README.md",
+          "declared": "4522f97a7a1a91f50104f23887a9f4f5ffc1739e5d06549d9a28cc5bbe909f82",
+          "actual": "4522f97a7a1a91f50104f23887a9f4f5ffc1739e5d06549d9a28cc5bbe909f82",
+          "status": "OK",
+          "bytes": 2893
+        }
+      ],
+      "reviews": [
+        {
+          "source_file": "reviews/jovs-2026-0007.json",
+          "status": "ACCEPTED",
+          "reviewer": "AI reviewer (deepseek-flash (V4.1))",
+          "claim_owner": "UNDISCLOSED",
+          "model_family": "deepseek-flash (V4.1)",
+          "author_model_family": "UNDISCLOSED",
+          "reviewer_type": "AI",
+          "cross_family": "UNDISCLOSED_AUTHOR_FAMILY",
+          "defect_count": 4,
+          "defects_known": true,
+          "summary": "The package is a tight finite-certificate Lean companion with clear arithmetic theorem statements and an honest scope note. Notes concern the gap between these finite certificates and the external disproof derivation, missing journal bibliography metadata, and founding-issue endogeny.",
+          "findings": [
+            "[MED/SCOPE] The Lean file certifies finite Gaussian-binomial, rank-count and integer invariant identities only; the commutative-algebraic derivation and jet-rank proofs of arXiv:2612.44121 remain outside Lean, and christophersen_part_i_disproved is an integer inequality rather than a derived disproof. (source: README.md:20-22; ChristophersenCounterexamples.lean:166-169)",
+            "[LOW/METADATA] No MANIFEST.md, main.tex or references.bib is staged; the citation to arXiv:2612.44121 appears only in the README and Lean header comment. (source: README.md:1-27; SHA256SUMS.txt:1-4)",
+            "[LOW/CITATION] The prior-art paper is cited inline by arXiv identifier and author name without a formal bibliography entry. (source: README.md:3; ChristophersenCounterexamples.lean:3-8)",
+            "[MED/ENDOGENY] Founding Issue 1 is single-author across all ten articles, and this package formalizes an external paper without any independent co-author or authorial verification. (source: CHANGELOG.md:5-8)"
+          ],
+          "strengths": [
+            "The 215-line zero-import Lean file is compact and has a clean comment-free scan for sorry, admit, native_decide, axiom and set_option.",
+            "Exact large integer certificates are stated as closed theorem statements instead of opaque numerics.",
+            "The README openly states that commutative algebra and jet-rank derivations remain outside Lean.",
+            "SHA256SUMS.txt verifies 4/4 OK and the Lean compile command is explicit."
+          ],
+          "checks": {
+            "sha256_ok": true,
+            "lean_zero_sorry_code": true,
+            "citations_checked": true,
+            "scope_disclosed": true,
+            "repro_recipe_present": true
+          },
+          "reviewed_at": "2026-12-30T04:15:00Z",
+          "editor_of_record": "NOT_RECORDED_IN_REVIEW_FILE",
+          "status_raw": "ACCEPT_WITH_NOTES"
+        }
+      ],
+      "repositories": [
+        "https://github.com/staccDOTsol/christophersen-counterexamples-lean"
+      ],
+      "commits": [
+        "315fe0040fce592be77a8a9a13cb4db2122bc638"
+      ],
+      "upstream_lean_files": [],
+      "lean_reports": [
+        {
+          "file": "ChristophersenCounterexamples.lean",
+          "lines": 215,
+          "bytes": 8220,
+          "sha256": "e99a7692cb4417d5877e2ce743b0222c990ac2027f2abd9cce3259c442a9e4ae",
+          "theorems": 15,
+          "banned": {
+            "sorry": 0,
+            "admit": 0,
+            "native_decide": 0,
+            "axiom": 0
+          },
+          "banned_total": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "jovs-2026-0008",
+      "title": "Everett-Reed Counterexample: Exact 8n-Vertex Graph Family Certificates in Zero-Import Lean 4",
+      "author": "Jarett Dunn",
+      "authors": [
+        {
+          "name": "Jarett Dunn",
+          "given": "Jarett",
+          "surname": "Dunn",
+          "handle": "@staccoverflow",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "kind": "COUNTEREXAMPLE",
+      "status": "REVISION",
+      "status_raw": "MINOR_REVISION",
+      "headline": "Exact 24-vertex G_3 certificate and exhaustive 192-pair nonedge check, 16 theorems",
+      "abstract": "Standalone zero-import Lean 4.37.1 formalization of the 8n-vertex graph family G_n (n >= 3), a cyclic block rotation automorphism, an unconditional induced claw, exact G_3 invariants (24 vertices, 120 edges), and an exhaustive B_0 nonedge induced odd-path certificate from arXiv:2612.39609 (Hidefumi Ohsugi and Akiyoshi Tsuchiya, Minimal counterexamples to the Everett-Reed and Hougardy conjectures). The file contains 16 theorems with zero imports, zero sorry, zero native_decide, and zero custom axioms. Proving membership in class A and perfect contractility of every proper induced subgraph remain outside Lean.",
+      "abstract_short": "Standalone zero-import Lean 4.37.1 formalization of the 8n-vertex graph family G_n (n >= 3), a cyclic block rotation automorphism, an unconditional induced claw, exact G_3 invar...",
+      "defects": 6,
+      "defects_known": true,
+      "defect_label": "6 defects",
+      "gates": {
+        "lean": {
+          "status": "PASS",
+          "detail": "1 local Lean file(s), 16 theorems, 0 banned statements after comment strip"
+        },
+        "sha256": {
+          "status": "PASS",
+          "detail": "4/4 local SHA-256 entries match"
+        },
+        "jats": {
+          "status": "PASS",
+          "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"
+        },
+        "ai_review": {
+          "status": "REVIEWED",
+          "detail": "1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"
+        },
+        "citations": {
+          "status": "NONE",
+          "detail": "no local references.bib supplied; citation.bib still generated for the article"
+        }
+      },
+      "doi": null,
+      "doi_status": "PENDING_CROSSREF_MEMBERSHIP",
+      "pdf_url": null,
+      "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0008/",
+      "site_path": "articles/jovs-2026-0008/",
+      "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0008/article.xml",
+      "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0008/citation.bib",
+      "github_url": "https://github.com/staccDOTsol/everett-reed-counterexample-lean",
+      "commit": "663127e32fe37da92ded93fba7a04599a9c1012c",
+      "references_count": 0,
+      "local_lean_files": [
+        "EverettReedCounterexample.lean"
+      ],
+      "lean_theorems": 16,
+      "checksum_summary": {
+        "listed": 4,
+        "verified": 4,
+        "missing": 0,
+        "mismatch": 0
+      },
+      "review_count": 1,
+      "published_date": "2026-12-30",
+      "license": "MIT",
+      "checksums": [
+        {
+          "file": "CHANGELOG.md",
+          "declared": "6dd6a7cd051d129bfd97b87b6a44034c396ba46de7c6e41407993aac5ee2d992",
+          "actual": "6dd6a7cd051d129bfd97b87b6a44034c396ba46de7c6e41407993aac5ee2d992",
+          "status": "OK",
+          "bytes": 1153
+        },
+        {
+          "file": "EverettReedCounterexample.lean",
+          "declared": "ad50862deadb8bf0237fd19cafbf0b5b034d7502960cad8c6fc54923212ef4b8",
+          "actual": "ad50862deadb8bf0237fd19cafbf0b5b034d7502960cad8c6fc54923212ef4b8",
+          "status": "OK",
+          "bytes": 17930
+        },
+        {
+          "file": "LICENSE",
+          "declared": "d9456ea200594b8599dc726f8c7aeaab3e4216c35bb96763a5e2bc5e1b790a46",
+          "actual": "d9456ea200594b8599dc726f8c7aeaab3e4216c35bb96763a5e2bc5e1b790a46",
+          "status": "OK",
+          "bytes": 1085
+        },
+        {
+          "file": "README.md",
+          "declared": "2eb4b98851eb31311efe057181c7887bf6e74dfe2f9758fd23fa3cad14de6e7b",
+          "actual": "2eb4b98851eb31311efe057181c7887bf6e74dfe2f9758fd23fa3cad14de6e7b",
+          "status": "OK",
+          "bytes": 3012
+        }
+      ],
+      "reviews": [
+        {
+          "source_file": "reviews/jovs-2026-0008.json",
+          "status": "REVISION",
+          "reviewer": "AI reviewer (deepseek-flash (V4.1))",
+          "claim_owner": "UNDISCLOSED",
+          "model_family": "deepseek-flash (V4.1)",
+          "author_model_family": "UNDISCLOSED",
+          "reviewer_type": "AI",
+          "cross_family": "UNDISCLOSED_AUTHOR_FAMILY",
+          "defect_count": 6,
+          "defects_known": true,
+          "summary": "The Lean package provides a concrete graph definition, automorphism and finite G_3 certificates with useful honest notes. Revision should add or remove the P6 reflection dependency, correct the stale edge-count docstring, state the B_0-to-all-pairs step formally, and close the scope and endogeny notes.",
+          "findings": [
+            "[MED/PROOF_HYGIENE] checkIndP6 has no soundness bridge lemma analogous to isIndP4_of_check; the README admits it is checked by inspection, so the boolean check in g3_all_nonedges_have_odd_path_b0 does not formally establish an induced length-5 path. (source: EverettReedCounterexample.lean:344-386; README.md:27)",
+            "[LOW/PROOF_HYGIENE] The docstring above g3_twoEdges_exact still states 2 * |E(G_3)| = 300 and |E(G_3)| = 150 while the proved theorem is degreeSum 3 = 240, that is 120 edges. (source: EverettReedCounterexample.lean:368-372)",
+            "[LOW/PROOF_HYGIENE] The exhaustive check covers only pairs with the first vertex in B_0 (8 x 24 = 192 pairs); extension to all vertex pairs via gnAdj_rot_aut is prose rather than a Lean theorem. (source: EverettReedCounterexample.lean:380-386; README.md:22)",
+            "[MED/SCOPE] Membership of G_n in the target graph class (no odd hole, antihole or odd prism) and perfect contractility of every proper induced subgraph remain outside Lean despite the counterexample headline. (source: README.md:24-31)",
+            "[LOW/METADATA] No MANIFEST.md, main.tex or references.bib is staged; the arXiv:2612.39609 citation lives only in the README and Lean header. (source: README.md:1-40; SHA256SUMS.txt:1-4)",
+            "[MED/ENDOGENY] Founding Issue 1 is single-author across all ten articles, with no independent contributor or authorial check. (source: CHANGELOG.md:5-8)"
+          ],
+          "strengths": [
+            "The file defines the 8n-vertex family G_n explicitly and proves adjacency symmetry, looplessness, cyclic rotation automorphism and an induced claw.",
+            "Comment-free scan finds zero sorry, admit, native_decide, axiom, set_option and import occurrences.",
+            "The README discloses the P6 inspection gap and the stale 300/150 docstring note instead of hiding them.",
+            "SHA256SUMS.txt verifies 4/4 OK and the Lean version and compile command are supplied."
+          ],
+          "checks": {
+            "sha256_ok": true,
+            "lean_zero_sorry_code": true,
+            "citations_checked": true,
+            "scope_disclosed": true,
+            "repro_recipe_present": true
+          },
+          "reviewed_at": "2026-12-30T04:15:00Z",
+          "editor_of_record": "NOT_RECORDED_IN_REVIEW_FILE",
+          "status_raw": "MINOR_REVISION"
+        }
+      ],
+      "repositories": [
+        "https://github.com/staccDOTsol/everett-reed-counterexample-lean"
+      ],
+      "commits": [
+        "663127e32fe37da92ded93fba7a04599a9c1012c"
+      ],
+      "upstream_lean_files": [],
+      "lean_reports": [
+        {
+          "file": "EverettReedCounterexample.lean",
+          "lines": 389,
+          "bytes": 17930,
+          "sha256": "ad50862deadb8bf0237fd19cafbf0b5b034d7502960cad8c6fc54923212ef4b8",
+          "theorems": 16,
+          "banned": {
+            "sorry": 0,
+            "admit": 0,
+            "native_decide": 0,
+            "axiom": 0
+          },
+          "banned_total": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "jovs-2026-0009",
+      "title": "Lovasz-Plummer Counterexample: Exact Structural and Matching Certificates in Zero-Import Lean 4",
+      "author": "Jarett Dunn",
+      "authors": [
+        {
+          "name": "Jarett Dunn",
+          "given": "Jarett",
+          "surname": "Dunn",
+          "handle": "@staccoverflow",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "kind": "COUNTEREXAMPLE",
+      "status": "REVISION",
+      "status_raw": "MINOR_REVISION",
+      "headline": "Unconditional pure-Nat refutation for every r >= 4, 18 theorems, 0 axioms beyond std-3",
+      "abstract": "Standalone zero-import Lean 4.37.1 formalization of the structural core, tight-cut matching pattern, quadratic order expansion, matching-count envelope, and an unconditional pure-Nat refutation of Conjecture 1.1 (Lovasz-Plummer 1986) for every r >= 4 from arXiv:2612.37189 (Cheng Zhao and Lei Zhang, Counterexamples to the Lovasz-Plummer conjecture). The file contains 18 theorems with zero imports, zero sorry, zero native_decide, and zero custom axioms, including odd-cut parity, Dirac arithmetic contradiction, exact width sum, unique tight-cut matching pattern, and Bernoulli lower bounds. The graph-level gadget B construction and the matching-count inequality remain outside Lean.",
+      "abstract_short": "Standalone zero-import Lean 4.37.1 formalization of the structural core, tight-cut matching pattern, quadratic order expansion, matching-count envelope, and an unconditional pur...",
+      "defects": 5,
+      "defects_known": true,
+      "defect_label": "5 defects",
+      "gates": {
+        "lean": {
+          "status": "PASS",
+          "detail": "1 local Lean file(s), 18 theorems, 0 banned statements after comment strip"
+        },
+        "sha256": {
+          "status": "PASS",
+          "detail": "4/4 local SHA-256 entries match"
+        },
+        "jats": {
+          "status": "PASS",
+          "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"
+        },
+        "ai_review": {
+          "status": "REVIEWED",
+          "detail": "1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"
+        },
+        "citations": {
+          "status": "NONE",
+          "detail": "no local references.bib supplied; citation.bib still generated for the article"
+        }
+      },
+      "doi": null,
+      "doi_status": "PENDING_CROSSREF_MEMBERSHIP",
+      "pdf_url": null,
+      "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0009/",
+      "site_path": "articles/jovs-2026-0009/",
+      "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0009/article.xml",
+      "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0009/citation.bib",
+      "github_url": "https://github.com/staccDOTsol/lovasz-plummer-counterexample-lean",
+      "commit": "f5ee5f80ba3e72845912987637e89381a73c45f0",
+      "references_count": 0,
+      "local_lean_files": [
+        "LovaszPlummerCounterexample.lean"
+      ],
+      "lean_theorems": 18,
+      "checksum_summary": {
+        "listed": 4,
+        "verified": 4,
+        "missing": 0,
+        "mismatch": 0
+      },
+      "review_count": 1,
+      "published_date": "2026-12-30",
+      "license": "MIT",
+      "checksums": [
+        {
+          "file": "CHANGELOG.md",
+          "declared": "da1afc39a70a40ac310e5a43586a4f0d6a29e600f92da587f851f5a181b1e989",
+          "actual": "da1afc39a70a40ac310e5a43586a4f0d6a29e600f92da587f851f5a181b1e989",
+          "status": "OK",
+          "bytes": 1111
+        },
+        {
+          "file": "LICENSE",
+          "declared": "d9456ea200594b8599dc726f8c7aeaab3e4216c35bb96763a5e2bc5e1b790a46",
+          "actual": "d9456ea200594b8599dc726f8c7aeaab3e4216c35bb96763a5e2bc5e1b790a46",
+          "status": "OK",
+          "bytes": 1085
+        },
+        {
+          "file": "LovaszPlummerCounterexample.lean",
+          "declared": "b482c75aee45f86f3924601eebdf00eb8d23f2ab8639e9cc99caf3af82eb2909",
+          "actual": "b482c75aee45f86f3924601eebdf00eb8d23f2ab8639e9cc99caf3af82eb2909",
+          "status": "OK",
+          "bytes": 17323
+        },
+        {
+          "file": "README.md",
+          "declared": "a732ddb03263c25b73e9ab9616bbb53d2f4561a3e0c92445ce97b0cd2db8d0e2",
+          "actual": "a732ddb03263c25b73e9ab9616bbb53d2f4561a3e0c92445ce97b0cd2db8d0e2",
+          "status": "OK",
+          "bytes": 2688
+        }
+      ],
+      "reviews": [
+        {
+          "source_file": "reviews/jovs-2026-0009.json",
+          "status": "REVISION",
+          "reviewer": "AI reviewer (deepseek-flash (V4.1))",
+          "claim_owner": "UNDISCLOSED",
+          "model_family": "deepseek-flash (V4.1)",
+          "author_model_family": "UNDISCLOSED",
+          "reviewer_type": "AI",
+          "cross_family": "UNDISCLOSED_AUTHOR_FAMILY",
+          "defect_count": 5,
+          "defects_known": true,
+          "summary": "The package offers a clean pure-Nat arithmetic core with exact order and envelope bounds and an honest scope paragraph. Revision should rename or reframe lovasz_plummer_refuted to match what Lean proves, remove the hr warning, and close citation and endogeny metadata gaps.",
+          "findings": [
+            "[LOW/PROOF_HYGIENE] The reference build emits one unused-variable warning for hr at line 89 in widthW_le_2rm, as documented in README and CHANGELOG. (source: LovaszPlummerCounterexample.lean:89; README.md:7)",
+            "[HIGH/SCOPE] The theorem named lovasz_plummer_refuted is a pure Nat arithmetic inequality over abstract parameters r, br, q and C; no graph, matching, odd-order gadget B or M(G_m) <= upperM inequality is defined in Lean, so the name overclaims a graph-level refutation. (source: LovaszPlummerCounterexample.lean:342-405; README.md:20-22)",
+            "[MED/SCOPE] odd_cut_parity and dirac_matching_contradiction are arithmetic restatements that assume the graph counting identities as hypotheses rather than deriving them from graph definitions. (source: LovaszPlummerCounterexample.lean:16-30)",
+            "[LOW/METADATA] No MANIFEST.md, main.tex or references.bib is staged; the arXiv:2612.37189 citation appears only in the README and Lean header. (source: README.md:1-33; SHA256SUMS.txt:1-4)",
+            "[MED/ENDOGENY] Founding Issue 1 is single-author across all ten articles, with no independent author or contributor. (source: CHANGELOG.md:5-8)"
+          ],
+          "strengths": [
+            "The Lean development states exact width, order and matching-count envelope lemmas in pure Nat arithmetic.",
+            "Comment-free scan finds zero sorry, admit, native_decide, axiom, set_option and import occurrences.",
+            "The README is explicit that graph-level gadget B construction and M(G_m) <= upperM follow arXiv:2612.37189 outside Lean.",
+            "SHA256SUMS.txt verifies 4/4 OK and the documented compile command is concise."
+          ],
+          "checks": {
+            "sha256_ok": true,
+            "lean_zero_sorry_code": true,
+            "citations_checked": true,
+            "scope_disclosed": true,
+            "repro_recipe_present": true
+          },
+          "reviewed_at": "2026-12-30T04:15:00Z",
+          "editor_of_record": "NOT_RECORDED_IN_REVIEW_FILE",
+          "status_raw": "MINOR_REVISION"
+        }
+      ],
+      "repositories": [
+        "https://github.com/staccDOTsol/lovasz-plummer-counterexample-lean"
+      ],
+      "commits": [
+        "f5ee5f80ba3e72845912987637e89381a73c45f0"
+      ],
+      "upstream_lean_files": [],
+      "lean_reports": [
+        {
+          "file": "LovaszPlummerCounterexample.lean",
+          "lines": 404,
+          "bytes": 17323,
+          "sha256": "b482c75aee45f86f3924601eebdf00eb8d23f2ab8639e9cc99caf3af82eb2909",
+          "theorems": 18,
+          "banned": {
+            "sorry": 0,
+            "admit": 0,
+            "native_decide": 0,
+            "axiom": 0
+          },
+          "banned_total": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "jovs-2026-0010",
+      "title": "Viterbo Equality Case Counterexamples: Exact Algebraic and Interval Certificates in Zero-Import Lean 4",
+      "author": "Jarett Dunn",
+      "authors": [
+        {
+          "name": "Jarett Dunn",
+          "given": "Jarett",
+          "surname": "Dunn",
+          "handle": "@staccoverflow",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "kind": "COUNTEREXAMPLE",
+      "status": "REVISION",
+      "status_raw": "MINOR_REVISION",
+      "headline": "10^-14 interval brackets, HKO > 1, quartic sign changes, 6 facet tables, 15 theorems",
+      "abstract": "Standalone zero-import Lean 4.37.1 formalization of exact algebraic, interval-enclosure, Pythagorean rotation, and combinatorial facet certificates from arXiv:2612.42572v1 (Osayande, Pan, and Riley, Explicit polytopal counterexamples to the equality case of Viterbo's conjecture). The file certifies cleared-denominator rotation orthogonality, 10^-14 integer brackets for sqrt(5) and phi, HKO sys(Pi x Pi') > 1, quartic sign changes for Examples 1 and 5, and table facet counts. The file contains 15 theorems with zero imports, zero sorry, zero native_decide, and zero custom axioms (10/15 use zero axioms). Symplectic geometry, generalized closed characteristics, Zoll characterization, Niven's theorem, and the analytic intermediate value theorem remain outside Lean.",
+      "abstract_short": "Standalone zero-import Lean 4.37.1 formalization of exact algebraic, interval-enclosure, Pythagorean rotation, and combinatorial facet certificates from arXiv:2612.42572v1 (Osay...",
+      "defects": 5,
+      "defects_known": true,
+      "defect_label": "5 defects",
+      "gates": {
+        "lean": {
+          "status": "PASS",
+          "detail": "1 local Lean file(s), 15 theorems, 0 banned statements after comment strip"
+        },
+        "sha256": {
+          "status": "PASS",
+          "detail": "5/5 local SHA-256 entries match"
+        },
+        "jats": {
+          "status": "PASS",
+          "detail": "article.xml generated as JATS 1.3 and xml.etree parsed"
+        },
+        "ai_review": {
+          "status": "REVIEWED",
+          "detail": "1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE"
+        },
+        "citations": {
+          "status": "NONE",
+          "detail": "no local references.bib supplied; citation.bib still generated for the article"
+        }
+      },
+      "doi": null,
+      "doi_status": "PENDING_CROSSREF_MEMBERSHIP",
+      "pdf_url": null,
+      "url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0010/",
+      "site_path": "articles/jovs-2026-0010/",
+      "xml_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0010/article.xml",
+      "bib_url": "https://staccdotsol.github.io/jovs/articles/jovs-2026-0010/citation.bib",
+      "github_url": "https://github.com/staccDOTsol/viterbo-eq-counterexamples-lean",
+      "commit": "8d6170b534fbb27c9db45c660013f98ab6663cb0",
+      "references_count": 0,
+      "local_lean_files": [
+        "ViterboEqCounterexamples.lean"
+      ],
+      "lean_theorems": 15,
+      "checksum_summary": {
+        "listed": 5,
+        "verified": 5,
+        "missing": 0,
+        "mismatch": 0
+      },
+      "review_count": 1,
+      "published_date": "2026-12-30",
+      "license": "MIT",
+      "checksums": [
+        {
+          "file": ".github/FUNDING.yml",
+          "declared": "2a04eb26d27c8fbfd311fc954638119205e07b6e3bb486a55cfce38dce4bfe51",
+          "actual": "2a04eb26d27c8fbfd311fc954638119205e07b6e3bb486a55cfce38dce4bfe51",
+          "status": "OK",
+          "bytes": 22
+        },
+        {
+          "file": "CHANGELOG.md",
+          "declared": "80346c59886bb5028a849b1630d7c20cfb9e87665c7d1ad8035f0234a25bc7d1",
+          "actual": "80346c59886bb5028a849b1630d7c20cfb9e87665c7d1ad8035f0234a25bc7d1",
+          "status": "OK",
+          "bytes": 741
+        },
+        {
+          "file": "LICENSE",
+          "declared": "d9456ea200594b8599dc726f8c7aeaab3e4216c35bb96763a5e2bc5e1b790a46",
+          "actual": "d9456ea200594b8599dc726f8c7aeaab3e4216c35bb96763a5e2bc5e1b790a46",
+          "status": "OK",
+          "bytes": 1085
+        },
+        {
+          "file": "README.md",
+          "declared": "5e59c736d3af53b740e6683510c9749fc1118183916c099a1fa75b956e3d62ec",
+          "actual": "5e59c736d3af53b740e6683510c9749fc1118183916c099a1fa75b956e3d62ec",
+          "status": "OK",
+          "bytes": 3995
+        },
+        {
+          "file": "ViterboEqCounterexamples.lean",
+          "declared": "65c3557104d4dc8f38aa44f5d7938f334d3a26926af5de76bac4dfc6d4f61cc0",
+          "actual": "65c3557104d4dc8f38aa44f5d7938f334d3a26926af5de76bac4dfc6d4f61cc0",
+          "status": "OK",
+          "bytes": 13406
+        }
+      ],
+      "reviews": [
+        {
+          "source_file": "reviews/jovs-2026-0010.json",
+          "status": "REVISION",
+          "reviewer": "AI reviewer (deepseek-flash (V4.1))",
+          "claim_owner": "UNDISCLOSED",
+          "model_family": "deepseek-flash (V4.1)",
+          "author_model_family": "UNDISCLOSED",
+          "reviewer_type": "AI",
+          "cross_family": "UNDISCLOSED_AUTHOR_FAMILY",
+          "defect_count": 5,
+          "defects_known": true,
+          "summary": "The package provides exact zero-import integer interval, rotation and sign-change certificates with a clear honest scope note. Revision must fix the missing .github/FUNDING.yml checksum entry, include Example 5 or rename all6_combinatorial_certificates, and close single-author endogeny and metadata gaps.",
+          "findings": [
+            "[MED/METADATA] SHA256SUMS.txt lists .github/FUNDING.yml with digest 2a04eb26d27c, but the file is absent from the staged article directory; shasum reports 4/5 OK and one FAILED entry. (source: SHA256SUMS.txt:1; CHANGELOG.md:7)",
+            "[MED/PROOF_HYGIENE] all6_combinatorial_certificates checks only Example 1, 2, 3, 4 and 6 tuples for the facet-count conjunction; Example 5 is absent despite the name all6 and the six-count README list, with sharing tables with Example 1 asserted only in prose. (source: ViterboEqCounterexamples.lean:267-285; README.md:28)",
+            "[MED/SCOPE] The Lean file certifies finite integer, interval-enclosure and boolean table claims only; symplectic geometry, closed characteristics, Zoll characterization, Niven theorem and real analytic IVT remain outside Lean. (source: README.md:24-32)",
+            "[LOW/METADATA] No MANIFEST.md, main.tex or references.bib is staged; the arXiv:2612.42572v1 citation appears only in the README and Lean header. (source: README.md:1-52; SHA256SUMS.txt:1-5)",
+            "[MED/ENDOGENY] Founding Issue 1 is single-author across all ten articles, with no independent author or contributor. (source: CHANGELOG.md:3-8)"
+          ],
+          "strengths": [
+            "The file implements exact integer interval enclosure soundness and cleared-denominator Pythagorean rotation checks without floating point.",
+            "Comment-free scan finds zero sorry, admit, native_decide, axiom, set_option and import occurrences.",
+            "The README explicitly separates finite certificates from the geometric and analytic claims left outside Lean.",
+            "The Lean source hash and 285-line byte count match the CHANGELOG claim."
+          ],
+          "checks": {
+            "sha256_ok": false,
+            "lean_zero_sorry_code": true,
+            "citations_checked": true,
+            "scope_disclosed": true,
+            "repro_recipe_present": true
+          },
+          "reviewed_at": "2026-12-30T04:15:00Z",
+          "editor_of_record": "NOT_RECORDED_IN_REVIEW_FILE",
+          "status_raw": "MINOR_REVISION"
+        }
+      ],
+      "repositories": [
+        "https://github.com/staccDOTsol/viterbo-eq-counterexamples-lean"
+      ],
+      "commits": [
+        "8d6170b534fbb27c9db45c660013f98ab6663cb0"
+      ],
+      "upstream_lean_files": [],
+      "lean_reports": [
+        {
+          "file": "ViterboEqCounterexamples.lean",
+          "lines": 285,
+          "bytes": 13406,
+          "sha256": "65c3557104d4dc8f38aa44f5d7938f334d3a26926af5de76bac4dfc6d4f61cc0",
+          "theorems": 15,
+          "banned": {
+            "sorry": 0,
+            "admit": 0,
+            "native_decide": 0,
+            "axiom": 0
+          },
+          "banned_total": 0,
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

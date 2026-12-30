@@ -1,0 +1,70 @@
+{
+  "name": "Journal of Open Verified Science",
+  "abbrev": "JOVS",
+  "url": "https://staccdotsol.github.io/jovs",
+  "repo": "https://github.com/staccDOTsol/jovs",
+  "license": "CC-BY-4.0",
+  "code_license": "MIT",
+  "apc_usd": 0,
+  "issn_status": "READY_TO_FILE_US_ISSN_UPLINK",
+  "issn": null,
+  "doi_prefix_status": "PENDING_CROSSREF_MEMBERSHIP",
+  "doi_prefix": null,
+  "crossref_schema": "5.3.1",
+  "founding_editor": {
+    "name": "Jarett Dunn",
+    "handle": "@staccoverflow",
+    "role": "Founding Editor-in-Chief & Publisher"
+  },
+  "external_board_status": "RECRUITING_0_OF_5",
+  "founding_date": "2026-12-30",
+  "volume": 1,
+  "issue": 1,
+  "external_board": {
+    "target": 5,
+    "recruited": 0,
+    "status": "RECRUITING_0_OF_5",
+    "note": "No external board members have been appointed or named. Public recruitment is open."
+  },
+  "indexing": {
+    "us_issn": {
+      "label": "e-ISSN",
+      "status": "READY_TO_FILE_US_ISSN_UPLINK",
+      "identifier": null,
+      "note": "Free application to the U.S. ISSN Center via ISSN Uplink. Not yet filed."
+    },
+    "crossref": {
+      "label": "Crossref DOI",
+      "status": "PENDING_CROSSREF_MEMBERSHIP",
+      "prefix": null,
+      "schema": "5.3.1",
+      "note": "Deposit XML staged at plumbing/crossref/vol1-issue1-deposit.xml with placeholder prefix 10.XXXXX and status NOT_YET_DEPOSITED."
+    },
+    "zenodo": {
+      "label": "Zenodo DOI",
+      "status": "PENDING_SIGNIN_GITHUB_TOGGLE",
+      "release": "v1.0.0",
+      "doi": null,
+      "note": "One GitHub toggle after Zenodo sign-in auto-mints a permanent DOI on GitHub release v1.0.0."
+    },
+    "doaj": {
+      "label": "DOAJ",
+      "status": "BLOCKED",
+      "met": ["10_research_articles"],
+      "blockers": ["external_editorial_board_0_of_5", "non_endogeny_non_founder_authors"],
+      "note": "10 research articles published. Blocked on an independent external editorial board of at least 5 and non-endogeny across non-founder authors."
+    },
+    "scopus": {
+      "label": "Scopus",
+      "status": "BLOCKED",
+      "requirements": ["at_least_1_year_publishing", "at_least_2_issues"],
+      "note": "Requires at least 1 year of publishing and at least 2 issues."
+    },
+    "pmc": {
+      "label": "PubMed Central",
+      "status": "BLOCKED",
+      "requirements": ["at_least_25_final_bio_articles", "jats_xml", "2_year_publisher_history"],
+      "note": "Requires at least 25 final biomedical articles, JATS XML (already generated for all 10 articles), and 2 years of publisher history."
+    }
+  }
+}

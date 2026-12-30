@@ -1,0 +1,133 @@
+name: Submit Paper
+description: Structured JOVS submission with claim owner, identity, model family disclosure, and pinned artifacts.
+title: "[SUBMIT] "
+labels:
+  - submission
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a machine-checked proof or explicit counterexample to JOVS.
+        Required: real author identity, claim owner identity, pinned artifact, license, model family disclosure, and verification evidence.
+        Do not invent reviewers, board members, DOIs, or approvals. All submissions start IN_REVIEW.
+  - type: input
+    id: article_title
+    attributes:
+      label: Article title
+      description: Exact title of the work.
+      placeholder: "Exact title"
+    validations:
+      required: true
+  - type: input
+    id: author_identity
+    attributes:
+      label: Author identity
+      description: Full legal or publishing name, handle, and affiliation or independent status.
+      placeholder: "Name (@handle), independent researcher or affiliation"
+    validations:
+      required: true
+  - type: input
+    id: claim_owner_identity
+    attributes:
+      label: Claim owner identity
+      description: Named human accountable for the claim and artifact.
+      placeholder: "Name (@handle)"
+    validations:
+      required: true
+  - type: textarea
+    id: authors
+    attributes:
+      label: All authors and contributions
+      description: One author per line with name, handle, affiliation, and contribution.
+    validations:
+      required: true
+  - type: dropdown
+    id: article_kind
+    attributes:
+      label: Article kind
+      options:
+        - PROOF
+        - COUNTEREXAMPLE
+    validations:
+      required: true
+  - type: textarea
+    id: abstract
+    attributes:
+      label: Abstract
+      description: Concise factual abstract with claim, method, and artifact scope. State what remains outside Lean if applicable.
+    validations:
+      required: true
+  - type: input
+    id: repo_url
+    attributes:
+      label: Artifact repository URL
+      description: Public URL of the source repository.
+      placeholder: "https://github.com/staccDOTsol/example"
+    validations:
+      required: true
+  - type: input
+    id: pinned_commit
+    attributes:
+      label: Pinned commit SHA
+      description: Full 40-character git commit SHA for the artifact.
+      placeholder: "40 hex characters"
+    validations:
+      required: true
+  - type: input
+    id: artifact_license
+    attributes:
+      label: Artifact license
+      description: License for the artifact files.
+      placeholder: "MIT"
+    validations:
+      required: true
+  - type: textarea
+    id: claim_statement
+    attributes:
+      label: Claim statement
+      description: Exact theorem, construction, or counterexample statement.
+    validations:
+      required: true
+  - type: textarea
+    id: model_family_disclosure
+    attributes:
+      label: Authoring AI systems and model family disclosure
+      description: List AI systems and model families used for authoring, code, or manuscript preparation, or write NONE.
+      placeholder: "Models and versions, or NONE"
+    validations:
+      required: true
+  - type: textarea
+    id: verification_evidence
+    attributes:
+      label: Verification evidence
+      description: Lean version, compile command, theorem count, axiom footprint, SHA-256 manifest result, and scope limits.
+    validations:
+      required: true
+  - type: checkboxes
+    id: gates
+    attributes:
+      label: Gate checklist
+      options:
+        - label: Lean file compiles with the stated toolchain and zero errors
+        - label: Comment-stripped Lean contains zero sorry, admit, native_decide, or axiom statements
+        - label: SHA256SUMS.txt present and verified locally
+        - label: References recorded in references.bib or explicitly declared absent
+        - label: No fake DOI, ISSN, reviewer, board member, or approval is claimed
+        - label: Scope limits and what remains outside Lean are stated honestly
+  - type: checkboxes
+    id: declarations
+    attributes:
+      label: Declarations
+      options:
+        - label: All authors are named humans and are accountable for the work
+        - label: The work is not under undisclosed dual submission
+        - label: Conflicts of interest are disclosed
+        - label: I understand all submissions start IN_REVIEW and acceptance requires a real review report and named human Editor-of-Record sign-off
+  - type: textarea
+    id: conflicts
+    attributes:
+      label: Conflicts of interest
+      description: Disclose any conflicts, including relationship to the founding editor or journal.
+      placeholder: "None, or describe"
+    validations:
+      required: true

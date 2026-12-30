@@ -1,0 +1,19 @@
+{
+  "id": "jovs-2026-0006",
+  "title": "Zarankiewicz Problem z(m, n; 2, 2) in Zero-Import Lean 4",
+  "abstract": "Standalone zero-import Lean 4.37.1 formalization of the Kovari-Sos-Turan quadratic upper bound for K_{2,2}-free 0-1 matrices, the Reiman projective-plane upper bound for all q, and an explicit PG(2, p) incidence construction proving exact z(p^2 + p + 1, p^2 + p + 1; 2, 2) = (p + 1)(p^2 + p + 1) for every prime p. The file contains 38 theorems, zero imports, zero sorry, zero native_decide, and zero custom axioms; all 10 headline theorems depend on at most [propext, Classical.choice, Quot.sound]. Determining exact z(n, n; 2, 2) for general non-prime-power n remains open.",
+  "authors": [
+    {
+      "name": "Jarett Dunn",
+      "given": "Jarett",
+      "surname": "Dunn",
+      "handle": "@staccoverflow",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "kind": "PROOF",
+  "headline": "Exact prime family z(p^2+p+1) = (p+1)(p^2+p+1), 38 theorems, 0 imports",
+  "license": "MIT",
+  "source_paper": null,
+  "keywords": ["Lean 4", "formal verification", "Zarankiewicz problem", "Kovari-Sos-Turan", "projective plane"]
+}

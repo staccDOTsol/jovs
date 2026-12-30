@@ -1,0 +1,47 @@
+{
+  "id": "jovs-2026-0002",
+  "verdict": "MINOR_REVISION",
+  "reviewer_type": "AI",
+  "reviewer_model": "deepseek-flash (V4.1)",
+  "reviewed_at": "2026-12-30T04:15:00Z",
+  "gates": {
+    "sha256_ok": true,
+    "lean_zero_sorry_code": false,
+    "citations_checked": false,
+    "scope_disclosed": true,
+    "repro_recipe_present": true
+  },
+  "defects_found": [
+    {
+      "severity": "MED",
+      "category": "CITATION",
+      "summary": "BJ25, FKK17 and BGJJ24 have surname-only author lists and placeholder titles with verify notes; exact titles and initials need live checks before submission.",
+      "line_or_file": "references.bib:11-47"
+    },
+    {
+      "severity": "LOW",
+      "category": "CITATION",
+      "summary": "Liu25 is dated 2024 in the bib year field while its note and the main text cite the 2025 Discrete Mathematics record; the year should be reconciled.",
+      "line_or_file": "references.bib:50-55; main.tex:27"
+    },
+    {
+      "severity": "MED",
+      "category": "METADATA",
+      "summary": "AkPSat.lean is not staged in the article directory; SHA256SUMS.txt covers only the four paper files, so the 1,088-line, 46-theorem and zero-sorry claims cannot be independently scanned from the package.",
+      "line_or_file": "MANIFEST.md:23-24; SHA256SUMS.txt:1-4"
+    },
+    {
+      "severity": "MED",
+      "category": "ENDOGENY",
+      "summary": "The founding issue is single-author throughout and this paper cites the author own earlier P1AkP2Sat package as Dun26P1, so no independent author or citation verification is present.",
+      "line_or_file": "main.tex:21; references.bib:59-63"
+    }
+  ],
+  "strengths": [
+    "The covering-pair theorem is described with a concrete zero-case-analysis mechanism and a clear order-duality step.",
+    "Specializations to V_k, Lambda_k, K_{r,s}, A_k and multipartite posets are itemized in a compact theorem table.",
+    "The prior-art table separates fixed-family bounds from the claimed universal A_k * P and P * A_k scope.",
+    "Pinned commit, checksums and a complete reproduction block are supplied in MANIFEST.md."
+  ],
+  "summary": "The article states a clean universal n + 1 covering-pair theorem with well-defined scope and artifact metadata. Revision should fix live bibliography entries, stage AkPSat.lean for direct scanning, and mitigate single-author founding-issue endogeny."
+}

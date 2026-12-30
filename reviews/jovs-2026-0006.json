@@ -1,0 +1,47 @@
+{
+  "id": "jovs-2026-0006",
+  "verdict": "MINOR_REVISION",
+  "reviewer_type": "AI",
+  "reviewer_model": "deepseek-flash (V4.1)",
+  "reviewed_at": "2026-12-30T04:15:00Z",
+  "gates": {
+    "sha256_ok": false,
+    "lean_zero_sorry_code": true,
+    "citations_checked": false,
+    "scope_disclosed": true,
+    "repro_recipe_present": true
+  },
+  "defects_found": [
+    {
+      "severity": "MED",
+      "category": "METADATA",
+      "summary": "SHA256SUMS.txt lists .github/FUNDING.yml with digest 2a04eb26d27c, but that file is absent from the staged article directory; shasum reports 4/5 OK and one FAILED entry.",
+      "line_or_file": "SHA256SUMS.txt:5; CHANGELOG.md:5"
+    },
+    {
+      "severity": "LOW",
+      "category": "CITATION",
+      "summary": "KST and Reiman bounds are named without a references.bib or any author, year or identifier record for the prior art.",
+      "line_or_file": "README.md:7; ZarankiewiczK22.lean:417-470"
+    },
+    {
+      "severity": "LOW",
+      "category": "METADATA",
+      "summary": "No MANIFEST.md, main.tex or references.bib is staged, and the README Verification section omits the commit pin and the shasum check command.",
+      "line_or_file": "README.md:1-37"
+    },
+    {
+      "severity": "MED",
+      "category": "ENDOGENY",
+      "summary": "Founding Issue 1 is single-author across all ten articles and this Lean package has no independent author or contributor.",
+      "line_or_file": "README.md:1-3"
+    }
+  ],
+  "strengths": [
+    "The Lean file is self-contained with zero imports and a clean comment-free scan for sorry, admit, native_decide, axiom and set_option.",
+    "The headline theorem list covers universal KST and Reiman bounds plus an explicit PG(2, p) incidence construction for all primes p.",
+    "The README scope note clearly limits exactness to prime projective-plane sizes and leaves general non-prime-power n open.",
+    "Theorem statements are concrete and avoid hiding the finite over primes restriction."
+  ],
+  "summary": "The package supplies a clean zero-import Lean treatment of KST and Reiman bounds with an exact prime family and clear scope limits. Revision must restore the missing .github/FUNDING.yml entry or remove it from SHA256SUMS.txt, add formal citations, and address single-author issue endogeny."
+}

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zarankiewicz Problem z(m, n; 2, 2) in Zero-Import Lean 4 | JOVS</title>
+<meta name="description" content="Standalone zero-import Lean 4.37.1 formalization of the Kovari-Sos-Turan quadratic upper bound for K_{2,2}-free 0-1 matrices, the Reiman projective-plane upper bound for all q, and an explicit PG(2, p) incidence construc">
+<meta property="og:title" content="Zarankiewicz Problem z(m, n; 2, 2) in Zero-Import Lean 4 | JOVS">
+<meta property="og:description" content="Standalone zero-import Lean 4.37.1 formalization of the Kovari-Sos-Turan quadratic upper bound for K_{2,2}-free 0-1 matrices, the Reiman projective-plane upper bound for all q, and an explicit PG(2, p) incidence construc">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://staccdotsol.github.io/jovs/">
+<meta name="citation_title" content="Zarankiewicz Problem z(m, n; 2, 2) in Zero-Import Lean 4">
+<meta name="citation_author" content="Jarett Dunn">
+<meta name="citation_publication_date" content="2026/12/30">
+<meta name="citation_journal_title" content="Journal of Open Verified Science">
+<meta name="citation_volume" content="1">
+<meta name="citation_issue" content="1">
+<meta name="citation_firstpage" content="0006">
+<meta name="citation_abstract_html_url" content="https://staccdotsol.github.io/jovs/articles/jovs-2026-0006/">
+<meta name="citation_fulltext_html_url" content="https://staccdotsol.github.io/jovs/articles/jovs-2026-0006/">
+<meta name="citation_xml_url" content="https://staccdotsol.github.io/jovs/articles/jovs-2026-0006/article.xml">
+<style>
+:root{--bg:#07090c;--bg2:#0b0f15;--panel:#10151d;--panel2:#151c26;--line:#202b38;--text:#e9f0f8;--muted:#8ea0b5;--dim:#607185;--accent:#37e6a4;--accent2:#78a7ff;--warn:#ffb454;--bad:#ff6b6b;--purple:#c39bff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(55,230,164,.10),transparent 60%),radial-gradient(900px 500px at 0% 0%,rgba(120,167,255,.10),transparent 55%),var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(7,9,12,.82);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--text)}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#04110b;font-weight:900;font-size:13px}
+.brand small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.nav{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.nav a{color:var(--muted);font-size:12.5px;font-weight:650;padding:7px 10px;border-radius:8px;border:1px solid transparent}
+.nav a:hover{color:var(--text);background:var(--panel);text-decoration:none;border-color:var(--line)}
+.cta{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--accent),#8ff5cb);color:#04110b!important;font-weight:800;font-size:13px;padding:9px 14px;border-radius:10px;border:0;box-shadow:0 6px 22px rgba(55,230,164,.22)}
+.cta:hover{text-decoration:none;transform:translateY(-1px)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 18px 60px}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+.metric{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.metric b{display:block;font-size:19px;line-height:1.15;letter-spacing:-.02em;color:var(--text)}
+.metric span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-top:3px}
+.metric.good b{color:var(--accent)}.metric.warn b{color:var(--warn)}.metric.accent b{color:var(--accent2)}
+.hero{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin:18px 0 10px}
+.hero h1{margin:0 0 6px;font-size:clamp(24px,3.2vw,38px);line-height:1.06;letter-spacing:-.03em}
+.hero p{margin:0;color:var(--muted);max-width:760px;font-size:13.5px}
+.notice{background:linear-gradient(90deg,rgba(255,180,84,.10),rgba(120,167,255,.06));border:1px solid rgba(255,180,84,.35);border-radius:12px;padding:10px 13px;font-size:12.5px;color:#f3d9b4;margin:10px 0 14px}
+.notice b{color:#ffd18a}
+.thesis{background:linear-gradient(90deg,rgba(55,230,164,.10),rgba(120,167,255,.08));border:1px solid rgba(55,230,164,.35);border-radius:14px;padding:11px 13px;margin:10px 0}
+.thesis .line{font-size:14px;font-weight:800;color:var(--text);letter-spacing:-.01em}
+.thesis .motto{font-size:12px;color:#cfe1f4;margin-top:4px}
+.thesis .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.thesis a.pill{text-decoration:none}
+.idx-strip{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px;margin:10px 0 16px}
+.idx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800}
+.idx-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.idx{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 9px;min-width:0}
+.idx .name{font-size:11px;font-weight:800;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:4px}
+.idx .state{font-family:var(--mono);font-size:9.5px;line-height:1.25;margin-top:5px;word-break:break-word}
+.idx .note{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.3}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--dim);flex:none}
+.dot.ready{background:var(--accent);box-shadow:0 0 10px rgba(55,230,164,.7)}.dot.pending{background:var(--warn);box-shadow:0 0 8px rgba(255,180,84,.55)}.dot.blocked{background:var(--bad)}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;position:sticky;top:55px;z-index:40;background:rgba(7,9,12,.76);backdrop-filter:blur(8px);padding:7px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-family:var(--sans);font-weight:750;font-size:12px;padding:7px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{color:var(--text);border-color:#31445a}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#04110b}
+.chip .n{font-family:var(--mono);font-size:10px;background:rgba(255,255,255,.10);border-radius:999px;padding:1px 6px}
+.chip.active .n{background:rgba(4,17,11,.16)}
+.live{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-left:3px solid var(--dim);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:transform .12s ease,border-color .12s ease}
+.card:hover{transform:translateY(-2px);border-color:#2c3e53}
+.card.s-accepted{border-left-color:var(--accent)}.card.s-revision{border-left-color:var(--warn)}.card.s-rejected{border-left-color:var(--bad)}.card.s-in_review{border-left-color:var(--accent2)}.card.s-proof{border-left-color:var(--accent2)}.card.s-counterexample{border-left-color:var(--purple)}
+.card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.03em;border:1px solid var(--line);background:var(--bg2);color:var(--muted);white-space:nowrap}
+.pill.ok{color:var(--accent);border-color:rgba(55,230,164,.35);background:rgba(55,230,164,.08)}
+.pill.pending{color:var(--warn);border-color:rgba(255,180,84,.35);background:rgba(255,180,84,.08)}
+.pill.bad{color:var(--bad);border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.08)}
+.pill.blue{color:var(--accent2);border-color:rgba(120,167,255,.35);background:rgba(120,167,255,.08)}
+.pill.purple{color:var(--purple);border-color:rgba(195,155,255,.35);background:rgba(195,155,255,.08)}
+.pill.muted{color:var(--dim)}
+.card h2{margin:0;font-size:16.5px;line-height:1.24;letter-spacing:-.015em}
+.card h2 a{color:var(--text)}.card h2 a:hover{color:var(--accent);text-decoration:none}
+.card .author{font-size:11.5px;color:var(--muted)}
+.card .headline{font-size:12.5px;color:#cfe1f4;font-weight:650}
+.card .abs{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gates{display:flex;gap:5px;flex-wrap:wrap}
+.card-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:7px;border-top:1px solid var(--line);font-size:11px}
+.card-foot a{color:var(--muted);font-weight:700}.card-foot a:hover{color:var(--text);text-decoration:none}
+.card-foot .sep{color:var(--dim)}
+.defect{margin-left:auto}
+.empty{grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:11.5px}
+.footer .links{display:flex;gap:12px;flex-wrap:wrap}
+.article{max-width:900px;margin:0 auto}
+.article h1{font-size:clamp(24px,3vw,34px);line-height:1.12;letter-spacing:-.02em;margin:12px 0 8px}
+.article .meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.article .abstract{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;font-size:14px;color:#d7e4f2}
+.section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.section h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 10px}
+.links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px}
+.link-tile{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;color:var(--text)}
+.link-tile:hover{border-color:#31445a;text-decoration:none;color:var(--accent)}
+.link-tile small{color:var(--dim);font-family:var(--mono);font-size:9.5px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+td.mono,.mono{font-family:var(--mono);font-size:10.5px;word-break:break-all}
+tr:last-child td{border-bottom:0}
+.review{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
+.review h3{margin:0 0 7px;font-size:13px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:5px 12px;font-size:12px}
+.kv dt{color:var(--muted);font-weight:700}.kv dd{margin:0}
+details{margin-top:8px}summary{cursor:pointer;color:var(--muted);font-size:11.5px;font-weight:700}
+pre{white-space:pre-wrap;word-break:break-word;background:#06080b;border:1px solid var(--line);border-radius:10px;padding:11px;font-family:var(--mono);font-size:10.5px;color:#b8cbe0;overflow:auto}
+.banner{background:rgba(120,167,255,.08);border:1px solid rgba(120,167,255,.3);color:#bcd3ff;border-radius:12px;padding:10px 12px;font-size:12.5px;margin:10px 0}
+.banner.warn{background:rgba(255,180,84,.08);border-color:rgba(255,180,84,.35);color:#f3d9b4}
+.policy-nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.policy-nav a{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:750;color:var(--muted)}
+.policy-nav a:hover{color:var(--text);border-color:#31445a;text-decoration:none}
+.policy{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px auto;max-width:920px}
+.policy h2{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+.policy h3{margin:16px 0 6px;font-size:14px;color:#cfe1f4}
+.policy p{margin:7px 0;font-size:13.5px;color:#c9d7e7}
+.policy ul,.policy ol{margin:7px 0;padding-left:22px;color:#c9d7e7;font-size:13.5px}
+.policy li{margin:4px 0}
+.policy code{font-family:var(--mono);font-size:12px;background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 4px}
+.policy pre code{border:0;background:transparent;padding:0}
+.policy table{margin:10px 0}
+.policy hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.sub{color:var(--muted);font-size:12px;margin:0 0 12px}
+@media(max-width:920px){.strip{grid-template-columns:repeat(3,1fr)}.idx-grid{grid-template-columns:repeat(3,1fr)}.feed{grid-template-columns:1fr}}
+@media(max-width:720px){.top-in{gap:8px 12px}.brand{flex:1 1 auto}.nav{width:100%;margin-left:0;justify-content:flex-start}.nav .cta{margin-left:auto}}
+@media(max-width:560px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.idx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav a{padding:6px 7px}.nav .cta{padding:8px 11px}.kv{grid-template-columns:1fr}.toolbar{top:auto;position:static}.hero h1{font-size:28px}.card-foot{gap:6px}.idx-head{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+<a class="brand" href="../../"><span class="logo">J</span><span>JOVS<small>Open Verified Science</small></span></a>
+<nav class="nav">
+<a href="../../">Feed</a>
+<a href="../../policies/">Policies</a>
+<a href="../../api/v1/articles.json">API</a>
+<a href="https://staccdotsol.github.io/jovs/articles/jovs-2026-0001/article.xml">XML</a>
+<a href="https://github.com/staccDOTsol/jovs" target="_blank" rel="noopener">GitHub</a>
+<a class="cta" href="https://github.com/staccDOTsol/jovs/issues/new?template=submit_paper.yml" target="_blank" rel="noopener">Submit Paper</a>
+</nav>
+</div></header>
+<main class="wrap"><article class="article">
+<div class="meta"><a class="pill blue" href="../../">JOVS</a><span class="pill pending">REVISION</span><span class="pill blue">PROOF</span><span class="pill pending">DOI PENDING</span><span class="pill muted">jovs-2026-0006</span></div>
+<h1>Zarankiewicz Problem z(m, n; 2, 2) in Zero-Import Lean 4</h1>
+<div class="author sub">Jarett Dunn (@staccoverflow), Independent researcher</div>
+<div class="banner warn"><b>Founding issue 1(1) notice:</b> all 10 founding articles are authored by the founding editor Jarett Dunn (@staccoverflow). External board recruitment is 0 of 5. Review status is shown truthfully from reviews/ and is IN_REVIEW when no review file exists.</div>
+<div class="meta"><span class="pill ok">LEAN PASS</span><span class="pill ok">SHA256 PASS</span><span class="pill ok">JATS PASS</span><span class="pill blue">AI-REVIEW REVIEWED</span><span class="pill muted">CITATIONS NONE</span><span class="pill muted">4 defects</span></div>
+<section class="section"><h2>Abstract</h2><p style="margin:0">Standalone zero-import Lean 4.37.1 formalization of the Kovari-Sos-Turan quadratic upper bound for K_{2,2}-free 0-1 matrices, the Reiman projective-plane upper bound for all q, and an explicit PG(2, p) incidence construction proving exact z(p^2 + p + 1, p^2 + p + 1; 2, 2) = (p + 1)(p^2 + p + 1) for every prime p. The file contains 38 theorems, zero imports, zero sorry, zero native_decide, and zero custom axioms; all 10 headline theorems depend on at most [propext, Classical.choice, Quot.sound]. Determining exact z(n, n; 2, 2) for general non-prime-power n remains open.</p></section>
+<section class="section"><h2>Verification Gates</h2><dl class="kv">
+<dt>LEAN PASS</dt><dd>1 local Lean file(s), 38 theorems, 0 banned statements after comment strip</dd>
+<dt>SHA256 PASS</dt><dd>5/5 local SHA-256 entries match</dd>
+<dt>JATS PASS</dt><dd>article.xml generated as JATS 1.3 and xml.etree parsed</dd>
+<dt>AI-REVIEW REVIEWED</dt><dd>1 review file(s); reviewer verdict MINOR_REVISION; reviewer model family deepseek-flash (V4.1); cross-family UNDISCLOSED_AUTHOR_FAMILY; claim owner UNDISCLOSED; Editor-of-Record sign-off NOT_RECORDED_IN_REVIEW_FILE</dd>
+<dt>CITATIONS NONE</dt><dd>no local references.bib supplied; citation.bib still generated for the article</dd>
+</dl></section>
+<section class="section"><h2>Artifacts and Links</h2><div class="links-grid">
+<a class="link-tile" href="./article.xml" target="_blank" rel="noopener">JATS 1.3 XML<small>XML</small></a>
+<a class="link-tile" href="./citation.bib" target="_blank" rel="noopener">Citation BibTeX<small>BIB</small></a>
+<a class="link-tile" href="./README.md" target="_blank" rel="noopener">Artifact README<small>MD</small></a>
+<a class="link-tile" href="./CHANGELOG.md" target="_blank" rel="noopener">Changelog<small>MD</small></a>
+<a class="link-tile" href="./LICENSE" target="_blank" rel="noopener">Artifact license<small>TXT</small></a>
+<a class="link-tile" href="./SHA256SUMS.txt" target="_blank" rel="noopener">SHA-256 manifest<small>TXT</small></a>
+<a class="link-tile" href="./ZarankiewiczK22.lean" target="_blank" rel="noopener">Lean file (ZarankiewiczK22.lean)<small>LEAN</small></a>
+<a class="link-tile" href="https://github.com/staccDOTsol/zarankiewicz-k22-lean/tree/aed75fcaa0edd1a987f39b1e3a1e7a372a81d3f5" target="_blank" rel="noopener">Pinned repository<small>COMMIT aed75fcaa0ed</small></a>
+</div>
+<dl class="kv" style="margin-top:10px">
+<dt>Repository</dt><dd class="mono"><a href="https://github.com/staccDOTsol/zarankiewicz-k22-lean" target="_blank" rel="noopener">https://github.com/staccDOTsol/zarankiewicz-k22-lean</a></dd>
+<dt>Pinned commit</dt><dd class="mono">aed75fcaa0edd1a987f39b1e3a1e7a372a81d3f5</dd>
+</dl>
+</section>
+<section class="section"><h2>SHA-256 Local Verification</h2>
+<table><thead><tr><th>File</th><th>Declared</th><th>Local recomputed</th><th>Bytes</th><th>Status</th></tr></thead><tbody>
+<tr><td class="mono">ZarankiewiczK22.lean</td><td class="mono">137ca4266d7ed39ff2b5fb55515902184214a284b0c88758049708fa6b324d6e</td><td class="mono">137ca4266d7ed39ff2b5fb55515902184214a284b0c88758049708fa6b324d6e</td><td class="mono">52162</td><td><span class="pill ok">OK</span></td></tr>
+<tr><td class="mono">README.md</td><td class="mono">427fa85f10bfd865af8308ff492cd7d07b884b82519f0363e93a15cd736b85f7</td><td class="mono">427fa85f10bfd865af8308ff492cd7d07b884b82519f0363e93a15cd736b85f7</td><td class="mono">2281</td><td><span class="pill ok">OK</span></td></tr>
+<tr><td class="mono">CHANGELOG.md</td><td class="mono">1923c6801c27fd989b35dff6a3b2108b97b4e36f39d5933ce192617dca38752e</td><td class="mono">1923c6801c27fd989b35dff6a3b2108b97b4e36f39d5933ce192617dca38752e</td><td class="mono">690</td><td><span class="pill ok">OK</span></td></tr>
+<tr><td class="mono">LICENSE</td><td class="mono">d9456ea200594b8599dc726f8c7aeaab3e4216c35bb96763a5e2bc5e1b790a46</td><td class="mono">d9456ea200594b8599dc726f8c7aeaab3e4216c35bb96763a5e2bc5e1b790a46</td><td class="mono">1085</td><td><span class="pill ok">OK</span></td></tr>
+<tr><td class="mono">.github/FUNDING.yml</td><td class="mono">2a04eb26d27c8fbfd311fc954638119205e07b6e3bb486a55cfce38dce4bfe51</td><td class="mono">2a04eb26d27c8fbfd311fc954638119205e07b6e3bb486a55cfce38dce4bfe51</td><td class="mono">22</td><td><span class="pill ok">OK</span></td></tr>
+</tbody></table>
+<div class="banner" style="margin-top:10px"><b>LEAN HYGIENE:</b> ZarankiewiczK22.lean (1125 lines, 38 theorems). Comment-stripped banned statements: sorry 0, admit 0, native_decide 0, axiom 0. SHA-256 137ca4266d7ed39ff2b5fb55515902184214a284b0c88758049708fa6b324d6e.</div>
+</section>
+<section class="section"><h2>Review Transcript</h2>
+<div class="review">
+<h3>Review 1: REVISION</h3>
+<dl class="kv">
+<dt>Reviewer</dt><dd>AI reviewer (deepseek-flash (V4.1))</dd>
+<dt>Reviewer type</dt><dd>AI</dd>
+<dt>Claim owner</dt><dd>UNDISCLOSED</dd>
+<dt>Model family</dt><dd>deepseek-flash (V4.1)</dd>
+<dt>Author model family</dt><dd>UNDISCLOSED</dd>
+<dt>Cross-family</dt><dd>UNDISCLOSED_AUTHOR_FAMILY</dd>
+<dt>Status raw</dt><dd>MINOR_REVISION</dd>
+<dt>Normalized status</dt><dd>REVISION</dd>
+<dt>Defects</dt><dd>4</dd>
+<dt>Reviewed at</dt><dd>2026-12-30T04:15:00Z</dd>
+<dt>Editor-of-Record sign-off</dt><dd>NOT_RECORDED_IN_REVIEW_FILE</dd>
+<dt>Source file</dt><dd>reviews/jovs-2026-0006.json</dd>
+</dl>
+<div class="gates" style="margin-top:8px"><span class="pill bad">sha256_ok False</span><span class="pill ok">lean_zero_sorry_code True</span><span class="pill bad">citations_checked False</span><span class="pill ok">scope_disclosed True</span><span class="pill ok">repro_recipe_present True</span></div>
+<p style="font-size:13px">The package supplies a clean zero-import Lean treatment of KST and Reiman bounds with an exact prime family and clear scope limits. Revision must restore the missing .github/FUNDING.yml entry or remove it from SHA256SUMS.txt, add formal citations, and address single-author issue endogeny.</p>
+<div style="font-size:11px;color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:8px 0 3px">Strengths</div><ul style="font-size:12.5px;color:#c9d7e7;margin:0">
+<li>The Lean file is self-contained with zero imports and a clean comment-free scan for sorry, admit, native_decide, axiom and set_option.</li>
+<li>The headline theorem list covers universal KST and Reiman bounds plus an explicit PG(2, p) incidence construction for all primes p.</li>
+<li>The README scope note clearly limits exactness to prime projective-plane sizes and leaves general non-prime-power n open.</li>
+<li>Theorem statements are concrete and avoid hiding the finite over primes restriction.</li>
+</ul>
+<div style="font-size:11px;color:var(--warn);font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:8px 0 3px">Defects found</div><ul style="font-size:12.5px;color:#c9d7e7;margin:0">
+<li>[MED/METADATA] SHA256SUMS.txt lists .github/FUNDING.yml with digest 2a04eb26d27c, but that file is absent from the staged article directory; shasum reports 4/5 OK and one FAILED entry. (source: SHA256SUMS.txt:5; CHANGELOG.md:5)</li>
+<li>[LOW/CITATION] KST and Reiman bounds are named without a references.bib or any author, year or identifier record for the prior art. (source: README.md:7; ZarankiewiczK22.lean:417-470)</li>
+<li>[LOW/METADATA] No MANIFEST.md, main.tex or references.bib is staged, and the README Verification section omits the commit pin and the shasum check command. (source: README.md:1-37)</li>
+<li>[MED/ENDOGENY] Founding Issue 1 is single-author across all ten articles and this Lean package has no independent author or contributor. (source: README.md:1-3)</li>
+</ul>
+<details><summary>Raw review JSON transcript</summary><pre>{
+  &quot;id&quot;: &quot;jovs-2026-0006&quot;,
+  &quot;verdict&quot;: &quot;MINOR_REVISION&quot;,
+  &quot;reviewer_type&quot;: &quot;AI&quot;,
+  &quot;reviewer_model&quot;: &quot;deepseek-flash (V4.1)&quot;,
+  &quot;reviewed_at&quot;: &quot;2026-12-30T04:15:00Z&quot;,
+  &quot;gates&quot;: {
+    &quot;sha256_ok&quot;: false,
+    &quot;lean_zero_sorry_code&quot;: true,
+    &quot;citations_checked&quot;: false,
+    &quot;scope_disclosed&quot;: true,
+    &quot;repro_recipe_present&quot;: true
+  },
+  &quot;defects_found&quot;: [
+    {
+      &quot;severity&quot;: &quot;MED&quot;,
+      &quot;category&quot;: &quot;METADATA&quot;,
+      &quot;summary&quot;: &quot;SHA256SUMS.txt lists .github/FUNDING.yml with digest 2a04eb26d27c, but that file is absent from the staged article directory; shasum reports 4/5 OK and one FAILED entry.&quot;,
+      &quot;line_or_file&quot;: &quot;SHA256SUMS.txt:5; CHANGELOG.md:5&quot;
+    },
+    {
+      &quot;severity&quot;: &quot;LOW&quot;,
+      &quot;category&quot;: &quot;CITATION&quot;,
+      &quot;summary&quot;: &quot;KST and Reiman bounds are named without a references.bib or any author, year or identifier record for the prior art.&quot;,
+      &quot;line_or_file&quot;: &quot;README.md:7; ZarankiewiczK22.lean:417-470&quot;
+    },
+    {
+      &quot;severity&quot;: &quot;LOW&quot;,
+      &quot;category&quot;: &quot;METADATA&quot;,
+      &quot;summary&quot;: &quot;No MANIFEST.md, main.tex or references.bib is staged, and the README Verification section omits the commit pin and the shasum check command.&quot;,
+      &quot;line_or_file&quot;: &quot;README.md:1-37&quot;
+    },
+    {
+      &quot;severity&quot;: &quot;MED&quot;,
+      &quot;category&quot;: &quot;ENDOGENY&quot;,
+      &quot;summary&quot;: &quot;Founding Issue 1 is single-author across all ten articles and this Lean package has no independent author or contributor.&quot;,
+      &quot;line_or_file&quot;: &quot;README.md:1-3&quot;
+    }
+  ],
+  &quot;strengths&quot;: [
+    &quot;The Lean file is self-contained with zero imports and a clean comment-free scan for sorry, admit, native_decide, axiom and set_option.&quot;,
+    &quot;The headline theorem list covers universal KST and Reiman bounds plus an explicit PG(2, p) incidence construction for all primes p.&quot;,
+    &quot;The README scope note clearly limits exactness to prime projective-plane sizes and leaves general non-prime-power n open.&quot;,
+    &quot;Theorem statements are concrete and avoid hiding the finite over primes restriction.&quot;
+  ],
+  &quot;summary&quot;: &quot;The package supplies a clean zero-import Lean treatment of KST and Reiman bounds with an exact prime family and clear scope limits. Revision must restore the missing .github/FUNDING.yml entry or remove it from SHA256SUMS.txt, add formal citations, and address single-author issue endogeny.&quot;
+}</pre></details>
+</div>
+</section>
+<section class="section"><h2>References</h2>
+<div class="banner">No local references.bib was supplied for this package. A citation.bib record for the article was generated; no references were invented.</div>
+</section>
+<div class="footer"><div class="links"><a href="../../">JOVS home</a><a href="../../policies/">Policies</a><a href="./article.xml">JATS XML</a><a href="./citation.bib">Citation BibTeX</a><a href="../../api/v1/articles.json">API</a><a href="https://github.com/staccDOTsol/jovs" target="_blank" rel="noopener">GitHub</a></div><div>DOI pending Crossref membership. No fake DOI. CC-BY-4.0 content, MIT code. APC 0 USD.</div></div>
+</article></main></body></html>

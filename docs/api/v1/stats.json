@@ -1,0 +1,146 @@
+{
+  "generated_at": "2026-12-30T04:26:10Z",
+  "journal": {
+    "name": "Journal of Open Verified Science",
+    "abbrev": "JOVS",
+    "url": "https://staccdotsol.github.io/jovs",
+    "repo": "https://github.com/staccDOTsol/jovs",
+    "license": "CC-BY-4.0",
+    "code_license": "MIT",
+    "apc_usd": 0,
+    "founding_date": "2026-12-30",
+    "founding_editor": {
+      "name": "Jarett Dunn",
+      "handle": "@staccoverflow",
+      "role": "Founding Editor-in-Chief & Publisher"
+    },
+    "external_board_status": "RECRUITING_0_OF_5",
+    "issn_status": "READY_TO_FILE_US_ISSN_UPLINK",
+    "issn": null,
+    "doi_prefix_status": "PENDING_CROSSREF_MEMBERSHIP",
+    "doi_prefix": null,
+    "crossref_schema": "5.3.1",
+    "volume": 1,
+    "issue": 1
+  },
+  "articles_total": 10,
+  "statuses": {
+    "IN_REVIEW": 0,
+    "ACCEPTED": 2,
+    "REVISION": 8,
+    "REJECTED": 0
+  },
+  "kinds": {
+    "PROOF": 6,
+    "COUNTEREXAMPLE": 4
+  },
+  "gates": {
+    "lean": {
+      "REMOTE": 5,
+      "PASS": 5
+    },
+    "sha256": {
+      "PASS": 10
+    },
+    "jats": {
+      "PASS": 10
+    },
+    "ai_review": {
+      "REVIEWED": 10
+    },
+    "citations": {
+      "PASS": 5,
+      "NONE": 5
+    }
+  },
+  "reviews": {
+    "present": 10,
+    "missing": 0,
+    "rendered_in_review": 0
+  },
+  "lean": {
+    "local_lean_files": 5,
+    "local_theorems": 102,
+    "local_banned_statements": 0,
+    "remote_pinned_articles": 5
+  },
+  "checksums": {
+    "listed": 42,
+    "verified": 42,
+    "missing": 0,
+    "mismatch": 0
+  },
+  "identifiers": {
+    "real_dois_minted": 0,
+    "real_dois_claimed": 0,
+    "fake_dois": 0,
+    "issn": null,
+    "doi_prefix": null,
+    "zenodo_doi": null
+  },
+  "board": {
+    "founding_editor": {
+      "name": "Jarett Dunn",
+      "handle": "@staccoverflow",
+      "role": "Founding Editor-in-Chief & Publisher"
+    },
+    "external_target": 5,
+    "external_recruited": 0,
+    "external_board_status": "RECRUITING_0_OF_5",
+    "note": "No external board members appointed or named. Public recruitment is open."
+  },
+  "indexing": {
+    "us_issn": {
+      "label": "e-ISSN",
+      "status": "READY_TO_FILE_US_ISSN_UPLINK",
+      "identifier": null,
+      "note": "Free application to the U.S. ISSN Center via ISSN Uplink. Not yet filed."
+    },
+    "crossref": {
+      "label": "Crossref DOI",
+      "status": "PENDING_CROSSREF_MEMBERSHIP",
+      "prefix": null,
+      "schema": "5.3.1",
+      "note": "Deposit XML staged at plumbing/crossref/vol1-issue1-deposit.xml with placeholder prefix 10.XXXXX and status NOT_YET_DEPOSITED."
+    },
+    "zenodo": {
+      "label": "Zenodo DOI",
+      "status": "PENDING_SIGNIN_GITHUB_TOGGLE",
+      "release": "v1.0.0",
+      "doi": null,
+      "note": "One GitHub toggle after Zenodo sign-in auto-mints a permanent DOI on GitHub release v1.0.0."
+    },
+    "doaj": {
+      "label": "DOAJ",
+      "status": "BLOCKED",
+      "met": [
+        "10_research_articles"
+      ],
+      "blockers": [
+        "external_editorial_board_0_of_5",
+        "non_endogeny_non_founder_authors"
+      ],
+      "note": "10 research articles published. Blocked on an independent external editorial board of at least 5 and non-endogeny across non-founder authors."
+    },
+    "scopus": {
+      "label": "Scopus",
+      "status": "BLOCKED",
+      "requirements": [
+        "at_least_1_year_publishing",
+        "at_least_2_issues"
+      ],
+      "note": "Requires at least 1 year of publishing and at least 2 issues."
+    },
+    "pmc": {
+      "label": "PubMed Central",
+      "status": "BLOCKED",
+      "requirements": [
+        "at_least_25_final_bio_articles",
+        "jats_xml",
+        "2_year_publisher_history"
+      ],
+      "note": "Requires at least 25 final biomedical articles, JATS XML (already generated for all 10 articles), and 2 years of publisher history."
+    }
+  },
+  "founding_issue_notice": "Founding issue Volume 1, Issue 1 is a disclosed single-author issue: all 10 articles are authored by founding editor Jarett Dunn (@staccoverflow). External editorial board recruitment is open at 0 of 5."
+}
